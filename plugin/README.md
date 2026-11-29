@@ -16,4 +16,17 @@ For the version with the check scripts, install the full skills:
 npx skills add manalens/game-marketing-skills
 ```
 
+## Data and services
+
+The skills draft files in your repository and contact nothing by themselves. Some steps can use:
+
+- **The Manalens MCP**, only if you connect it: attribution-report, launch-timeline,
+  marketing-retro, player-funnel, press-outreach, reddit-post, shorts-script, social-post,
+  steam-capsules, steam-page-review, steam-pricing, tracking-plan, and wishlist-analysis.
+- **Web search and public pages** (Steam store, trademark databases, social handles):
+  game-name-check, marketing-retro, and tracking-plan.
+
+`press-outreach` keeps press contacts (names and emails) in your repository. Details:
+[PRIVACY.md](PRIVACY.md).
+
 Source and docs: https://github.com/manalens/game-marketing-skills
