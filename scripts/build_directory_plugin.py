@@ -55,7 +55,7 @@ PLUGIN_JSON = {
     "repository": REPO_URL,
     "license": "MIT",
     "supportUrl": "https://manalens.dev/support",
-    "privacyPolicyUrl": "https://manalens.dev/privacy",
+    "privacyPolicyUrl": f"{BLOB}/PRIVACY.md",
     "termsOfServiceUrl": "https://manalens.dev/terms",
     "keywords": ["gamedev", "indie games", "marketing", "steam", "reddit", "devlog", "launch"],
     "icon": ".claude-plugin/icon.png",
@@ -78,6 +78,19 @@ For the version with the check scripts, install the full skills:
 ```bash
 npx skills add manalens/game-marketing-skills
 ```
+
+## Data and services
+
+The skills draft files in your repository and contact nothing by themselves. Some steps can use:
+
+- **The Manalens MCP**, only if you connect it: attribution-report, launch-timeline,
+  marketing-retro, player-funnel, press-outreach, reddit-post, shorts-script, social-post,
+  steam-capsules, steam-page-review, steam-pricing, tracking-plan, and wishlist-analysis.
+- **Web search and public pages** (Steam store, trademark databases, social handles):
+  game-name-check, marketing-retro, and tracking-plan.
+
+`press-outreach` keeps press contacts (names and emails) in your repository. Details:
+[PRIVACY.md](PRIVACY.md).
 
 Source and docs: {REPO_URL}
 """
@@ -139,6 +152,7 @@ def build(out: Path) -> int:
     (out / ".claude-plugin" / "plugin.json").write_text(json.dumps(PLUGIN_JSON, indent=2) + "\n")
     shutil.copyfile(ROOT / "docs/assets/plugin-icon.png", out / ".claude-plugin" / "icon.png")
     shutil.copyfile(ROOT / "LICENSE", out / "LICENSE")
+    shutil.copyfile(ROOT / "PRIVACY.md", out / "PRIVACY.md")
     (out / "README.md").write_text(README)
 
     skills = sorted(p.parent for p in (ROOT / "skills").glob("*/*/SKILL.md"))
