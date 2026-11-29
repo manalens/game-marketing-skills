@@ -204,10 +204,14 @@ converted 14% at a higher cost per click. Give each ad its own tagged link with
 
 ## Version notes
 
-Subreddit rules, flairs and weekly threads change often. `references/subreddits.csv` was built
-from public guides and rule trackers (Reddit itself could not be read), with a source, date and
-confidence on each row. It is a starting point, not a source of truth: confirm on the sidebar
-and update the row.
+Subreddit rules, flairs and weekly threads change often. Every row of `references/subreddits.csv`
+was rebuilt on 2026-11-29 from the subreddit's own rules page and sidebar, read with
+`scripts/extract_rules.js` in a signed-in browser. Rows marked `check` have no written rule about
+promotion. It is still a snapshot: confirm on the sidebar before you post and update the row.
+
+To refresh the list: open https://www.reddit.com while signed in, paste `scripts/extract_rules.js`
+into the browser console, and wait for the JSON file to download (about 2.5 seconds per
+subreddit). It only reads public rules pages. Then update the rows from the file.
 
 Reddit's own rules, all read 2026-11-26:
 - Reddit Help, Reddiquette (updated 5 October 2026): 9:1 rule, read the rules first, factual
