@@ -1,0 +1,21 @@
+{
+  "name": "game-marketing",
+  "version": "1.0.0",
+  "description": "22 skills for indie game marketing: devlog ideas from git, Shorts scripts, Reddit plans checked against 200 subreddits' rules, Steam page review, capsules, pricing, launch timeline, press kit, and wishlist attribution. The skills only draft files; nothing posts for you.",
+  "author": {
+    "name": "Manalens"
+  },
+  "homepage": "https://github.com/manalens/game-marketing-skills",
+  "repository": "https://github.com/manalens/game-marketing-skills",
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "indie games",
+    "marketing",
+    "steam",
+    "reddit",
+    "devlog",
+    "launch"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

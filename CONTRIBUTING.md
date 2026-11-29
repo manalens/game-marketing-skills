@@ -48,3 +48,8 @@ Start from [`templates/SKILL.template.md`](templates/SKILL.template.md).
 Run `python3 scripts/lint_skills.py`, `python3 scripts/test_links.py`, and
 `python3 scripts/test_workflows.py` before you open a PR. CI runs all three. The last one checks
 that every action in `.github/workflows/` is pinned to a full commit SHA.
+
+`plugin/` is the copy of the skills for the Claude plugin directory: Markdown only, no scripts,
+each skill directly in `plugin/skills/`. It is built from `skills/`, so never edit it by hand.
+After you change a skill, run `python3 scripts/build_directory_plugin.py` and commit `plugin/` with
+your change. CI fails if `plugin/` is out of date.
