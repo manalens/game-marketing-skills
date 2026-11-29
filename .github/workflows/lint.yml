@@ -24,3 +24,5 @@ jobs:
         run: python3 scripts/test_links.py
       - name: Test workflow pins
         run: python3 scripts/test_workflows.py
+      - name: Check the Claude directory plugin is up to date
+        run: python3 scripts/build_directory_plugin.py --check
