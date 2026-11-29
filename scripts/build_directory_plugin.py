@@ -54,6 +54,9 @@ PLUGIN_JSON = {
     "homepage": REPO_URL,
     "repository": REPO_URL,
     "license": "MIT",
+    "supportUrl": "https://manalens.dev/support",
+    "privacyPolicyUrl": "https://manalens.dev/privacy",
+    "termsOfServiceUrl": "https://manalens.dev/terms",
     "keywords": ["gamedev", "indie games", "marketing", "steam", "reddit", "devlog", "launch"],
     "icon": ".claude-plugin/icon.png",
 }

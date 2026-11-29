@@ -8,6 +8,9 @@
   "homepage": "https://github.com/manalens/game-marketing-skills",
   "repository": "https://github.com/manalens/game-marketing-skills",
   "license": "MIT",
+  "supportUrl": "https://manalens.dev/support",
+  "privacyPolicyUrl": "https://manalens.dev/privacy",
+  "termsOfServiceUrl": "https://manalens.dev/terms",
   "keywords": [
     "gamedev",
     "indie games",
