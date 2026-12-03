@@ -98,7 +98,7 @@ https://manalens.dev/blog/game-attribution-blind-spots?utm_source=skill&utm_camp
 ## Installs
 
 A game build cannot read your website's cookie. Manalens links an install to a website visit by
-a certain link (same user ID on site and in game, a handoff link, or a browser game) or by a
+a certain link (same user ID on site and in game, a cross-domain tracking link, or a browser game) or by a
 network match within 72 hours, with a confidence of high, medium or low. Install attribution has
 the single-touch models only: `last_non_direct`, `first_touch`, `last_touch`. Use medium and
 high confidence for budget calls.
