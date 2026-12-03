@@ -70,7 +70,8 @@ https://docs.manalens.dev/mcp/overview
 1. **Shortlist subreddits** from [references/subreddits.md](references/subreddits.md): player
    subs that match the genre and look, developer subs for "how I made it" posts, and weekly
    threads. Niche genre and engine subs often bring more wishlists per click than the big ones.
-   Aim for 8 to 15. Skip rows with `promo_allowed` = `no` (use their weekly thread in slot C).
+   For cozy games, start with r/CozyGamers, r/cozygames, r/CosyGames, r/ComfortGamers, and
+   r/WholesomeGames. Aim for 8 to 15. Skip rows with `promo_allowed` = `no` (use their weekly thread in slot C).
    Rules change and Reddit cannot be read by the agent, so for every sub with `confidence` below
    `high`, ask the user to open the sidebar and confirm: self-promotion allowed? which days?
    flair? links? how often? AI posts allowed? Ask the user to paste the sidebar rules; check each
