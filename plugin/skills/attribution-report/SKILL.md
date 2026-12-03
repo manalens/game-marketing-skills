@@ -241,9 +241,9 @@ both models by more than 2 x the square root of the old count. Week-to-week post
   `date_from`, `date_to`, `lookback_days` (1 to 365, default 30), `half_life_days` (1 to 30,
   default 7), `utm_source`, `utm_campaign`, `channel_type`, `paid_source`, `click_id`. One model
   per call. No currency option, no visitors per group, no install report, no ad spend. Install
-  attribution is on the Attribution page and the REST API only. Indie has 60 MCP requests per
+  attribution is on the Attribution page and the REST API only. Growth has 60 MCP requests per
   minute per key.
-- Manalens revenue: Stripe and Paddle need the Studio plan; itch.io matches by itch.io user ID or
+- Manalens revenue: Stripe and Paddle need the Scale plan; itch.io matches by itch.io user ID or
   email. Steam net sales show on Overview with no buyer, so they get no source credit.
 - Steam UTM Analytics: 72-hour window after a tracked visit, final about 4 days later, small
   combinations hidden. Valve does not document the CSV header text, so the script matches headers

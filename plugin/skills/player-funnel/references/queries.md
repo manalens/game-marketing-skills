@@ -11,8 +11,8 @@ Contents:
 7. Last event before churn
 8. Saving charts (only when the user asks)
 
-These run with `execute_query` (or in the Explorer). They need the Studio plan or a Studio
-trial. On Indie, `execute_query` returns `402` `PLAN_UPGRADE_REQUIRED`: use the Indie path in
+These run with `execute_query` (or in the Explorer). They need the Scale plan or a Scale
+trial. On Growth, `execute_query` returns `402` `PLAN_UPGRADE_REQUIRED`: use the Growth path in
 [SKILL.md](../SKILL.md). Checked on 2026-11-26 against ClickHouse 26.11 with synthetic data shaped
 like `raw_events` and `sessions`.
 

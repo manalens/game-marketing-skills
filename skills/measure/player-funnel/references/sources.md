@@ -11,10 +11,10 @@ Written in our own words. Checked 2026-11-26.
 - Manalens docs, User paths: https://docs.manalens.dev/features/user-paths (backward from a step,
   counts sessions, not people).
 - Manalens docs, Explorer: https://docs.manalens.dev/features/explorer (`raw_events` and
-  `sessions` columns, SQL limits, Studio plan).
+  `sessions` columns, SQL limits, Scale plan).
 - Manalens docs, MCP charts and overview: https://docs.manalens.dev/mcp/charts and
   https://docs.manalens.dev/mcp/overview (scopes, `execute_query`, `preview_chart` runs SQL specs
-  only, chart spec for funnel, retention and paths, Indie `402`).
+  only, chart spec for funnel, retention and paths, Growth `402`).
 - Manalens docs, Game events and metrics: https://docs.manalens.dev/data/events/game and
   https://docs.manalens.dev/data/metrics (`game_open` with `is_first_open`, `session_end` with
   `duration_s`, D1, D7 and D30 definitions).
