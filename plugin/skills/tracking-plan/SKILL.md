@@ -207,7 +207,7 @@ Look in the repo first. Ask only for what is missing.
   `get_cross_domain_url`; automatic `game_open`, `session_start`, `session_end`, `error` on 4.5+,
   `game_crash`), Unity (`Init`, `Track`, `GetCrossDomainUrl`), Unreal (settings, `Track` with three
   maps, `GetCrossDomainUrl`), web SDK (`track`, automatic page views and UTM, `alias` with
-  `previous_id` from `mana_aid`). Cross-domain links do not expire. Event limits: names 1 to 128
+  `previous_id` from `mn_aid`). Cross-domain links do not expire. Event limits: names 1 to 128
   characters, at most 50 properties and 8 KB, string values cut at 1,024 characters. Events older
   than 7 days are refused. Platform, storefront, app version, build and engine travel in each
   event's context.

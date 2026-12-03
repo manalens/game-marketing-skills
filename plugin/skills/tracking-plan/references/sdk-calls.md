@@ -67,8 +67,8 @@ func _ready() -> void:
 | Open the website joined to this player | `OS.shell_open(Manalens.get_cross_domain_url("https://example.com/news"))` |
 | Send now | `Manalens.flush()` |
 
-`get_cross_domain_url()` adds `mana_aid=<anonymous ID>`. The link does not expire. Before consent it
-returns the URL unchanged. The site needs the Manalens web SDK. It reads `mana_aid`, removes it from
+`get_cross_domain_url()` adds `mn_aid=<anonymous ID>`. The link does not expire. Before consent it
+returns the URL unchanged. The site needs the Manalens web SDK. It reads `mn_aid`, removes it from
 the address bar, and sends one `alias` event with `previous_id` (the game's anonymous ID). The
 browser keeps its own anonymous ID, and Manalens links the two.
 
@@ -151,7 +151,7 @@ tags are captured by default. Track only completed actions:
 npm (0.15+): `import { init } from '@manalens/web'`, `const analytics = init({ publishableKey })`, then
 `analytics.track(name, props)`. No endpoint needed: it defaults to `https://events.manalens.dev`.
 Consent: `data-require-consent="true"` (or `requireConsent: true`), then `setConsent(true)` from the
-banner on every page load. Players who arrive from the game with `mana_aid` are joined with no code.
+banner on every page load. Players who arrive from the game with `mn_aid` are joined with no code.
 
 A browser game can use the same SDK with the `app` option (`platform: 'web'`). Then it must send
 `game_open`, `session_start` and `session_end` itself (see the App events doc).
