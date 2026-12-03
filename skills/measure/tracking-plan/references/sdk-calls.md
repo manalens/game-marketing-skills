@@ -143,7 +143,8 @@ tags are captured by default. Track only completed actions:
 </script>
 ```
 
-npm: `import { createAnalytics } from '@manalens/web'`, then `analytics.track(name, props)`.
+npm (0.15+): `import { init } from '@manalens/web'`, `const analytics = init({ publishableKey })`, then
+`analytics.track(name, props)`. No endpoint needed: it defaults to `https://events.manalens.dev`.
 Consent: `data-require-consent="true"` (or `requireConsent: true`), then `setConsent(true)` from the
 banner on every page load. Players who arrive from the game with `mana_handoff` are joined with no code.
 
