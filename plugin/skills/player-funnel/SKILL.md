@@ -48,13 +48,13 @@ Look in the repo first. Ask only for what is missing.
 
 ## Workflow
 
-1. **Pick the data path.** Output: one line, such as "Manalens Studio (SQL)", "Manalens Indie
+1. **Pick the data path.** Output: one line, such as "Manalens Scale (SQL)", "Manalens Growth
    (no SQL)" or "CSV: ~/Downloads/events.csv". If `execute_query` is listed, call it once with
    `SELECT count() AS n FROM raw_events WHERE original_timestamp >= now() - INTERVAL 1 DAY`.
-   A `402` `PLAN_UPGRADE_REQUIRED`, or no `execute_query` tool (Indie keys cannot have the
-   `query:read` scope), means step 3. On Studio, a key without `query:read` needs a new key.
+   A `402` `PLAN_UPGRADE_REQUIRED`, or no `execute_query` tool (Growth keys cannot have the
+   `query:read` scope), means step 3. On Scale, a key without `query:read` needs a new key.
 
-2. **Manalens with SQL (Studio).** Run the templates in
+2. **Manalens with SQL (Scale).** Run the templates in
    [references/queries.md](references/queries.md) with `execute_query`
    (`{"sql": "...", "date_from": "2026-09-01", "date_to": "2026-11-25"}`):
    - section 2: step funnel with step and overall conversion;
@@ -67,7 +67,7 @@ Look in the repo first. Ask only for what is missing.
    CSV next to the report (`marketing/player-funnel/sql-<name>-YYYY-MM-DD.csv`), so the numbers
    can be checked later.
 
-3. **Manalens without SQL (Indie).** `execute_query` is not on Indie. Use what is:
+3. **Manalens without SQL (Growth).** `execute_query` is not on Growth. Use what is:
    - Reach of each step, total and per source. `get_analytics` `top_events` returns `event`,
      `occurrences` and `visitors` for the first 20 events:
      `{"report": "top_events", "date_from": "2026-11-01", "date_to": "2026-11-25", "utm_source": "tiktok"}`.
@@ -138,7 +138,7 @@ Look in the repo first. Ask only for what is missing.
    user asked for a dashboard, follow [references/queries.md](references/queries.md) section 8:
    `get_dashboards`, then `save_dashboard` (name "Game health", or another board if the
    built-in Game health crash board exists and the user prefers), then `save_chart` for the
-   funnel, retention and paths charts (every plan) and the SQL charts (Studio, after
+   funnel, retention and paths charts (every plan) and the SQL charts (Scale, after
    `preview_chart`). Funnel, retention and paths charts cannot be previewed; tell the user to open
    the board. List every chart you added.
 
@@ -202,8 +202,8 @@ Look in the repo first. Ask only for what is missing.
 
 ## Version notes
 
-- Manalens: `execute_query` and `preview_chart` need the Studio plan (or trial) and the
-  `query:read` scope; Indie gets `402` `PLAN_UPGRADE_REQUIRED`. Results up to 200 rows, 8 seconds,
+- Manalens: `execute_query` and `preview_chart` need the Scale plan (or trial) and the
+  `query:read` scope; Growth gets `402` `PLAN_UPGRADE_REQUIRED`. Results up to 200 rows, 8 seconds,
   256 MiB, 10 queries a minute. `get_analytics` returns up to 100 rows; `top_events` lists the
   first 20 events. Funnel (2 to 5 steps, window 60 seconds to 90 days), retention (daily: days 0
   to 30) and user paths charts work on every plan, have no SQL, and `preview_chart` refuses them.
