@@ -18,7 +18,7 @@ Written in our own words. Checked 2026-11-26.
   https://www.youtube.com/watch?v=HyUCpljXfVE (views are not wishlists; a call to action test).
 - The Manalens team's own Shorts plan: after 14 Shorts, compare formats by average view duration
   and keep the best two; tally each clip; test the end card on odd and even posts.
-- Manalens blog, Steamworks UTM report: https://manalens.dev/blog/steamworks-utm-report?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=marketing_retro
+- Manalens blog, Steamworks UTM report: https://manalens.dev/blog/steam-utm-tracking?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=marketing_retro
 - Manalens blog, measurement on a small budget (the 2 x sqrt rule of thumb, lift over a baseline):
   https://manalens.dev/blog/small-budget-game-marketing-measurement?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=marketing_retro
 - Steamworks, UTM Analytics (Valve, read 26 November 2026): Tracked Visits count only players

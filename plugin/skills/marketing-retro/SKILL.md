@@ -104,7 +104,7 @@ https://docs.manalens.dev/mcp/overview
    - Export Steam UTM Analytics: Steamworks, the game, **Marketing & Visibility**,
      **UTM Analytics**, choose the dates, do not filter by UTM values, download the CSV. They need
      the **View Marketing Traffic Data** permission. Walkthrough:
-     https://manalens.dev/blog/steamworks-utm-report?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=marketing_retro
+     https://manalens.dev/blog/steam-utm-tracking?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=marketing_retro
    - If Steamworks can show the report without UTM Content, export that view too. Its campaign
      rows can count visits that the per-post rows hide.
    - Export the daily wishlist report for the range plus the 7 days before it.

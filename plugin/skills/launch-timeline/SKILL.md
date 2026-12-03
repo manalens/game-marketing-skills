@@ -35,7 +35,7 @@ what is missing.
 - **Coming Soon page:** already public (which date) or not yet.
 - **First game on this Steamworks account?** If yes, the fee wait and tax check apply. If the
   account itself is new, add `--new-account` for "asap" (uses a dated queue claim, not a rule).
-- **Demo** planned? **Next Fest** edition (`feb-2027`, `june-2027`, or a start date)? Has the game
+- **Demo** planned? **Next Fest** edition (`auto`, `june-2027`, or a start date; `feb-2027` was cancelled by Valve)? Has the game
   been in a Next Fest before (then it cannot join again)?
 - **Seasonal sale** they want to discount in, if any (`--join-sale`).
 - **Owners:** who does store work and who does press. Default owners are `you`, `marketing`,
@@ -47,11 +47,11 @@ It is connected when your tool list has `plan_marketing_timeline`. Any Manalens 
 connection can call it. Call it with the same answers you give the script:
 
 ```json
-{"launch": "2027-05-20", "demo": true, "next_fest": "feb-2027", "early_access": false,
+{"launch": "2027-05-20", "demo": true, "next_fest": "june-2027", "early_access": false,
  "first_game": true, "platforms": ["itch"]}
 ```
 
-`next_fest` is `auto`, `none` or an edition id such as `feb-2027`. Map the result into
+`next_fest` is `auto`, `none` or an edition id such as `june-2027`. Map the result into
 `launch/timeline.md`:
 
 - `warnings` with `level` `problem`: add each to Problems, next to the script's `PROBLEM:` lines.
@@ -167,6 +167,8 @@ https://docs.manalens.dev/mcp/overview
 - Rules, sale dates and Next Fest deadlines live in
   [references/steam-rules.md](references/steam-rules.md) with a source and a read date per row.
   Valve pages were read by Manalens on 18 and 19 November 2026.
+- Valve cancelled Steam Next Fest February 2027 (Steamworks page read 3 December 2026); the script
+  rejects `feb-2027` and `auto` picks the next real edition, June 2027 (14 to 21 June).
 - Valve's announced calendar ends with the Summer Sale 2027 (8 July 2027). The Autumn Sale 2027
   and Next Fest October 2027 have no dates yet: add them to the rules table when Valve does.
 - Build review backlog of up to 12 business days: Valve announcement, 3 November 2026. Queue
@@ -177,4 +179,4 @@ https://docs.manalens.dev/mcp/overview
 - Manalens MCP `plan_marketing_timeline`, checked 2026-11-26: new, so its name and fields can
   still change. Match on the tool list.
 
-Last verified 2026-11-26.
+Last verified 2026-12-03.

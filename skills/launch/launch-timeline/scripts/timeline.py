@@ -12,7 +12,7 @@ references/steam-rules.md, which this script parses. Edit that file when Valve c
          Next Fest without a demo, a Next Fest registration that has closed.
 
 Examples:
-  timeline.py plan 2027-05-20 --demo --next-fest feb-2027 --out-dir launch --ics
+  timeline.py plan 2027-05-20 --demo --next-fest june-2027 --out-dir launch --ics
   timeline.py plan asap --today 2026-11-26
   timeline.py check 2026-12-03 --coming-soon 2026-11-30 --join-sale 2026-12-17
 
@@ -139,6 +139,11 @@ def earliest_launch(args, R, C, today):
     return out
 
 
+CANCELLED_EDITIONS = {"feb-2027": "2027-02-22", "2027-02-22": "2027-02-22"}
+CANCELLED_MSG = ("Steam Next Fest February 2027 was cancelled by Valve (Steamworks page read 3 December 2026). "
+                 "Use june-2027, auto or none.")
+
+
 def find_edition(value, editions):
     for e in editions:
         if value in (e["id"], e["start"]):
@@ -175,6 +180,19 @@ def build(args, R, C, events, editions, announced_until):
 
     # Next Fest
     edition = None
+    if args.next_fest and args.next_fest.lower() in CANCELLED_EDITIONS:
+        sys.exit(f"error: {args.next_fest}: {CANCELLED_MSG}")
+    if args.next_fest and args.next_fest.lower() == "none":
+        args.next_fest = None
+    if args.next_fest and args.next_fest.lower() == "auto":
+        pool = [e for e in editions if e["register_by_d"] >= args.today and (launch is None or e["end_d"] < launch)]
+        pool.sort(key=lambda e: e["start_d"])
+        if pool:
+            args.next_fest = pool[0]["id"]
+            P.notes.append(f"auto: next Next Fest edition is {pool[0]['name']}.")
+        else:
+            args.next_fest = None
+            P.notes.append("auto: no Next Fest edition with open registration ends before launch; none planned.")
     if args.next_fest:
         edition = find_edition(args.next_fest, editions)
         if edition is None:
@@ -400,7 +418,7 @@ def main():
     p.add_argument("launch", help="launch date YYYY-MM-DD, or 'asap'")
     p.add_argument("--today", help="today's date (default: system date)")
     p.add_argument("--demo", action="store_true", help="the game will have a demo")
-    p.add_argument("--next-fest", help="edition id (feb-2027, june-2027) or its start date")
+    p.add_argument("--next-fest", help="edition id (june-2027), its start date, auto (next real edition) or none; feb-2027 was cancelled")
     p.add_argument("--next-fest-before", action="store_true", help="the game was already in a Next Fest")
     p.add_argument("--coming-soon", help="date the Coming Soon page goes (or went) public")
     p.add_argument("--join-sale", action="append", help="seasonal sale you want to discount in (start date or name); repeatable")
