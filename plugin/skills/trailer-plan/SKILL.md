@@ -205,11 +205,11 @@ Steamworks UTM Analytics (counted within 72 hours, final after about 4 days), an
   documentation, as read by Manalens on 18 and 24 November 2026.
 - YouTube 1080p bit rates (8 and 12 Mbps) and 48 kHz AAC-LC: YouTube Help, recommended upload
   encoding settings, as of November 2026.
-- Next Fest trailer pull dates: February 2027 fest, Valve pulls trailers 18 January 2027,
-  opt-out by 11 February 2027; June 2027 fest, pull 3 May 2027, opt-out by 3 June 2027 (Manalens
-  Next Fest checklist, from Valve). Check the current fest page.
+- Next Fest trailer pull dates: June 2027 fest, Valve pulls trailers 3 May 2027, opt-out by
+  3 June 2027 (Steamworks June 2027 page, read 3 December 2026). The February 2027 fest was
+  cancelled by Valve (Steamworks page read 3 December 2026). Check the current fest page.
 - The -14 LUFS loudness target is our practice, not a Valve or YouTube rule.
 - Lengths and shot timing are trailer editors' advice (Derek Lieu 2021, GameDiscoverCo 2022), not
   platform rules. See [references/sources.md](references/sources.md).
 
-Last verified 2026-11-26.
+Last verified 2026-12-03.

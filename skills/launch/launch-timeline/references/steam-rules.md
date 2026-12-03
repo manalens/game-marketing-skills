@@ -56,9 +56,8 @@ Seasonal sales have no registration. A game discounts in one only if it released
 | name | kind | start | end | source | checked |
 |---|---|---|---|---|---|
 | Steam Winter Sale 2026 | Seasonal sale | 2026-12-17 | 2027-01-04 | https://partner.steamgames.com/doc/marketing/upcoming_events | 2026-11-18 |
-| Steam Next Fest: February 2027 | Next Fest | 2027-02-22 | 2027-03-01 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 | 2026-11-18 |
 | Steam Spring Sale 2027 | Seasonal sale | 2027-03-18 | 2027-03-25 | https://partner.steamgames.com/doc/marketing/upcoming_events | 2026-11-18 |
-| Steam Next Fest: June 2027 | Next Fest | 2027-06-14 | 2027-06-21 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 | 2026-11-18 |
+| Steam Next Fest: June 2027 | Next Fest | 2027-06-14 | 2027-06-21 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 | 2026-12-03 |
 | Steam Summer Sale 2027 | Seasonal sale | 2027-06-24 | 2027-07-08 | https://partner.steamgames.com/doc/marketing/upcoming_events | 2026-11-18 |
 | Steam Next Fest: October 2027 | Next Fest | TBD | TBD | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest | 2026-11-18 |
 | Steam Autumn Sale 2027 | Seasonal sale | TBD | TBD | https://partner.steamgames.com/doc/marketing/upcoming_events | 2026-11-18 |
@@ -68,9 +67,10 @@ Seasonal sales have no registration. A game discounts in one only if it released
 
 All times are Pacific. Registration is from the base game, not the demo.
 
+Cancelled: Steam Next Fest February 2027 (`feb-2027`, 2027-02-22 to 2027-03-01) was cancelled by Valve; the Steamworks page is titled "CANCELLED" (read 3 December 2026). Do not re-add it. `timeline.py` rejects `feb-2027`.
+
 | id | name | start | end | register_by | press_preview_submit | all_items_submit | press_preview | source |
 |---|---|---|---|---|---|---|---|---|
-| feb-2027 | Steam Next Fest: February 2027 | 2027-02-22 | 2027-03-01 | 2027-01-10 | 2027-01-18 | 2027-02-01 | 2027-02-11 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027 |
 | june-2027 | Steam Next Fest: June 2027 | 2027-06-14 | 2027-06-21 | 2027-04-25 | 2027-05-10 | 2027-05-24 | 2027-06-03 | https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027 |
 
 ## Claims
@@ -95,11 +95,11 @@ Shown in the plan as context with their date. Not Valve rules.
 - **Next Fest:** one edition per game, ever. The game must not release before the edition ends.
   The base game page must be public to register. A demo must be public when the fest starts.
   Cancelling a registration before the fest frees the game for a later edition.
-- **Next Fest trailer:** Next Fest runs three times a year (February, June and October). Valve
+- **Next Fest trailer:** Next Fest runs up to three times a year; the February 2027 edition was cancelled, so the next ones are June and October 2027. Valve
   picks games for its fest trailer from a publicly visible trailer on the base game page, and
   accepts no alternative videos. Press Preview starts 11 days before the fest (Steamworks, Steam
   Next Fest, https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest, read
-  26 Nov 2026).
+  26 Nov 2026; June 2027 dates re-read 3 Dec 2026).
 - **Announcements:** the last two announcements tied to a product show below its DLC section on
   the store page; all followers get them in their activity feed. Event text and images can be
   localized; a missing language falls back to English (Steamworks, Events and Announcements

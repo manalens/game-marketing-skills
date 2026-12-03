@@ -121,4 +121,4 @@ missing.
 - To refresh the table, rebuild it from the Manalens content (outside-festivals.ts,
   steam-events-2027.ts, steam-fest-finder.ts) and run `events.py validate`.
 
-Last verified 2026-11-26.
+Last verified 2026-12-03.
