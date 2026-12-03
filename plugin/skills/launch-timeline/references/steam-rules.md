@@ -23,7 +23,7 @@ make a hard deadline.
 | app_fee_wait_days | 21 | days | Wait between paying the app fee and releasing that game (first titles on an account) | valve | https://partner.steamgames.com/doc/gettingstarted/onboarding | 2026-11-19 |
 | tax_check_days | 30 | days | Tax verification "may take up to 30 days" | valve | https://partner.steamgames.com/doc/gettingstarted/onboarding | 2026-11-19 |
 | page_review_business_days | 7 | business_days | Submit the store page at least 7 business days before you want it live (review typically 3 to 5) | valve | https://partner.steamgames.com/doc/store/review_process | 2026-11-19 |
-| build_review_business_days | 7 | business_days | Plan at least 7 business days for build review (typically 3 to 5) | valve | https://partner.steamgames.com/doc/store/review_process | 2026-11-19 |
+| build_review_business_days | 7 | business_days | Our rule of thumb of 7 business days for build review; Valve's docs state no build time (read 2026-12-03), its 3 Nov 2026 announcement says typically 3 to 5 | practice | https://partner.steamgames.com/doc/store/releasing | 2026-12-03 |
 | build_backlog_business_days | 12 | business_days | Build review "taking up to 12 business days" (Valve announcement, 3 Nov 2026) | valve | https://steamcommunity.com/groups/steamworks/announcements/detail/696528162820984746 | 2026-11-19 |
 | coming_soon_min_days | 14 | days | A new product needs a public Coming Soon page for at least two weeks before release | valve | https://partner.steamgames.com/doc/store/coming_soon | 2026-11-19 |
 | calendar_page_days | 60 | days | Exact release date set at least 60 days ahead to be eligible for the dedicated Personal Calendar page | valve | https://partner.steamgames.com/doc/marketing/visibility/personalcalendar | 2026-11-18 |
