@@ -31,7 +31,7 @@ From `describe_schema` and the Explorer docs:
 - `sessions` follows the date range by itself. Never add a date condition to it.
 - A player here is `if(user_id != '', user_id, anonymous_id)`. That joins only the rows that carry
   the `user_id`. Manalens's own funnel and retention charts also join IDs linked by `identify()`
-  or a handoff link, so their counts can be higher.
+  or cross-domain tracking, so their counts can be higher.
 - Numbers in `properties` (such as `level: 3`) are not strings. Read them with
   `JSONExtractFloat`, or with `trim(BOTH '"' FROM JSONExtractRaw(properties, 'level'))` when the
   value can be a number or a name.

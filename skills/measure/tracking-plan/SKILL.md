@@ -71,7 +71,7 @@ Look in the repo first. Ask only for what is missing.
    | `play` | `level_start`, `level_complete`, `level_fail` (`level`, `attempt`, `score`); one `feature_used` | Your code |
    | `return` | `session_start`, `session_end` (`duration_s`) | Game SDK |
    | `purchase` | `purchase` (`amount_cents`, `currency`, `store`) for in-game or own-site sales | Your code or server |
-   | `identity` | `website_opened` from the game with a handoff link; `identity_handoff` on the site | Your code; web SDK |
+   | `identity` | `website_opened` from the game with a cross-domain link; `alias` (`previous_id`) on the site | Your code; web SDK |
    | `health` | `settings_changed` (`setting`, `value`); `error`; `game_crash` | Your code; game SDK |
 
    - Runs, not levels: `run_start` and `run_end` with `outcome`. Matches: `match_start`,
@@ -121,12 +121,13 @@ Look in the repo first. Ask only for what is missing.
      key; the Publishable key (`mana_pk_`) is the only one that goes in a build. Leave a
      `YOUR_PUBLISHABLE_KEY` placeholder if the user has not given one.
    - Do not send `game_open`, `session_*`, `error` or `game_crash` by hand: the game SDKs do.
-   - Every link from the game to the site goes through `Manalens.get_handoff_url(url)` (Godot),
-     `Manalens.GetHandoffUrl(url)` (Unity), `GetHandoffUrl` (Unreal) or `manalens.getHandoffUrl(url)`
-     (a browser game on a portal, web SDK 0.10.0), so the web visit joins this player.
+   - Every link from the game to the site goes through `Manalens.get_cross_domain_url(url)`
+     (Godot), `Manalens.GetCrossDomainUrl(url)` (Unity), `GetCrossDomainUrl` (Unreal) or
+     `manalens.getCrossDomainUrl(url)` (a browser game on a portal, web SDK 0.10.0), so the web
+     visit joins this player.
    - Store buttons send `wishlist_clicked` first, then open the tagged store URL.
    - Consent: if needed, `consent_required: true` and a call to `set_consent()` from a consent
-     screen. Kids' games: consent mode, no `identify()`, no `get_handoff_url()`.
+     screen. Kids' games: consent mode, no `identify()`, no `get_cross_domain_url()`.
    - No Manalens? Add the stub wrapper from `references/sdk-calls.md` section 7 and call it
      everywhere. Never call two tools from game code directly.
    - Show the diff. Do not commit.
@@ -152,7 +153,7 @@ Look in the repo first. Ask only for what is missing.
 - `analytics/tracking-plan.csv`: one row per event, the six columns above.
 - `analytics/tracking-plan.md`: questions, event table with hooks, UTM rules, consent and privacy
   notes, the check command, and a "cannot show" list.
-- Code changes: the SDK init, the track calls, the handoff links, and (without Manalens) one
+- Code changes: the SDK init, the track calls, the cross-domain links, and (without Manalens) one
   analytics wrapper file. Shown as a diff, not committed.
 
 ## Measure
@@ -200,12 +201,13 @@ Look in the repo first. Ask only for what is missing.
 ## Version notes
 
 - Manalens SDKs (docs read 2026-11-26): Godot 4 addon (`init`, `track`, `identify`, `set_consent`,
-  `get_handoff_url`; automatic `game_open`, `session_start`, `session_end`, `error` on 4.5+,
-  `game_crash`), Unity (`Init`, `Track`, `GetHandoffUrl`), Unreal (settings, `Track` with three
-  maps, `GetHandoffUrl`), web SDK (`track`, automatic page views and UTM, `identity_handoff`). Handoff
-  links expire after 10 minutes. Event limits: names 1 to 128 characters, at most 50 properties and
-  8 KB, string values cut at 1,024 characters. Events older than 7 days are refused. Platform,
-  storefront, app version, build and engine travel in each event's context.
+  `get_cross_domain_url`; automatic `game_open`, `session_start`, `session_end`, `error` on 4.5+,
+  `game_crash`), Unity (`Init`, `Track`, `GetCrossDomainUrl`), Unreal (settings, `Track` with three
+  maps, `GetCrossDomainUrl`), web SDK (`track`, automatic page views and UTM, `alias` with
+  `previous_id` from `mn_aid`). Cross-domain links do not expire. Event limits: names 1 to 128
+  characters, at most 50 properties and 8 KB, string values cut at 1,024 characters. Events older
+  than 7 days are refused. Platform, storefront, app version, build and engine travel in each
+  event's context.
 - Google GA4 recommended events for games: 11 names (Google Analytics Help, read 2026-11-26).
 - Manalens MCP: `get_analytics` reports `kpis`, `event_timeseries`, `top_pages`, `top_sources`,
   `top_events`; filter fields include `event`, `app_build` and `properties.<key>`.

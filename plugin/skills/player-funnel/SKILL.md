@@ -180,14 +180,14 @@ Look in the repo first. Ask only for what is missing.
 - **Lower counts than expected:** players did steps in another order, skipped one, or played on
   a second device. Remove a middle step, or check with a User paths chart.
 - **Website and game are two people:** a native build has its own ID. A funnel from store visit
-  to first open only joins with `identify()`, a handoff link, or install matching. Without one,
+  to first open only joins with `identify()`, cross-domain tracking, or install matching. Without one,
   start the funnel at `game_open` and read the store step from store data.
 - **Retention looks like 0% for new weeks:** days that have not happened yet. The script and the
   SQL leave them out; spreadsheets often do not.
 - **Last day is partial:** an export that ends today undercounts today. End the range yesterday.
 - **Steam UTM tags stop at the store:** Steam counts tagged visits and wishlists in Steamworks,
   but the game build never sees the tag. Source per install comes from your website (install
-  matching, a handoff link) or a separate demo key or build per channel.
+  matching, cross-domain tracking) or a separate demo key or build per channel.
 - **Correlation:** TikTok players retaining worse may mean a younger or more casual audience, not
   bad content. Say "goes with", never "causes".
 - **Numbers as strings:** `level` may be `3` or `"3"`. The script compares both; in SQL use
