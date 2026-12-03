@@ -123,7 +123,7 @@ https://docs.manalens.dev/mcp/overview
    whole range, no UTM filter, download the CSV (needs **View Marketing Traffic Data**). For
    source or campaign totals, also export a view without UTM Content if Steamworks offers it,
    because Steam hides small combinations. Walkthrough:
-   https://manalens.dev/blog/steamworks-utm-report?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=attribution_report . Ask for the spend sheet and, if they have
+   https://manalens.dev/blog/steam-utm-tracking?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=attribution_report . Ask for the spend sheet and, if they have
    it, sales per group. Report back with the file paths.
 
    Steam UTM is effectively **last click within 72 hours**: a wishlist or purchase counts only
