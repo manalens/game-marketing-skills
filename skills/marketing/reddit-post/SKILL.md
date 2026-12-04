@@ -31,7 +31,9 @@ policy, weekly threads, source and confidence) is
    poly, web game). Genre and look decide most subreddits.
 2. **Media:** clip and GIF paths, or ask the user to make them with `clip-cut`. Reddit autoplays
    muted, so each clip must start mid-action.
-3. **Link target:** Steam page, demo, itch.io or a browser build.
+3. **Link target:** Steam page, demo, itch.io or a browser build. If there is no Steam page,
+   mailing list or Discord yet, stop and say so: a post that takes off then has nowhere to send
+   people, and those wishlists are lost (60 Mistakes, mistake 4). Make the page first.
 4. **History:** the user's last post per subreddit. Read `marketing/reddit/tracker.csv` if it
    exists; otherwise ask the user to check their Reddit profile.
 5. **The account:** its age and karma in the subs you plan to use. Moderators check whether you
@@ -97,6 +99,8 @@ https://docs.manalens.dev/mcp/overview
      the post unless the sub allows it; offer it in a reply when asked.
    - Feedback subs: ask a real question you will act on. Never dress promotion up as feedback.
    - One first comment per post: who you are, what the game is, the link, credits (music).
+     End it with one clear ask, such as "Wishlist on Steam" or "Try the demo" (60 Mistakes,
+     mistake 33). Where the sub allows no link, the ask waits for a reply.
    - Shape: 4:5 fills the phone feed; 16:9 for desktop-heavy and tech subs; GIF where video is
      not allowed or for comment replies. Use `clip-cut` to make them.
 3. **Tag each link** (docs/LINKS.md): `utm_source=reddit`, `utm_campaign=<beat>`, and the post ID
@@ -223,7 +227,10 @@ Reddit's own rules, all read 2026-11-26:
   https://redditinc.com/policies/reddit-rules
 - How To Market A Game, Laysara case (Chris Zukowski, 10 January 2022).
   https://howtomarketagame.com/2022/01/10/how-a-two-person-team-earned-11000-wishlists-with-one-reddit-post/
+- Chris Zukowski, "60 Mistakes" ebook (May 2023; read 4 December 2026): mistake 4 (a Steam page, mailing list or Discord before you post)
+  and mistake 33 (a call to action in every post).
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
 - Squeaky Wheel, Reddit ads for Glyphica (Ryan Sumo, 21 June 2024).
   https://www.squeakywheel.ph/blog/how-many-wishlists-can-500-worth-of-reddit-ads-get-you
 
-Last verified 2026-11-26.
+Last verified 2026-12-04.
