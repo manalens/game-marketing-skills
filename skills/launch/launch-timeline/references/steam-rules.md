@@ -82,6 +82,7 @@ Shown in the plan as context with their date. Not Valve rules.
 | claim_new_account_days | 47 | days | Queue for a new Steamworks account to clear onboarding "right now" | How To Market A Game, howtomarketagame.com/2026/11/19/3-new-steam-tools/ | 2026-11-19 |
 | claim_build_review_days | 15 | days | Build review queue "right now" | How To Market A Game, howtomarketagame.com/2026/11/19/3-new-steam-tools/ | 2026-11-19 |
 | claim_demo_live_days | 19 | days | Top 25 October 2026 Next Fest demos had been live about 19 days on average before the fest | How To Market A Game, 21 Oct 2026 | 2026-10-21 |
+| claim_setup_to_page_weeks | 10 | weeks | First-time studios should budget 8 to 10 weeks from Steamworks account setup to a live Coming Soon page | Immutable, immutable.com/guides/how-to-market-an-indie-game | 2026-12-04 |
 | claim_press_build_weeks | 3 | weeks | 67% of 150+ journalists want review builds 3 weeks or more ahead (2024 survey) | Big Games Machine survey via trapster.gg | 2026-11-18 |
 
 ## Notes on the rules
@@ -111,6 +112,24 @@ Shown in the plan as context with their date. Not Valve rules.
   Content Survey, https://partner.steamgames.com/doc/gettingstarted/contentsurvey, read
   26 Nov 2026). Game Developer reported on 16 Jan 2026 that marketing assets and the store page
   count too (https://www.gamedeveloper.com/business/valve-tweaks-and-clarifies-ai-disclosure-rules-for-steam).
+- **The name locks at page review.** Once the store page passes review, you cannot change the
+  game's name unless the game has unlocked Profile Features; ask Steamworks support in advance
+  (Steamworks, Product Name, https://partner.steamgames.com/doc/store/editing/name, read
+  4 Dec 2026). Run a name check before the first page submission.
+- **Page before posts.** Chris Zukowski's mistake #4 is talking about the game before a Steam
+  page, a mailing list, or a Discord server exists: a post that goes viral then has nowhere to
+  send players (Zukowski, "60 mistakes" ebook,
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf, read
+  4 Dec 2026). Plan the Coming Soon page before the devlog and the community.
+- **Update Visibility Rounds:** each game starts with 5, shared by Early Access and full release.
+  Valve may grant more to games that sell well; do not count on it (Steamworks, Update Visibility
+  Rounds, https://partner.steamgames.com/doc/marketing/visibility/update_rounds, read 4 Dec 2026).
+  Save them for big updates.
+- **Next Fest effort:** Immutable says more than half of Next Fest gains are in by the end of
+  day 3, and rates 10 or more creators confirmed before day 1 as ready (Immutable, "How to market
+  an indie game", https://www.immutable.com/guides/how-to-market-an-indie-game, read 4 Dec 2026).
+  Valve shows the fest's games in random order in the first few days (Steamworks, Steam Next
+  Fest, read 4 Dec 2026). Practice, not Valve rules.
 - **Weekend releases** show on the Personal Calendar on the next Monday. Valve's date picker hides
   weekends and Valve does not recommend them.
 - **Wishlist emails Steam sends:** at release (and at leaving Early Access), once for the demo

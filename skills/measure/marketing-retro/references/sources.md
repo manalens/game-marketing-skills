@@ -3,7 +3,8 @@
 Written in our own words. Checked 2026-11-26.
 
 - Steamworks, UTM Analytics: https://partner.steamgames.com/doc/marketing/utm_analytics
-  (which links count, the metrics, the 72-hour conversion window).
+  (which links count, the metrics, the 72-hour conversion window, conversions final 4 days
+  after the visit; re-read 4 December 2026).
 - Manalens docs, Steam integration: https://docs.manalens.dev/integrations/steam: column names
   matched by name, Total row skipped, conversions final after about 4 days, one-day exports when a
   file has no date column. Re-read 26 November 2026: the UTM CSV import is live in

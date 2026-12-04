@@ -11,7 +11,10 @@ this skill through the Manalens website content (files named below), which cites
 - Steamworks, Supported currencies: https://partner.steamgames.com/doc/store/pricing/currencies
 - Valve, "Updates to Pricing Conversion Tools", 27 March 2026:
   https://steamcommunity.com/groups/steamworks/announcements/detail/501722749836722406
-- Steamworks, Discounting: https://partner.steamgames.com/doc/marketing/discounts (read 2026-11-18)
+- Steamworks, Discounting: https://partner.steamgames.com/doc/marketing/discounts (read 2026-11-18;
+  re-read 2026-12-04: launch discount suggested at about 10% to 15%, at most 40%, 7 to 14 days;
+  no discount for 30 days after release except the launch discount; 30 days between discounts;
+  20% or more triggers the wishlist email)
 - Steamworks, Seasonal Sales: https://partner.steamgames.com/doc/marketing/discounts/seasonalsales
 - Steamworks, Daily Deals: https://partner.steamgames.com/doc/marketing/discounts/dailydeal
 - Valve, "Upcoming Changes to the Discounts and Events Section on Steam", 29 September 2026:

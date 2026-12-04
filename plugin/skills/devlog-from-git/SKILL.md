@@ -28,6 +28,12 @@ Writes `marketing/devlog/<YYYY-MM-DD>.md`. Hand each chosen brief to `shorts-scr
 3. **What the public build is:** the demo or the release a viewer can play. A change that is not
    in it yet can be a "coming soon" Update, never a promise.
 4. **`marketing/rules.md`:** the do-not-say list (spoilers, names, dates). Ask once if missing.
+5. **Is the Steam page live?** If not, say so first: put up the Coming Soon page, and a
+   mailing list or Discord, before you post devlogs. A post that takes off needs somewhere to
+   send players (Chris Zukowski's mistake #4, "60 mistakes" ebook, read 4 December 2026).
+6. **Channels:** pick 2 or 3 channels the team can post on every week. Flockbay says 2 or 3
+   channels done every week usually do more than 5 done now and then (Flockbay, "Indie game
+   marketing plan", read 4 December 2026).
 
 ## Workflow
 
@@ -136,6 +142,14 @@ story types (bug, cut, glow-up) hold viewers, and mine those first next time.
 
 ## Version notes
 
-Uses only `git` (any version from 2.20). No platform facts to go stale.
+Uses only `git` (any version from 2.20).
 
-Last verified 2026-11-26.
+Sources for the two practice notes in Inputs, read 4 December 2026:
+
+- Chris Zukowski, "60 mistakes" ebook, mistake #4 (talking about the game without a Steam page,
+  a mailing list, or a Discord server):
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
+- Flockbay, "Indie game marketing plan" (two or three channels you will keep up every week):
+  https://flockbay.com/blog/indie-game-marketing-plan/
+
+Last verified 2026-12-04.

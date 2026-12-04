@@ -109,7 +109,8 @@ connect Manalens (14-day trial): https://docs.manalens.dev/mcp/overview
    - **Spikes:** each spike, what was near it, and the extra adds above baseline. For "nothing
      logged" rows, ask the user what happened and add it to events.csv.
    - **Did Next Fest (or a festival) work:** the Events table's extra adds. Compare with the
-     range in Version notes, not with one famous game.
+     range in Version notes, not with one famous game. Most of the gain comes early: Immutable
+     says more than half is in by the end of day 3, so read days 1 to 3 on their own.
    - **Conversion:** the rate, next to the cited ranges. See [references/benchmarks.md](references/benchmarks.md).
    - **Outlook:** the three cases, with the caveats. Never write one number as the forecast.
    - **Context and decision** (our practice): one line of context per big change that the user
@@ -173,6 +174,9 @@ numbers by UTM tag belong in `marketing-retro`.
 - **Early conversion reads run high:** Steam refunds a game on request within 14 days of purchase
   if it was played for under 2 hours. Call the 7-day conversion provisional; the 30-day run is
   close to final.
+- **Old Popular Upcoming numbers:** guides from before June 2026 quote a fixed wishlist count
+  for Popular Upcoming. That bar is gone and the new one is far higher. Never quote the old
+  number; use the Version notes.
 - **Benchmarks from memory:** compare only with the ranges in `references/benchmarks.md`, each
   with its date and source. An AI tool that quotes a benchmark from memory may give an old or
   invented number.
@@ -200,4 +204,8 @@ numbers by UTM tag belong in `marketing-retro`.
   the Steamworks sync by GMT day, with no total outstanding count; `get_steam_stats` with `report` `utm` reads the
   user's Steam UTM import. Tool names can still change: match on the tool list. Sources and
   benchmark details: [references/sources.md](references/sources.md).
-- Last verified 2026-11-26.
+- Next Fest entry bar (practice; Valve sets none): 2,000 or more wishlists before the fest
+  (Chris Zukowski, How To Market A Game, read 4 December 2026), or about 1,000 plus 10 or more a
+  day (Immutable, read 4 December 2026). Details in
+  [references/benchmarks.md](references/benchmarks.md).
+- Last verified 2026-12-04.
