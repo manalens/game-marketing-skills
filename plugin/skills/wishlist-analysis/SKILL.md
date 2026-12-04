@@ -174,8 +174,8 @@ numbers by UTM tag belong in `marketing-retro`.
 - **Early conversion reads run high:** Steam refunds a game on request within 14 days of purchase
   if it was played for under 2 hours. Call the 7-day conversion provisional; the 30-day run is
   close to final.
-- **Old Popular Upcoming numbers:** guides from before June 2026 quote a fixed wishlist count
-  for Popular Upcoming. That bar is gone and the new one is far higher. Never quote the old
+- **Old Popular Upcoming numbers:** a fixed wishlist count for Popular Upcoming from before
+  June 2026 is out of date. That bar is gone and the new one is far higher. Never quote the old
   number; use the Version notes.
 - **Benchmarks from memory:** compare only with the ranges in `references/benchmarks.md`, each
   with its date and source. An AI tool that quotes a benchmark from memory may give an old or
