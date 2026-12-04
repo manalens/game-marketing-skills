@@ -11,8 +11,13 @@ utm_campaign=game_marketing_skills and utm_content=<skill name with underscores>
 docs, utm_source=github, utm_campaign=game_marketing_skills and a utm_content place. No utm_medium.
 A SKILL.md has at most MAX_MANALENS_LINKS manalens.dev links. "free plan" and "free tool(s)" are
 never said about Manalens.
+
+facts.json (the Steam rules and benchmarks the skills state): every row has the fields, a known
+kind, an https source and a read date; each skill it lists states its value; and a row of the
+launch-timeline rules table with the same key has the same value and source.
 """
 import argparse
+import datetime
 import json
 import re
 import subprocess
@@ -143,6 +148,81 @@ def lint_skill(skill_dir, triggers, market, run_scripts):
     return errs
 
 
+FACT_FIELDS = ["id", "rule", "value", "unit", "kind", "source", "source_url", "read_date", "skills", "terms"]
+FACT_KINDS = {"steam_rule", "benchmark"}
+FACT_ID = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
+RULES_TABLE = ROOT / "skills/launch/launch-timeline/references/steam-rules.md"
+
+
+def value_forms(value):
+    """The ways a skill may write a number: 2000, 2,000; and 100k for whole thousands."""
+    forms = {str(value), f"{value:,}"}
+    if value >= 1000 and value % 1000 == 0:
+        forms.add(f"{value // 1000}k")
+    return forms
+
+
+def skill_text(skill_dir):
+    """SKILL.md and every references/*.md of a skill, as one text."""
+    return "\n".join(f.read_text(encoding="utf-8") for f in [skill_dir / "SKILL.md", *sorted((skill_dir / "references").glob("*.md"))] if f.exists())
+
+
+def lint_facts(skills):
+    """Problems in facts.json (see the module docstring)."""
+    path = ROOT / "facts.json"
+    if not path.exists():
+        return ["facts.json is missing"]
+    text = path.read_text(encoding="utf-8")
+    if "\u2014" in text or "\u2013" in text:
+        return ["facts.json: contains an em or en dash"]
+    facts = json.loads(text).get("facts")
+    if not isinstance(facts, list) or not facts:
+        return ["facts.json: needs a non-empty facts list"]
+    by_name = {s.name: s for s in skills}
+    rules = {}
+    for line in RULES_TABLE.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 7 and FACT_ID.match(cells[0]) and re.match(r"^\d+$", cells[1]):
+            rules[cells[0]] = (int(cells[1]), cells[5])
+    errs, seen = [], set()
+    today = datetime.date.today()
+    for i, fact in enumerate(facts):
+        where = f"facts.json: {fact.get('id', f'row {i}')}"
+        if list(fact) != FACT_FIELDS:
+            errs.append(f"{where}: fields must be {', '.join(FACT_FIELDS)} in that order")
+            continue
+        if not FACT_ID.match(fact["id"]) or fact["id"] in seen:
+            errs.append(f"{where}: id must be unique, lower case with underscores")
+        seen.add(fact["id"])
+        if not isinstance(fact["value"], int) or isinstance(fact["value"], bool) or fact["value"] <= 0:
+            errs.append(f"{where}: value must be a positive whole number")
+            continue
+        if fact["kind"] not in FACT_KINDS:
+            errs.append(f"{where}: kind must be one of {sorted(FACT_KINDS)}")
+        if not fact["rule"].strip() or not fact["unit"].strip() or not fact["source"].strip():
+            errs.append(f"{where}: rule, unit and source must not be empty")
+        if not fact["source_url"].startswith("https://"):
+            errs.append(f"{where}: source_url must be an https link")
+        try:
+            read = datetime.date.fromisoformat(fact["read_date"])
+            if read > today:
+                errs.append(f"{where}: read_date is in the future")
+        except (TypeError, ValueError):
+            errs.append(f"{where}: read_date must be YYYY-MM-DD")
+        if not fact["terms"] or any(not t or t != t.lower() for t in fact["terms"]):
+            errs.append(f"{where}: terms must be a list of lower-case words")
+        if not fact["skills"]:
+            errs.append(f"{where}: list at least one skill that states it")
+        for name in fact["skills"]:
+            if name not in by_name:
+                errs.append(f"{where}: no skill {name}")
+            elif not any(re.search(rf"(?<![\d,.]){re.escape(form)}(?![\d,])", skill_text(by_name[name]), re.I) for form in value_forms(fact["value"])):
+                errs.append(f"{where}: skill {name} does not state {fact['value']}")
+        if fact["id"] in rules and rules[fact["id"]] != (fact["value"], fact["source_url"]):
+            errs.append(f"{where}: differs from the {fact['id']} row in {RULES_TABLE.relative_to(ROOT)}")
+    return errs
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--no-scripts", action="store_true", help="skip running each script's --help")
@@ -169,6 +249,7 @@ def main():
                 errors.append(f"{doc.relative_to(ROOT)}: never say 'free plan' or 'free tools' about Manalens")
             if "\u2014" in text or "\u2013" in text:
                 errors.append(f"{doc.relative_to(ROOT)}: contains an em or en dash")
+    errors += lint_facts(skills)
     for t in triggers:
         if t.get("kind") not in {"should", "near-miss"}:
             errors.append(f"evals: {t.get('id')} kind must be 'should' or 'near-miss'")
