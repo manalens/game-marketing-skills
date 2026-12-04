@@ -139,7 +139,8 @@ Steamworks traffic report (tag pages, More Like This, Discovery Queue, search). 
 each tag change under "Changes", then compare the 4 weeks before with the 4 weeks after. Change
 one thing at a time: a tag change in the same week as a festival or a trailer cannot be read on
 its own. After a demo, a fest or launch, ask the user to export the public top 20 again and rerun
-the check: player-applied tags can push yours down. `marketing-retro` reads the change dates next
+the check: player-applied tags can push yours down. Between those moments, open the Tag Wizard
+once a month and remove wrong player tags (60 Mistakes, mistake 16). `marketing-retro` reads the change dates next
 to the UTM rows from [docs/LINKS.md](https://github.com/manalens/game-marketing-skills/blob/main/docs/LINKS.md).
 
 ## Gotchas
@@ -173,4 +174,4 @@ to the UTM rows from [docs/LINKS.md](https://github.com/manalens/game-marketing-
 - Bundled benchmark: Manalens snapshot of 18 November 2026 (`scripts/benchmark_tags.json`).
 - More detail and sources: [references/tag-guide.md](references/tag-guide.md).
 
-Last verified 2026-11-26.
+Last verified 2026-12-04.

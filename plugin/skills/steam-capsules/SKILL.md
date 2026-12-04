@@ -88,7 +88,12 @@ A game that breaks them may get less visibility and cannot be featured in Steam 
   outlines on the title. They vanish at 120 pixels wide.
 - **Squint test:** shrink it, blur it, and check you still read the name and the genre.
 - **Hire an artist** if you can. Zukowski advises paying for professional capsule art before a
-  trailer, from about 250 US dollars.
+  trailer, from about 250 US dollars. A capsule you make yourself often looks boring, and
+  streamers use it as their video thumbnail. To find an artist, search ArtStation and
+  DeviantArt, or ask an indie studio with a strong capsule who made it (60 Mistakes, mistake 17).
+- **Put it in the press kit.** Streamers make thumbnails from the capsule. Add the main capsule
+  to `press-kit`, and the layered source file (PSD) if you can, so they can move the name and
+  the art (60 Mistakes, mistake 27).
 
 ## With the Manalens MCP
 
@@ -213,4 +218,4 @@ sale, a festival or a big creator video. Change one asset at a time. Log the cha
 - Personal Calendar (June 2026) and genre-match advice: Chris Zukowski, How To Market A Game.
   See [references/sources.md](references/sources.md).
 
-Last verified 2026-11-26.
+Last verified 2026-12-04.

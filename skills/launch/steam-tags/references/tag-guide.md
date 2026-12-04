@@ -100,6 +100,9 @@ Smaller) and 55.1% reached 50+ reviews; Casual had 17,830 games (31.4%, Crowded)
 - Chris Zukowski, How To Market A Game, "How the Steam Personal Calendar affects your launch",
   25 June 2026.
   https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/
+- Chris Zukowski, "60 Mistakes" ebook (May 2023; read 4 December 2026): mistake 6 (do not hide your genre) and mistake 16 (players add
+  tags that can be wrong; run the Tag Wizard once a month).
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
 - Simon Carless, GameDiscoverCo, "Analyzing the top Steam tags", 7 January 2020 (old revenue
   estimates; context only).
 - Manalens Steam tag benchmark snapshot, 18 November 2026: 56,800 games released 2022 to 2025,

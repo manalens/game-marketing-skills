@@ -30,6 +30,9 @@ Written in our own words. Valve pages are the primary source for sizes and rules
 - Chris Zukowski, "How the Steam Personal Calendar affects your launch" (25 June 2026): look like
   your genre at a glance.
   https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/
+- Chris Zukowski, "60 Mistakes" ebook (May 2023; read 4 December 2026): mistake 17 (hire a professional, find artists on ArtStation and DeviantArt or
+  through studios with good capsules) and mistake 27 (capsule art in the press kit, PSD with
+  layers). https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
 - Valve, Content Survey (AI content that ships with the game and players consume, artwork
   included; reviewed like other content), read 26 November 2026:
   https://partner.steamgames.com/doc/gettingstarted/contentsurvey
