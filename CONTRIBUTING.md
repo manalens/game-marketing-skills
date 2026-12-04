@@ -28,6 +28,12 @@ Start from [`templates/SKILL.template.md`](templates/SKILL.template.md).
   the person what to do.
 - **True claims only:** every hook, caption and title the skill writes must be true in the
   current build. Platform numbers (view counts, limits, rules) need a source and a date.
+- **Facts table:** a Steam rule or a market benchmark that a skill states also has a row in
+  [`facts.json`](facts.json). A row has the rule, the value and unit, the kind, the source and
+  its URL, and the read date. It also lists the skills that state the value, and the terms that
+  tie the number to the rule. The kind is `steam_rule` or `benchmark`. The Manalens launch plan
+  and Agent read the same rows. When a source changes, edit the row, then the skills it lists.
+  The lint checks that each listed skill states the value.
 - **Measurable:** each skill ends with a `## Measure` section: the link or tag to add, and the
   number to check later.
 - **Gotchas and Version notes:** one `## Gotchas` section and one `## Version notes` section with

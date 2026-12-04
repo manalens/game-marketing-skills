@@ -1,0 +1,480 @@
+{
+  "note": "One table of the Steam rules and market benchmarks that the skills state, each with its source and the date it was read. The skills, the Manalens launch plan, and the Manalens Agent use these numbers. kind is steam_rule (a Valve rule) or benchmark (one source's market number). skills lists the skills that state the number. terms are words that tie a number in a text to the rule. scripts/lint_skills.py checks every row. When a source changes, edit the row here, then the skills it lists.",
+  "facts": [
+    {
+      "id": "app_fee_usd",
+      "rule": "The Steam Direct fee is 100 US dollars per game. Valve pays it back after the game earns 1,000 US dollars in adjusted gross revenue.",
+      "value": 100,
+      "unit": "usd",
+      "kind": "steam_rule",
+      "source": "Steamworks: App fee",
+      "source_url": "https://partner.steamgames.com/doc/gettingstarted/appfee",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "fee",
+        "steam direct"
+      ]
+    },
+    {
+      "id": "app_fee_wait_days",
+      "rule": "A first game on a Steamworks account waits 21 days between paying the app fee and release.",
+      "value": 21,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Onboarding",
+      "source_url": "https://partner.steamgames.com/doc/gettingstarted/onboarding",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline",
+        "steam-page-review"
+      ],
+      "terms": [
+        "fee"
+      ]
+    },
+    {
+      "id": "tax_check_days",
+      "rule": "Tax verification can take up to 30 days.",
+      "value": 30,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Onboarding",
+      "source_url": "https://partner.steamgames.com/doc/gettingstarted/onboarding",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "tax"
+      ]
+    },
+    {
+      "id": "page_review_business_days",
+      "rule": "Submit the store page for review at least 7 business days before it must be live. Review usually takes 3 to 5 business days.",
+      "value": 7,
+      "unit": "business days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Review process",
+      "source_url": "https://partner.steamgames.com/doc/store/review_process",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline",
+        "steam-page-review"
+      ],
+      "terms": [
+        "store page",
+        "page review"
+      ]
+    },
+    {
+      "id": "build_backlog_business_days",
+      "rule": "Build review took up to 12 business days in the backlog of November 2026.",
+      "value": 12,
+      "unit": "business days",
+      "kind": "steam_rule",
+      "source": "Valve announcement, 3 November 2026",
+      "source_url": "https://steamcommunity.com/groups/steamworks/announcements/detail/696528162820984746",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline",
+        "steam-page-review"
+      ],
+      "terms": [
+        "build"
+      ]
+    },
+    {
+      "id": "coming_soon_min_days",
+      "rule": "A new game needs a public Coming Soon page for at least 14 days (2 weeks) before release.",
+      "value": 14,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Coming Soon",
+      "source_url": "https://partner.steamgames.com/doc/store/coming_soon",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "coming soon"
+      ]
+    },
+    {
+      "id": "calendar_page_days",
+      "rule": "Set an exact release date at least 60 days ahead to be eligible for the Personal Calendar page.",
+      "value": 60,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Personal Calendar",
+      "source_url": "https://partner.steamgames.com/doc/marketing/visibility/personalcalendar",
+      "read_date": "2026-11-18",
+      "skills": [
+        "launch-timeline",
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "calendar_front_days",
+      "rule": "Set an exact release date at least 21 days (3 weeks) ahead to be eligible for the Personal Calendar on the front page.",
+      "value": 21,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Personal Calendar",
+      "source_url": "https://partner.steamgames.com/doc/marketing/visibility/personalcalendar",
+      "read_date": "2026-11-18",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "date_lock_days",
+      "rule": "The release date can change until 14 days (2 weeks) before it. Then it locks.",
+      "value": 14,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Release dates",
+      "source_url": "https://partner.steamgames.com/doc/store/release_dates",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "lock"
+      ]
+    },
+    {
+      "id": "launch_discount_min_pct",
+      "rule": "A launch discount is at least 10 percent.",
+      "value": 10,
+      "unit": "percent",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "steam-pricing"
+      ],
+      "terms": [
+        "launch discount"
+      ]
+    },
+    {
+      "id": "launch_discount_max_pct",
+      "rule": "A launch discount is at most 40 percent, and you set it up before release.",
+      "value": 40,
+      "unit": "percent",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "launch-timeline",
+        "steam-pricing"
+      ],
+      "terms": [
+        "launch discount"
+      ]
+    },
+    {
+      "id": "launch_discount_suggested_pct",
+      "rule": "Valve suggests a launch discount of about 10 to 15 percent.",
+      "value": 15,
+      "unit": "percent",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "steam-pricing"
+      ],
+      "terms": [
+        "launch discount",
+        "suggest"
+      ]
+    },
+    {
+      "id": "launch_discount_min_days",
+      "rule": "A launch discount runs at least 7 days.",
+      "value": 7,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "launch-timeline",
+        "steam-pricing"
+      ],
+      "terms": [
+        "launch discount"
+      ]
+    },
+    {
+      "id": "launch_discount_max_days",
+      "rule": "A launch discount runs at most 14 days.",
+      "value": 14,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "launch-timeline",
+        "steam-pricing"
+      ],
+      "terms": [
+        "launch discount"
+      ]
+    },
+    {
+      "id": "release_cooldown_days",
+      "rule": "No discount for 30 days after release, except the launch discount. A game in this cooldown cannot discount in a seasonal sale.",
+      "value": 30,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "launch-timeline",
+        "steam-pricing"
+      ],
+      "terms": [
+        "after release",
+        "after launch",
+        "of release",
+        "of launch"
+      ]
+    },
+    {
+      "id": "discount_cooldown_days",
+      "rule": "Leave 30 days between discounts. Seasonal sales are the exception.",
+      "value": 30,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "steam-pricing"
+      ],
+      "terms": [
+        "between discounts",
+        "last discount",
+        "cooldown"
+      ]
+    },
+    {
+      "id": "wishlist_email_discount_pct",
+      "rule": "A discount of 20 percent or more that lasts over 8 hours emails your wishlisters.",
+      "value": 20,
+      "unit": "percent",
+      "kind": "steam_rule",
+      "source": "Steamworks: Discounting",
+      "source_url": "https://partner.steamgames.com/doc/marketing/discounts",
+      "read_date": "2026-12-04",
+      "skills": [
+        "steam-pricing",
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "wishlist email",
+        "email"
+      ]
+    },
+    {
+      "id": "demo_notify_window_days",
+      "rule": "The demo email to wishlisters can go out once, within 14 days of the demo's first release.",
+      "value": 14,
+      "unit": "days",
+      "kind": "steam_rule",
+      "source": "Steamworks: Demos",
+      "source_url": "https://partner.steamgames.com/doc/store/application/demos",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "demo"
+      ]
+    },
+    {
+      "id": "next_fest_preview_weeks",
+      "rule": "Submit the Next Fest demo at least 5 weeks before the fest to be in the Press Preview.",
+      "value": 5,
+      "unit": "weeks",
+      "kind": "steam_rule",
+      "source": "Steamworks: Steam Next Fest",
+      "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "press preview"
+      ]
+    },
+    {
+      "id": "next_fest_fest_weeks",
+      "rule": "Submit every Next Fest item at least 3 weeks before the fest.",
+      "value": 3,
+      "unit": "weeks",
+      "kind": "steam_rule",
+      "source": "Steamworks: Steam Next Fest",
+      "source_url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+      "read_date": "2026-11-19",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "next fest"
+      ]
+    },
+    {
+      "id": "update_visibility_rounds",
+      "rule": "Each game starts with 5 Update Visibility Rounds, shared by Early Access and full release.",
+      "value": 5,
+      "unit": "rounds",
+      "kind": "steam_rule",
+      "source": "Steamworks: Update Visibility Rounds",
+      "source_url": "https://partner.steamgames.com/doc/marketing/visibility/update_rounds",
+      "read_date": "2026-12-04",
+      "skills": [
+        "launch-timeline"
+      ],
+      "terms": [
+        "update visibility",
+        "visibility round"
+      ]
+    },
+    {
+      "id": "curator_connect_curators",
+      "rule": "Curator Connect sends the game to up to 100 curators.",
+      "value": 100,
+      "unit": "curators",
+      "kind": "steam_rule",
+      "source": "Steamworks: Curator Connect",
+      "source_url": "https://partner.steamgames.com/doc/marketing/curators",
+      "read_date": "2026-11-26",
+      "skills": [
+        "press-outreach"
+      ],
+      "terms": [
+        "curator"
+      ]
+    },
+    {
+      "id": "curator_connect_copies",
+      "rule": "Curator Connect sends at most 5 copies to each curator.",
+      "value": 5,
+      "unit": "copies",
+      "kind": "steam_rule",
+      "source": "Steamworks: Curator Connect",
+      "source_url": "https://partner.steamgames.com/doc/marketing/curators",
+      "read_date": "2026-11-26",
+      "skills": [
+        "press-outreach"
+      ],
+      "terms": [
+        "curator"
+      ]
+    },
+    {
+      "id": "popular_upcoming_estimate_wishlists",
+      "rule": "Since June 2026, Popular Upcoming needs far more wishlists: an estimate of about 100k for regular entry.",
+      "value": 100000,
+      "unit": "wishlists",
+      "kind": "benchmark",
+      "source": "How To Market A Game: How the Steam Personal Calendar affects your launch",
+      "source_url": "https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/",
+      "read_date": "2026-11-26",
+      "skills": [
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "popular upcoming"
+      ]
+    },
+    {
+      "id": "popular_upcoming_june_median_wishlists",
+      "rule": "A June 2026 sample of games in Popular Upcoming had a median of 13,270 wishlists.",
+      "value": 13270,
+      "unit": "wishlists",
+      "kind": "benchmark",
+      "source": "How To Market A Game: How the Steam Personal Calendar affects your launch",
+      "source_url": "https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/",
+      "read_date": "2026-11-26",
+      "skills": [
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "popular upcoming",
+        "median"
+      ]
+    },
+    {
+      "id": "next_fest_wishlists_zukowski",
+      "rule": "Chris Zukowski says 2,000 or more wishlists before Next Fest leaves a game open to doing better. Valve sets no minimum.",
+      "value": 2000,
+      "unit": "wishlists",
+      "kind": "benchmark",
+      "source": "How To Market A Game: Next Fest benchmarks",
+      "source_url": "https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/",
+      "read_date": "2026-12-04",
+      "skills": [
+        "events-calendar",
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "next fest",
+        "fest"
+      ]
+    },
+    {
+      "id": "next_fest_wishlists_immutable",
+      "rule": "Immutable rates about 1,000 wishlists as ready for Next Fest.",
+      "value": 1000,
+      "unit": "wishlists",
+      "kind": "benchmark",
+      "source": "Immutable: How to market an indie game",
+      "source_url": "https://www.immutable.com/guides/how-to-market-an-indie-game",
+      "read_date": "2026-12-04",
+      "skills": [
+        "events-calendar",
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "next fest",
+        "fest"
+      ]
+    },
+    {
+      "id": "next_fest_daily_wishlists_immutable",
+      "rule": "Immutable rates 10 or more organic new wishlists a day as ready for Next Fest.",
+      "value": 10,
+      "unit": "wishlists a day",
+      "kind": "benchmark",
+      "source": "Immutable: How to market an indie game",
+      "source_url": "https://www.immutable.com/guides/how-to-market-an-indie-game",
+      "read_date": "2026-12-04",
+      "skills": [
+        "events-calendar",
+        "wishlist-analysis"
+      ],
+      "terms": [
+        "a day",
+        "per day",
+        "daily"
+      ]
+    }
+  ]
+}
