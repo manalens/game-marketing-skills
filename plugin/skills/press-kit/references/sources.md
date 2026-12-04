@@ -24,3 +24,6 @@ Read 2026-11-26. Written in our own words. A number marked "claim" is one source
   up to 1920x1080, H.264 with AAC preferred, 5,000 Kbps or more.
 - Valve, Steamworks documentation, UTM Analytics,
   https://partner.steamgames.com/doc/marketing/utm_analytics : tagged visits to the app page.
+- Chris Zukowski, "60 Mistakes" ebook (May 2023; read 4 December 2026): mistake 27, put the
+  capsule in the press kit, as a PSD with layers if you can, so streamers can make thumbnails.
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf

@@ -16,7 +16,7 @@ Fails (exit 1) when:
   - the Download section does not link to a .zip in the folder (use --zip to build it).
 
 assets.csv columns: path,kind,with_logo,text_free,alt
-  kind is one of screenshot, keyart, logo, icon, gif, trailer. Paths are relative to the folder.
+  kind is one of screenshot, keyart, capsule, logo, icon, gif, trailer. Paths are relative to the folder.
 
 Needs ffprobe (part of ffmpeg) for the asset checks. Use --no-assets to skip them.
 """
@@ -45,7 +45,8 @@ ONE_SENTENCE_MAX_CHARS = 240
 FACTS = ["developer", "publisher", "release date", "platforms", "price", "website", "socials",
          "press contact"]
 MINS = {  # kind: (min width, min height)
-    "screenshot": (1920, 1080), "keyart": (1920, 1080), "logo": (1000, 0), "icon": (256, 256),
+    "screenshot": (1920, 1080), "keyart": (1920, 1080), "capsule": (920, 430), "logo": (1000, 0),
+    "icon": (256, 256),
     "gif": (480, 0), "trailer": (1280, 720),
 }
 ALPHA = {"rgba", "rgba64be", "rgba64le", "ya8", "ya16be", "ya16le", "bgra", "argb", "abgr",

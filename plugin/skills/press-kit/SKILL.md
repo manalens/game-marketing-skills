@@ -66,6 +66,12 @@ Look in the repo first: `README.md`, design docs, `marketing/`, store page text,
    - Key art at full size, once with the logo and once without. Writers crop logos off key art.
    - The logo as a PNG with a transparent background (a light and a dark version if one fails on
      either background).
+   - The Steam main capsule, and its layered source file (PSD) if the user has it. Streamers make
+     their video thumbnails from the capsule. Without it they grab a small copy or make their own.
+     With the layers, they can move the name and the art to fit a 16:9 thumbnail (60 Mistakes,
+     mistake 27). `steam-capsules` makes or checks the capsule. List the capsule in `assets.csv`
+     as kind `capsule`. Put the PSD in `press/images/` but leave it out of `assets.csv`: the check
+     cannot read a PSD, and the ZIP takes every file in `press/` anyway.
    - 1 to 3 GIFs of the core loop.
    - The trailer: the YouTube or Vimeo link for the embed, and the MP4 for download. Gameplay first.
    Put files under `press/images/` and `press/videos/`. Do not upscale small images; ask for a new
@@ -161,4 +167,4 @@ week after each beat.
   (Steamworks trailer docs).
 - Description word ranges, logo, icon and GIF minimums are our practice.
 
-Last verified 2026-11-26.
+Last verified 2026-12-04.
