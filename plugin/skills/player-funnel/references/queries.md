@@ -24,7 +24,7 @@ From `describe_schema` and the Explorer docs:
   comments, no `SETTINGS`, no `numbers()`. Do not name a CTE `sessions`, `session_events` or
   `raw_events`.
 - At most 200 result rows, 8 seconds, 256 MiB. 10 queries a minute per person.
-- `raw_events` has bot rows: keep `JSONExtractString(context, 'device') != 'bot'`.
+- `raw_events` has no bot rows: Manalens drops bot events at ingestion, so no bot filter is needed.
 - Pass `date_from` and `date_to` (`YYYY-MM-DD`) to `execute_query`; they fill `{{date_from}}`
   and `{{date_to}}`. Default: the last 30 days. For day 30 retention, use 90 days and set
   `date_to` to yesterday.
@@ -63,7 +63,6 @@ WITH per_player AS (
     FROM raw_events
     WHERE type = 'track'
         AND (user_id != '' OR anonymous_id != '')
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -116,7 +115,6 @@ FROM (
     FROM raw_events
     WHERE type = 'track'
         AND event IN ('game_open', 'tutorial_complete')
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -140,7 +138,6 @@ WITH installs AS (
     WHERE type = 'track'
         AND event = 'game_open'
         AND JSONExtractBool(properties, 'is_first_open')
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -201,7 +198,6 @@ WITH installs AS (
         AND event = 'game_open'
         AND JSONExtractBool(properties, 'is_first_open')
         AND anonymous_id != ''
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -267,7 +263,6 @@ FROM (
     FROM raw_events
     WHERE type = 'track'
         AND event = 'session_end'
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -291,7 +286,6 @@ FROM (
     FROM raw_events
     WHERE type = 'track'
         AND event = 'session_end'
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
@@ -318,7 +312,6 @@ WITH per_player AS (
     FROM raw_events
     WHERE type = 'track'
         AND channel = 'app'
-        AND JSONExtractString(context, 'device') != 'bot'
         AND original_timestamp >= toDateTime({{date_from}})
         AND original_timestamp < toDateTime({{date_to}}) + INTERVAL 1 DAY
     GROUP BY player
