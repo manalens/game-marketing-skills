@@ -184,7 +184,8 @@ sale announcement link with `utm_campaign=sale` and the post ID in `utm_content`
   check against Propose Pricing before submitting.
 - Discount rules (10% to 95%, 30-day cooldowns, launch discount 10% to 40% for 7 to 14 days,
   seasonal exemption, wishlist email at 20%+ over 8 hours): Steamworks Discounting docs, read
-  2026-11-18. The cooldown was 28 days before 1 January 2023.
+  2026-11-18 and re-read 2026-12-04 (Valve suggests about 10% to 15% for the launch discount).
+  The cooldown was 28 days before 1 January 2023.
 - Boxleiter sales per review (79 to 43 for 2013 to 2017 down to 20 to 55, median 31, for 2021):
   How To Market A Game Benchmarks, read 2026-11-26.
 - Seasonal sales: Winter 2026 (17 Dec to 4 Jan), Spring 2027 (18 to 25 Mar), Summer 2027
@@ -192,4 +193,4 @@ sale announcement link with `utm_campaign=sale` and the post ID in `utm_content`
   were paused on 29 September 2026; Weeklong Deals are still self-serve.
 - Sources and dates: [references/sources.md](references/sources.md).
 
-Last verified 2026-11-26.
+Last verified 2026-12-04.

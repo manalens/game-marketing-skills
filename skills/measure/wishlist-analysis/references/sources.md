@@ -14,11 +14,20 @@ Written in our own words. Checked 2026-11-26. "Claim" marks one source's number.
   Inven Global, 15 Oct 2026.
 - How To Market A Game, "How the Steam Personal Calendar affects your launch", 25 Jun 2026:
   https://howtomarketagame.com/2026/06/25/how-the-steam-personal-calendar-affects-your-launch/
-  (Popular Upcoming threshold, calendar benchmarks, about 7,000 as a floor).
+  (Popular Upcoming threshold, calendar benchmarks).
 - How To Market A Game, Next Fest October 2026 report, 21 Oct 2026; GameDiscoverCo, "Who won
   October 2026's Steam Next Fest", 27 Oct 2026:
   https://newsletter.gamediscover.co/p/who-won-october-2026s-steam-next (demo count, median and
   top 10% wishlists).
+- How To Market A Game, "Benchmarks: how many wishlists can I get from Steam Next Fest",
+  updated 8 Apr 2026, read 4 December 2026:
+  https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/
+  (2,000 or more wishlists before the fest; a baseline of visibility for all games in the first
+  days, then the split grows).
+- Immutable, "How to market an indie game", read 4 December 2026:
+  https://www.immutable.com/guides/how-to-market-an-indie-game (Next Fest readiness: about 1,000
+  wishlists, 10 or more organic wishlists a day, 10 or more creators confirmed before day 1; more
+  than half of Next Fest gains in by the end of day 3).
 - How To Market A Game, "Games that used momentum for Steam Next Fest success", 14 Jul 2026:
   https://howtomarketagame.com/2026/07/14/games-that-used-momentum-for-steam-next-fest-success/
 - GameDiscoverCo, "The state of Steam wishlist conversions: 2024-2025", 17 Oct 2025:

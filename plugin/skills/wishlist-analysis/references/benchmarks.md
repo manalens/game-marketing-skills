@@ -23,9 +23,14 @@ weights.
 
 - Total wishlists predict sales (R² 0.72); 30-day velocity does no better (0.70). How To Market A
   Game, 13 Oct 2026.
-- About 7,000 wishlists is still quoted as a floor for launch; many indies now aim higher because
-  wishlists convert about half as well as in 2020 to 2022. How To Market A Game, 25 Jun and
-  13 Oct 2026.
+- Wishlists convert about half as well as in 2020 to 2022, so many indies now aim for more
+  wishlists before launch. How To Market A Game, 13 Oct 2026. Do not quote an old fixed number
+  for Popular Upcoming: since June 2026 the bar is far higher (see Version notes in SKILL.md).
+- Next Fest entry bar (practice, not a Valve rule; Valve sets no wishlist minimum): Chris
+  Zukowski says at least 2,000 wishlists before the fest leaves a game open to doing better
+  (How To Market A Game, Next Fest benchmarks, updated 8 Apr 2026, read 4 December 2026).
+  Immutable rates about 1,000 wishlists and 10 or more organic new wishlists a day as ready
+  (Immutable, "How to market an indie game", read 4 December 2026).
 - Next Fest October 2026: median about 60 wishlists in 7 days (GameDiscoverCo estimate, 27 Oct
   2026); top 10% about 1,500 (claim, How To Market A Game, 21 Oct 2026). Games with both a high
   base and high momentum did best (28 of 34 got 3k+ vs 3 of 47 with low and low; claim, survey,

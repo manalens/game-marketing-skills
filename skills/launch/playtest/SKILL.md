@@ -144,6 +144,12 @@ reads `playtest/report.md` to tie fixes to later demo numbers.
 - **Playtest during Next Fest:** Valve advises against a live Steam Playtest during the fest,
   because it splits players between two builds.
 
+- **Demo after the playtest:** a Steam demo is a separate App ID tied to the full game's App
+  ID (Valve), so it gets its own store page and its own review. Build the demo slice so the
+  core appeal shows in the first 1 to 5 minutes (Immutable), and use this skill's first-time
+  test to check that. Release it well before Next Fest: Immutable says at least 2 to 4 weeks
+  before the event.
+
 ## Version notes
 
 - Steam Playtest: free, signups from the store page in batches, keys possible before the page is
@@ -156,4 +162,8 @@ reads `playtest/report.md` to tie fixes to later demo numbers.
   sentiment, 558 of 558 quotes found): studies listed in the sources, read by Manalens
   26 Nov 2026. Sources: [references/sources.md](references/sources.md).
 
-Last verified 2026-11-26.
+- Demo as a separate App ID: Steamworks Demos docs, read 4 December 2026. Core appeal in the
+  first 1 to 5 minutes and the demo at least 2 to 4 weeks before Next Fest: Immutable, "Steam
+  game marketing" and "How to market an indie game", read 4 December 2026.
+
+Last verified 2026-12-04.

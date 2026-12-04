@@ -205,6 +205,8 @@ Each week, read **wishlists per beat** (By campaign), then **wishlists per forma
 - Steam UTM Analytics: columns such as "UTM Source", "UTM Campaign", "UTM Content",
   "Total Visits", "Tracked Visits", "Wishlists" and "Purchases"; conversions within 72 hours of a
   tracked visit, final after about 4 days; small combinations hidden, minimum not published.
+  Valve's page, re-read 4 December 2026, still says both: a conversion counts within 72 hours
+  of the click, and conversions are final 4 days after the visit. Keep the 4-day re-export.
   Valve does not document the exact header text, so the script matches columns by name, as
   Manalens does.
 - Steam daily wishlist CSV: the script looks for a date column (`Date`, `DateLocal`, `Day`) and
@@ -216,4 +218,4 @@ Each week, read **wishlists per beat** (By campaign), then **wishlists per forma
   outstanding change, GMT days; no total outstanding count), `get_analytics` (`top_sources` takes
   `group_by` `content` or `campaign`, and `utm_content` and `utm_term` filters) and
   `get_attribution` (`group_by` `content`). Tool names can still change: match on the tool list.
-- Last verified 2026-11-26.
+- Last verified 2026-12-04.

@@ -20,6 +20,15 @@ Written in our own words. Dates are when the fact was read.
   find playtesters" and "Blind or guided playtests" (24 Nov 2026): survey length, core questions,
   recruiting sources, 30 players per build as a working minimum.
 
+- Valve, Steamworks documentation: Demos,
+  https://partner.steamgames.com/doc/store/application/demos (read 4 December 2026): a demo is a
+  separate App ID associated with the full game's App ID.
+- Immutable, "Steam game marketing", https://www.immutable.com/guides/steam-game-marketing (read
+  4 December 2026): core appeal proven in the first 1 to 5 minutes of the demo.
+- Immutable, "How to market an indie game",
+  https://www.immutable.com/guides/how-to-market-an-indie-game (read 4 December 2026): release
+  the demo at least 2 to 4 weeks before Next Fest.
+
 ## AI tagging of free text
 
 Used in [ai-tagging.md](ai-tagging.md), via the Manalens guide "How to analyze playtest feedback

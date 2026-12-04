@@ -73,7 +73,10 @@ https://docs.manalens.dev/mcp/overview
    writers who covered the similar games (the writer, not a tips@ inbox), small and mid YouTube
    creators found by searching each similar game, Twitch streamers from SullyGnome game pages,
    curators by tag fit, and aggregator accounts. Rank creators by how many games like yours they
-   covered recently, not by subscribers. An AI tool may sort the list the user built; it never
+   covered recently, not by subscribers. Then tag each creator A (best fit or reach, hard to
+   get), B or C (weaker fit, easy to get), and send in waves of mostly C tier with some B, before
+   you try the A tier (Immutable, read 4 December 2026). For Next Fest, aim for 10 or more
+   creators confirmed before day 1 (same source). An AI tool may sort the list the user built; it never
    supplies channels or emails. The
    [Manalens Steam marketing snapshot](https://manalens.dev/tools/steam-marketing-snapshot?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=press_outreach)
    lists creators who covered similar games. The agent cannot browse YouTube or Twitch for the
@@ -182,7 +185,8 @@ first.
   an AI tool suggests may not exist or may reach the wrong person. Copy each email from the
   channel or outlet page, where YouTube shows it only if the owner added one.
 - **Biggest channels first:** a generic email to the top 50 streamers is unlikely to work
-  (Gamesight via Game Developer, 2021). Audience fit beats size.
+  (Gamesight via Game Developer, 2021). Audience fit beats size. Start with C-tier creators and trade up
+  (Immutable, read 4 December 2026).
 
 ## Version notes
 
@@ -198,4 +202,8 @@ first.
   `utm_medium=email` for press emails, names with underscores. The check fails on hyphens in a
   contact slug and on a `utm_medium` outside `social`, `video`, `email`, `paid`.
 
-Last verified 2026-11-26.
+- Creator tiers (A, B, C; waves of mostly C with some B) and 10 or more creators confirmed
+  before Next Fest day 1: Immutable, "How to market an indie game" and "Steam game marketing",
+  read 4 December 2026. See [references/sources.md](references/sources.md).
+
+Last verified 2026-12-04.

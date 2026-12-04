@@ -91,6 +91,11 @@ https://docs.manalens.dev/mcp/overview
      and that players consume, and Game Developer reported it also covers marketing assets and
      the store page. Valve reviews that content like any other.
    - Put real names in the owner column if you know them.
+   - If the Coming Soon page is not live yet, put it before the first devlog and before the
+     Discord or mailing list launch: a post that takes off needs a page to send players to
+     (Chris Zukowski's mistake #4; see Notes in the rules file). First-time studios: Immutable
+     says to budget 8 to 10 weeks from Steamworks setup to a live page (claim, read
+     4 December 2026).
    - Keep the `hard_deadline` column as the script wrote it. Only Valve rules and Valve dates are
      `yes`. Our practice dates (announce 26 weeks out, press keys 4 weeks out) can move.
    - Keep the queue estimates as claims with their date. Valve's own numbers: page review
@@ -100,7 +105,10 @@ https://docs.manalens.dev/mcp/overview
 5. **Press and creator waves.** The plan has four waves: announcement, demo, press keys with an
    embargo, creator keys. Each link carries UTM tags per [docs/LINKS.md](../../../docs/LINKS.md):
    `utm_source` = the platform (`press` for outlets), `utm_campaign` = the beat (`announce`,
-   `demo`, `nextfest`, `launch`), `utm_content` = the contact or post ID. Drafting the emails is a separate job; this
+   `demo`, `nextfest`, `launch`), `utm_content` = the contact or post ID. For Next Fest, aim to
+   have 10 or more creators confirmed before day 1, and put the team's effort into days 1 to 3:
+   Immutable says more than half of the fest's gains are in by the end of day 3 (practice, read
+   4 December 2026). Drafting the emails is a separate job; this
    skill only dates them. If the team drafts posts, emails or store text with AI, add one task
    early in the plan: a fact sheet (genre, what the player does, the hook, comparable games, real
    feature counts) that every draft starts from. Give AI-assisted posts their own `utm_content`,
@@ -109,7 +117,9 @@ https://docs.manalens.dev/mcp/overview
    advice that many developers share: line up people who will buy at launch and leave an honest
    review. Valve counts only reviews from Steam purchases in the score, not key activations, and a
    score appears only after a minimum number of reviews (10 is the number developers cite; Valve
-   does not publish it). Label it as common advice. Never suggest paying for, rewarding or requiring a
+   does not publish it). Label it as common advice. Add one line: reply to every negative
+   review within the first 48 hours (Immutable, "How to market an indie game", read
+   4 December 2026; practice, not a Valve rule). Never suggest paying for, rewarding or requiring a
    review: Valve forbids incentives.
 7. **Hand off.** Draft only. Ask the user to pay the fee, submit the page and build, set the
    date, set the discount and press Release in Steamworks themselves, and report back. For open
@@ -154,6 +164,10 @@ https://docs.manalens.dev/mcp/overview
 - **Old announcements on the page:** the last two announcements show below the DLC section of
   the store page, and all followers get them in their activity feed. Date each announcement in
   the plan, and check its facts against the build.
+- **Name locks at page review:** once the store page passes review, the game's name cannot
+  change unless the game has unlocked Profile Features. Check the name before you submit.
+- **Update Visibility Rounds:** each game gets 5, shared by Early Access and full release. Plan
+  them for big updates after launch, not small patches.
 - **Approved is not released:** Valve does not release the game for you. Someone presses Release.
 - **Weekend dates:** the script moves practice dates back to Friday, never Valve dates.
 - **Keys for first-time developers** arrive about 3 weeks after the app ID exists; plan press keys
@@ -176,4 +190,10 @@ https://docs.manalens.dev/mcp/overview
 - Manalens MCP `plan_marketing_timeline`, checked 2026-11-26: new, so its name and fields can
   still change. Match on the tool list.
 
-Last verified 2026-12-03.
+- Name lock, Update Visibility Rounds, Next Fest random order in the first days: Steamworks
+  Product Name, Update Visibility Rounds, and Steam Next Fest docs, read 4 December 2026. Page
+  before posts: Zukowski "60 mistakes" ebook, read 4 December 2026. Setup to page (8 to 10
+  weeks), day 3, 10 creators, 48-hour reply: Immutable, "How to market an indie game", read
+  4 December 2026. Links are in the Notes of [references/steam-rules.md](references/steam-rules.md).
+
+Last verified 2026-12-04.

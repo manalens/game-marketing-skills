@@ -82,6 +82,13 @@ Read 2026-11-26. Written in our own words. A number marked "claim" is one source
   you find contacts and send; one free-key line per pitch; one logged key per verified creator
   (Manalens practice).
 
+- Immutable, "How to market an indie game", https://www.immutable.com/guides/how-to-market-an-indie-game
+  (read 4 December 2026): tag creators by reach, fit, and tier (A, B, C); reach out in waves of
+  mostly C tier with some B; 10 or more creators confirmed before Next Fest day 1.
+- Immutable, "Steam game marketing", https://www.immutable.com/guides/steam-game-marketing
+  (read 4 December 2026): tier A is best fit or reach, or highly competitive; C is weaker fit and
+  easy to get into.
+
 ## Measuring
 
 - Manalens, "How to track Steam wishlists by source", https://manalens.dev/blog/track-steam-wishlists-by-source?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=press_outreach :

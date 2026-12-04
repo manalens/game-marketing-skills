@@ -51,6 +51,11 @@ missing.
      family friendly, sales caps). The script cannot read those rules.
    - Keep at most one Next Fest. The script marks the last edition that fits before launch as
      its pick; first-time developers usually do best with the last one before launch.
+     Valve sets no wishlist minimum. As a readiness bar, Chris Zukowski says 2,000 or more
+     wishlists before the fest (How To Market A Game, Next Fest benchmarks, read 4 December
+     2026); Immutable looks for about 1,000 plus 10 or more organic wishlists a day (Immutable,
+     "How to market an indie game", read 4 December 2026). Below both, say so, and suggest the
+     next edition that still fits before launch.
    - For themed fests, Valve reads the page too: the theme must be the main part of the game.
    - Note deadlines marked `estimate`: themed fest registration is our arithmetic (6 weeks before
      the start, from Valve's "typically six weeks"). The real date is in Steamworks.
@@ -117,8 +122,12 @@ missing.
 - Outside festivals: Manalens fest finder data, each row read on the organizer's page on
   23 November 2026. Cozy Quest: Bastion press release of 6 November 2025 (read 18 November 2026);
   no 2026 or 2027 dates found.
+- Next Fest readiness bars (2,000 or more wishlists; or about 1,000 plus 10 or more a day):
+  https://howtomarketagame.com/2025/03/26/benchmarks-how-many-wishlists-can-i-get-from-steam-next-fest/
+  and https://www.immutable.com/guides/how-to-market-an-indie-game, both read 4 December 2026.
+  Practice, not Valve rules.
 - Themed fest registration dates are our estimate (6 weeks before the start).
 - To refresh the table, rebuild it from the Manalens content (outside-festivals.ts,
   steam-events-2027.ts, steam-fest-finder.ts) and run `events.py validate`.
 
-Last verified 2026-12-03.
+Last verified 2026-12-04.
