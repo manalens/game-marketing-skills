@@ -83,7 +83,7 @@ a full trailer as a Reddit ad for one indie (Melos Han-Tani, April 2026).
 | 30 s | 0 to 3 s hook moment, 3 to 22 s loop and two features, 22 to 27 s peak, 27 to 30 s end card |
 | 15 s | 0 to 2 s hook moment, 2 to 11 s loop, 11 to 15 s end card |
 
-Vertical 9:16 and 4:5 versions: hand the cut to `clip-cut`.
+Vertical 9:16 and 4:5 versions: hand the cut to `short-video`.
 
 ## Shot list template
 

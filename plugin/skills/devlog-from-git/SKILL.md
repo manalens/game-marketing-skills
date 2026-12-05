@@ -6,7 +6,7 @@ description: >
   Conflict Shorts, each with the commit before and after so both states can be recorded. Use for
   "what can I post about this week", "turn my commits into devlog content", "find bugs to make
   Shorts about", "devlog ideas from my changelog". Not for writing the final script and post text
-  (`shorts-script`) or cutting the video (`clip-cut`).
+  or cutting the video (`short-video`).
 ---
 
 > **Claude directory version.** This copy has no check scripts. Where a step runs a script from `scripts/`, check the draft by hand against the rules in this file, or install the full version with the scripts: `npx skills add manalens/game-marketing-skills` (https://github.com/manalens/game-marketing-skills).
@@ -19,7 +19,7 @@ the farmer, the feature that had to go, the change players will see today. They 
 the git log. This skill finds them, checks they are visible to a player, and writes a story brief
 for each, with the commits needed to record the "before" and the "after".
 
-Writes `marketing/devlog/<YYYY-MM-DD>.md`. Hand each chosen brief to `shorts-script`.
+Writes `marketing/devlog/<YYYY-MM-DD>.md`. Hand each chosen brief to `short-video`.
 
 ## Inputs
 
@@ -88,7 +88,7 @@ Writes `marketing/devlog/<YYYY-MM-DD>.md`. Hand each chosen brief to `shorts-scr
    python3 <skill>/scripts/check_briefs.py marketing/devlog/<date>.md --repo <game repo>
    ```
 
-7. **Hand off:** the user picks 2 to 7 briefs for the week; run `shorts-script` on each, and
+7. **Hand off:** the user picks 2 to 7 briefs for the week; run `short-video` on each, and
    `social-post` or `reddit-post` for the glow-ups. A longer written devlog belongs on the Steam
    page as a news event, not as patch notes. See
    [where to post devlogs](https://manalens.dev/blog/where-to-post-devlogs?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=devlog_from_git).

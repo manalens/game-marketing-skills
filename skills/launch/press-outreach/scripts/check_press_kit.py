@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a press kit folder written by the press-kit skill.
+"""Check a press kit folder built by the press-outreach skill.
 
 Reads <press>/index.md (or index.html), <press>/factsheet.md and <press>/assets.csv.
 Fails (exit 1) when:

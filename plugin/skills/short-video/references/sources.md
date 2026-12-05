@@ -32,7 +32,7 @@ own reports and were not checked independently.
   https://support.google.com/youtube/answer/57404
 - YouTube Help, links in Shorts: https://support.google.com/youtube/answer/13748639
 - Manalens blog: TikTok vs Shorts vs Reels for games; from TikTok views to Steam wishlists
-  (Nov 2026), https://manalens.dev/blog?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=shorts_script
+  (Nov 2026), https://manalens.dev/blog?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=short_video
 
 Platform rules and data added from the manalens.dev AI marketing guides, each source read
 2026-11-26:
@@ -57,3 +57,17 @@ Platform rules and data added from the manalens.dev AI marketing guides, each so
   https://partner.steamgames.com/doc/gettingstarted/contentsurvey
 - Our practice items (clip count and ranking, two-hook tests, 3 to 5 Shorts per devlog, boost
   only organic winners) come from the same guides and are marked as practice in SKILL.md.
+
+Sources for cutting the files with `scripts/clip_cut.py`:
+
+- YouTube Help, Upload YouTube Shorts (read 2026-11-26): a square or vertical video of up to
+  3 minutes. The 10 to 60 second aim in the Workflow is a habit for holding viewers, not a
+  platform limit. https://support.google.com/youtube/answer/12779649
+- Shapes: 9:16 1080x1920, 4:5 1080x1350, and 16:9 1920x1080 are the common upload sizes for
+  Shorts, TikTok, Reels, Reddit, X, YouTube, and Bluesky. Recheck if a platform changes its feed
+  crop.
+- Safe area: the top 14% and the bottom 35% of a 9:16 frame come from Meta's Reels ad safe zone,
+  the only published number. The right 16% is a rule of thumb from the visible buttons.
+- Loudness: -14 LUFS integrated, -1.5 dBTP, with the ffmpeg one-pass `loudnorm` filter. Measured
+  result on test clips was -14.0 to -14.1 LUFS.
+- Tested with ffmpeg 6.1.1 and Python 3.13 on Linux.

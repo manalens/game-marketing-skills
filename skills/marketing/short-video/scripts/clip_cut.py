@@ -3,7 +3,7 @@
 
 Shapes: 9x16 (1080x1920), 4x5 (1080x1350), 16x9 (1920x1080) and gif (looping,
 size-capped). Optional hook text for the first seconds, an end card for the last
-seconds, a speed factor, loudness normalisation to about -14 LUFS, and mute.
+seconds, a speed factor, loudness normalization to about -14 LUFS, and mute.
 
 Python 3 standard library only. Needs ffmpeg and ffprobe on PATH. Hook and end card
 text need ffmpeg's drawtext filter (built with libfreetype). Some builds leave it out,
@@ -391,7 +391,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(
         prog="clip_cut.py",
         description="Cut a gameplay clip into 9x16, 4x5, 16x9 and GIF versions with ffmpeg, "
-        "with optional hook text, end card, speed-up and loudness normalisation.",
+        "with optional hook text, end card, speed-up, and loudness normalization.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=textwrap.dedent(
             """\
@@ -410,14 +410,14 @@ def main(argv=None):
     p.add_argument("--fit", choices=["crop", "blur"], default="crop",
                    help="crop to fill the frame, or fit the whole picture over a blurred copy (default crop)")
     p.add_argument("--crop-x", type=int, metavar="PX",
-                   help="left edge of the crop window in source pixels (default: centre)")
+                   help="left edge of the crop window in source pixels (default: center)")
     p.add_argument("--hook", help='hook text for the first seconds; "\\n" forces a line break')
     p.add_argument("--hook-seconds", type=float, default=3.0, help="how long the hook shows (default 3)")
     p.add_argument("--end-card", metavar="IMAGE", help="image shown full frame for the last seconds")
-    p.add_argument("--end-text", help="end card text, e.g. \"Wishlist on Steam\"")
+    p.add_argument("--end-text", help="end card text, for example \"Wishlist on Steam\"")
     p.add_argument("--end-url", help="short URL shown under the end card text")
     p.add_argument("--end-seconds", type=float, default=3.0, help="end card length (default 3)")
-    p.add_argument("--speed", type=float, default=1.0, help="speed factor, e.g. 1.3 (default 1)")
+    p.add_argument("--speed", type=float, default=1.0, help="speed factor, for example 1.3 (default 1)")
     p.add_argument("--mute", action="store_true", help="drop the audio")
     p.add_argument("--lufs", type=float, default=-14.0, help="loudness target in LUFS (default -14)")
     p.add_argument("--font", help="font file for text (default: first common bold sans found)")

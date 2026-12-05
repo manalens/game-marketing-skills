@@ -6,7 +6,7 @@ description: >
   days such as #ScreenshotSaturday. Adapts one idea per platform (length limits, link handling,
   hashtags). Use for "tweet about my game", "Bluesky post for my devlog", "what to post for
   Screenshot Saturday", "social media plan for my indie game". Drafts only; never posts. Not for
-  vertical video scripts for Shorts, TikTok or Reels (`shorts-script`) or Reddit (`reddit-post`).
+  vertical video scripts for Shorts, TikTok or Reels (`short-video`) or Reddit (`reddit-post`).
 ---
 
 > **Claude directory version.** This copy has no check scripts. Where a step runs a script from `scripts/`, check the draft by hand against the rules in this file, or install the full version with the scripts: `npx skills add manalens/game-marketing-skills` (https://github.com/manalens/game-marketing-skills).
@@ -23,8 +23,8 @@ Writes `marketing/social/<YYYY-MM-DD>.md` (the week's posts) and appends to `mar
 
 ## Inputs
 
-1. **The game in one line** and what makes it different (see `shorts-script`; reuse its notes).
-2. **Media:** GIFs and short clips. Make them with `clip-cut` (16:9 or 4:5 for these feeds; a GIF
+1. **The game in one line** and what makes it different (see `short-video`; reuse its notes).
+2. **Media:** GIFs and short clips. Make them with `short-video` (16:9 or 4:5 for these feeds; a GIF
    for the reply chain).
 3. **Accounts:** which platforms the user is on, and the handles.
 4. **Link target:** Steam page, demo or site.
@@ -143,7 +143,7 @@ not likes, and drop the platform that brings the fewest. More:
 - **Untested link placement on X:** do not assume either way. Run a few weeks with the link in
   the reply and a few with it in the post, then compare wishlists, not likes.
 - **GIF on Bluesky:** some reports say an uploaded .gif shows only its first frame. Upload an MP4
-  loop instead (`clip-cut --shape 16x9` or `4x5`). MP4 also looks better on X.
+  loop instead (`short-video`, `clip_cut.py --shape 16x9` or `4x5`). MP4 also looks better on X.
 - **Same text everywhere:** each network has its own tone. Bluesky and Threads read as more casual
   and conversational than X.
 - **Posting at 3 a.m. for the audience:** post when you can reply in the first hour; replies

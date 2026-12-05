@@ -92,7 +92,7 @@ A game that breaks them may get less visibility and cannot be featured in Steam 
   streamers use it as their video thumbnail. To find an artist, search ArtStation and
   DeviantArt, or ask an indie studio with a strong capsule who made it (60 Mistakes, mistake 17).
 - **Put it in the press kit.** Streamers make thumbnails from the capsule. Add the main capsule
-  to `press-kit`, and the layered source file (PSD) if you can, so they can move the name and
+  to `press-outreach` (the press kit), and the layered source file (PSD) if you can, so they can move the name and
   the art (60 Mistakes, mistake 27).
 
 ## With the Manalens MCP

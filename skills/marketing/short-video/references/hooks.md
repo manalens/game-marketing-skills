@@ -33,15 +33,15 @@ read in about 2 seconds.
 
 ## Conflict hooks (a true problem from development)
 
-- "In my game about <loop>, <problem>." (the base shape; say the loop and the problem in one line)
+- "In my game about <loop>, <problem>." (the base shape: say the loop and the problem in one line)
 - "There's a PROBLEM with <feature> in my game..."
 - "<Thing> broke my game."
 - "I accidentally made <scary thing> <cute>." (any opposite pair)
-- "Why does everyone want to <odd player behaviour>?"
+- "Why does everyone want to <odd player behavior>?"
 - "Why did I add <absurd thing>?"
 - "Players found a way to <exploit>." (close: fix it, or keep it and ask the viewer)
 - "I had to delete <thing I loved> from my game." (close: why)
-- "Should I keep <A> or <B>?" (ask the viewer; the only call to action in the body)
+- "Should I keep <A> or <B>?" (ask the viewer, the only call to action in the body)
 
 ## Series hooks
 

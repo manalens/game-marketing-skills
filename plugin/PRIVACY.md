@@ -27,7 +27,7 @@ permission prompts:
 
 | Service | Skills | What is sent | When |
 |---|---|---|---|
-| Manalens MCP (`https://api.manalens.dev/mcp`) | attribution-report, launch-timeline, marketing-retro, player-funnel, press-outreach, reddit-post, shorts-script, social-post, steam-capsules, steam-page-review, steam-pricing, tracking-plan, wishlist-analysis | Tool arguments such as a Steam app ID, a URL to tag, UTM values, date ranges, and draft store text to check | Only if you connected the Manalens MCP yourself. Manalens handles that data under its privacy policy: https://manalens.dev/privacy |
+| Manalens MCP (`https://api.manalens.dev/mcp`) | attribution-report, launch-timeline, marketing-retro, player-funnel, press-outreach, reddit-post, short-video, social-post, steam-capsules, steam-page-review, steam-pricing, tracking-plan, wishlist-analysis | Tool arguments such as a Steam app ID, a URL to tag, UTM values, date ranges, and draft store text to check | Only if you connected the Manalens MCP yourself. Manalens handles that data under its privacy policy: https://manalens.dev/privacy |
 | Web search and public web pages | game-name-check, marketing-retro, tracking-plan | Search terms such as your game's name, and requests for public pages (Steam store, trademark databases, social handles) | When the skill asks your agent to look something up |
 
 Nothing else is sent anywhere by the skills. Your agent and its provider (for example Anthropic for

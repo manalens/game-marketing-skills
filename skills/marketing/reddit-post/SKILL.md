@@ -6,7 +6,7 @@ description: >
   GIF), spaces posts so no subreddit sees the game too often, and writes a 14-day calendar and a
   tracker that logs each post's results and ranks subreddits by what worked. Use for "post my game on Reddit", "which subreddits for my indie game", "Reddit
   calendar", "Screenshot Saturday post", "write a Reddit title for my gameplay GIF". Drafts only;
-  never posts. Not for Shorts or TikTok scripts (`shorts-script`) or cutting the clip (`clip-cut`).
+  never posts. Not for Shorts or TikTok scripts or cutting the clip (`short-video`).
 ---
 
 # Reddit post
@@ -29,7 +29,7 @@ policy, weekly threads, source and confidence) is
 
 1. **The game in one line, its genre and its look** (cozy, horror, roguelike, pixel art, low
    poly, web game). Genre and look decide most subreddits.
-2. **Media:** clip and GIF paths, or ask the user to make them with `clip-cut`. Reddit autoplays
+2. **Media:** clip and GIF paths, or ask the user to make them with `short-video`. Reddit autoplays
    muted, so each clip must start mid-action.
 3. **Link target:** Steam page, demo, itch.io or a browser build. If there is no Steam page,
    mailing list or Discord yet, stop and say so: a post that takes off then has nowhere to send
@@ -102,7 +102,7 @@ https://docs.manalens.dev/mcp/overview
      End it with one clear ask, such as "Wishlist on Steam" or "Try the demo" (60 Mistakes,
      mistake 33). Where the sub allows no link, the ask waits for a reply.
    - Shape: 4:5 fills the phone feed; 16:9 for desktop-heavy and tech subs; GIF where video is
-     not allowed or for comment replies. Use `clip-cut` to make them.
+     not allowed or for comment replies. Use `short-video` to make them.
 3. **Tag each link** (docs/LINKS.md): `utm_source=reddit`, `utm_campaign=<beat>`, and the post ID
    in `utm_content`, with the subreddit in the slug (`2026-12-01-rd-indiegames-island-hop`).
 4. **Build the calendar.** One new post a day by default, two at most, and never several subs
