@@ -45,7 +45,7 @@ PLUGIN_JSON = {
     "name": "game-marketing",
     "version": "1.0.0",
     "description": (
-        "24 skills for indie game marketing: devlog ideas from git, Shorts scripts, Reddit plans "
+        "23 skills for indie game marketing: devlog ideas from git, Shorts scripts, Reddit plans "
         "checked against 200 subreddits' rules, Steam page review, capsules, pricing, launch "
         "timeline, press kit, and wishlist attribution. The skills only draft files; nothing posts "
         "for you."
@@ -66,7 +66,7 @@ README = f"""# game-marketing (Claude directory version)
 This folder is built from [`skills/`](../skills) by `scripts/build_directory_plugin.py`. Do not
 edit it by hand.
 
-It holds the same 24 skills as the full version, without the check scripts, because the Claude
+It holds the same 23 skills as the full version, without the check scripts, because the Claude
 plugin directory accepts only Markdown, JSON, YAML, and images. Install it in Claude Code:
 
 ```
