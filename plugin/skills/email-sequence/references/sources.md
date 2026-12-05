@@ -2,7 +2,18 @@
 
 Each line: what we took from the source, in our own words, and the date we read it.
 
-## Cadence and cases
+## Signup cases
+
+- Nikolas Crisci, "How my old flop helped me to get 40 000 Newsletter Subscribers", Game
+  Developer, 26 August 2021. A free copy of an older game for a signup grew the list from about
+  500 to 39,544. Read 2026-12-05.
+  https://www.gamedeveloper.com/business/how-my-old-flop-helped-me-to-get-40-000-newsletter-subscribers
+- Chris Zukowski, "Boyfriend Dungeon: the secrets of their email marketing strategy", Game
+  Developer, 31 October 2018. Over 6,000 subscribers before the Kickstarter, with letters from
+  the characters as the reward. Read 2026-12-05.
+  https://www.gamedeveloper.com/business/boyfriend-dungeon-the-secrets-of-their-email-marketing-strategy
+
+## Cadence and sends
 
 - Chris Zukowski, "Email marketing 101: how to actually use your mailing list", Game Developer,
   29 November 2017. At least one email every two weeks, three value emails per sales email, the
@@ -22,6 +33,20 @@ Each line: what we took from the source, in our own words, and the date we read 
 
 ## Rules
 
+- UK ICO, electronic mail marketing (PECR). Specific consent before marketing email, and an
+  opt-out in every message. The page does not require double opt-in. Read 2026-12-05.
+  https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/
+- FTC, "CAN-SPAM Act: A Compliance Guide for Business". A clear opt-out, a valid postal address,
+  opt-outs honored within 10 business days. Read 2026-12-05.
+  https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+- FTC, "Complying with COPPA: frequently asked questions". Parental consent before collecting
+  an email from a child under 13. Read 2026-12-05.
+  https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions
+- Google, "Email sender guidelines". SPF or DKIM for all senders, DMARC and one-click
+  unsubscribe for senders of over 5,000 a day. Read 2026-12-05. https://support.google.com/a/answer/81126
+- Valve, Steamworks "Store Page Written Description". No links or implied URLs in descriptions;
+  website and social links go in the Basic Info fields. Read 2026-12-05.
+  https://partner.steamgames.com/doc/store/page/description
 - Valve, Steamworks "Wishlists". Steam emails wishlisters at release and for discounts of 20%
   or more over 8 hours, at most one email per player per game every 2 weeks. Developers see
   counts only. Read 2026-12-05. https://partner.steamgames.com/doc/marketing/wishlist
@@ -30,8 +55,3 @@ Each line: what we took from the source, in our own words, and the date we read 
 - Apple, "Apple advances its privacy leadership with iOS 15", 7 June 2021. Mail Privacy
   Protection hides when a reader opens an email. Read 2026-12-05.
   https://www.apple.com/newsroom/2021/06/apple-advances-its-privacy-leadership-with-ios-15-ipados-15-macos-monterey-and-watchos-8/
-- Google, "Email sender guidelines". SPF or DKIM for all senders, DMARC and one-click
-  unsubscribe for senders of over 5,000 a day. Read 2026-12-05. https://support.google.com/a/answer/81126
-- FTC, "Complying with COPPA: frequently asked questions". Parental consent before collecting
-  an email from a child under 13. Read 2026-12-05.
-  https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions

@@ -32,7 +32,7 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 
 ## Skills
 
-24 skills in three groups. Each one drafts files in your repo and ends with a check script.
+23 skills in three groups. Each one drafts files in your repo and ends with a check script.
 
 ### Marketing: make and post content
 
@@ -43,8 +43,7 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 | [`clip-cut`](skills/marketing/clip-cut/SKILL.md) | "Make a vertical clip with a hook" | 9:16, 4:5, 16:9 and GIF cuts with hook text, end card and even loudness. |
 | [`reddit-post`](skills/marketing/reddit-post/SKILL.md) | "Which subreddits, and how often?" | 200 subreddits with their rules, titles per sub, a calendar that respects the rules, and a scoreboard of what worked. |
 | [`social-post`](skills/marketing/social-post/SKILL.md) | "What do I post for Screenshot Saturday?" | X, Bluesky and Threads posts with alt text, hashtag days and a weekly plan. |
-| [`signup-form`](skills/marketing/signup-form/SKILL.md) | "Build a newsletter signup for my game" | An offer, a one-field form, consent text, a thank-you page with a wishlist link, a welcome email, and a form check. |
-| [`email-sequence`](skills/marketing/email-sequence/SKILL.md) | "Write my launch week emails" | A dated send calendar, a welcome sequence, give and ask emails, launch week emails around Steam's own, and a draft check. |
+| [`email-sequence`](skills/marketing/email-sequence/SKILL.md) | "Build a newsletter signup and write my launch week emails" | A signup offer and form, a dated send calendar, a welcome sequence, launch week emails around Steam\'s own, and checks for the form and every draft. |
 
 ### Measure: find out what worked
 

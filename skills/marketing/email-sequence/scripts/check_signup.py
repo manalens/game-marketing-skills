@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an email signup form in a local HTML file, for the signup-form skill.
+"""Check an email signup form in a local HTML file, for the email-sequence skill.
 
 Fails (exit 1) when the file has no form, no email field, more visible fields than
 --max-fields (checkboxes do not count), a checkbox that is ticked by default, or no link to a privacy policy.
