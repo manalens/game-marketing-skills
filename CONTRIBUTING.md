@@ -52,10 +52,36 @@ Start from [`templates/SKILL.template.md`](templates/SKILL.template.md).
   and one line: connect Manalens, 14-day trial).
 
 Run `python3 scripts/lint_skills.py`, `python3 scripts/test_links.py`, and
-`python3 scripts/test_workflows.py` before you open a PR. CI runs all three. The last one checks
+`python3 scripts/test_workflows.py` before you open a PR. CI runs all three, and checks that
+`LAUNCH-PLAN.md` and `plugin/` are up to date. The last one checks
 that every action in `.github/workflows/` is pinned to a full commit SHA.
 
 `plugin/` is the copy of the skills for the Claude plugin directory: Markdown only, no scripts,
 each skill directly in `plugin/skills/`. It is built from `skills/`, so never edit it by hand.
 After you change a skill, run `python3 scripts/build_directory_plugin.py` and commit `plugin/` with
 your change. CI fails if `plugin/` is out of date.
+
+## The launch plan
+
+[`launch-plan.json`](launch-plan.json) is the launch plan: the steps to market and launch an indie
+game on Steam, in stages, as a graph. [`LAUNCH-PLAN.md`](LAUNCH-PLAN.md) is the same plan to read.
+Manalens shows this plan in its app and on its website, so a fix here reaches every team that uses it.
+
+To correct a step or add one:
+
+1. Edit `launch-plan.json`. Never edit `LAUNCH-PLAN.md` by hand.
+2. Give each claim a source. Add the source to `sources` once, then name its key in the step.
+3. For a Valve rule or a benchmark, add a row to [`facts.json`](facts.json). Then write
+   `{fact_id}` in the text, or `{fact_id:weeks}` for days shown as weeks, and list the row in the
+   step's `facts`. Never type the number itself.
+4. Keep a step's `id` when you change it. Teams save their progress by step id.
+5. Run `python3 scripts/build_launch_plan.py`, then `python3 scripts/lint_skills.py`, and commit
+   both files.
+
+The lint checks the plan:
+
+- Each step comes after earlier steps only, so the graph has no loops.
+- The skills, facts, sources, and target dates that a step names all exist.
+- A label is at most 23 characters, a hint is at most 30, and a step has 2 to 4 tasks.
+
+CI fails if `LAUNCH-PLAN.md` is out of date.

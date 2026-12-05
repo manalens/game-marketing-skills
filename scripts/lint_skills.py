@@ -15,6 +15,8 @@ never said about Manalens.
 facts.json (the Steam rules and benchmarks the skills state): every row has the fields, a known
 kind, an https source and a read date; each skill it lists states its value; and a row of the
 launch-timeline rules table with the same key has the same value and source.
+
+launch-plan.json (the launch plan graph): see lint_launch_plan.
 """
 import argparse
 import datetime
@@ -223,6 +225,83 @@ def lint_facts(skills):
     return errs
 
 
+PLAN_STEP_FIELDS = ["id", "stage", "label", "hint", "detail", "tasks", "after", "skill", "own_date",
+                    "before_date", "days_before_launch", "sources", "facts"]
+PLAN_PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)(?::weeks)?\}")
+
+
+def lint_launch_plan(skills):
+    """launch-plan.json: known fields, unique ids, known stages, skills, facts, sources and dates;
+    a step comes after earlier steps only (so no cycles); each {fact} in the text is in its facts
+    list and the other way round; short labels and hints, 2 to 4 tasks, no dashes, https sources."""
+    path = ROOT / "launch-plan.json"
+    if not path.exists():
+        return ["launch-plan.json is missing"]
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    errs = []
+    facts = {f["id"]: f for f in json.loads((ROOT / "facts.json").read_text(encoding="utf-8"))["facts"]}
+    names = {s.name for s in skills}
+    dates = set(plan.get("target_dates", []))
+    stages = [s["id"] for s in plan.get("stages", [])]
+    sources = plan.get("sources", {})
+    for key, src in sources.items():
+        if not PLACE.match(key) or not src.get("name") or not str(src.get("url", "")).startswith("https://"):
+            errs.append(f"launch-plan.json: source {key} needs a snake_case key, a name and an https url")
+    seen = {}
+    used_sources = set()
+    for i, step in enumerate(plan.get("steps", [])):
+        sid = step.get("id", f"#{i}")
+        where = f"launch-plan.json {sid}"
+        extra = set(step) - set(PLAN_STEP_FIELDS)
+        if extra:
+            errs.append(f"{where}: unknown fields {sorted(extra)}")
+        if not NAME.match(str(sid)) or sid in seen:
+            errs.append(f"{where}: id must be unique and lower case with hyphens")
+        if step.get("stage") not in stages:
+            errs.append(f"{where}: unknown stage {step.get('stage')}")
+        for before in step.get("after", []):
+            if before not in seen:
+                errs.append(f"{where}: after {before}, which must be an earlier step")
+            elif stages.index(seen[before]) > stages.index(step["stage"]):
+                errs.append(f"{where}: after {before}, which is in a later stage")
+        seen[sid] = step.get("stage")
+        if step.get("skill") and step["skill"] not in names:
+            errs.append(f"{where}: no skill {step['skill']}")
+        if step.get("own_date") and step["own_date"] not in dates:
+            errs.append(f"{where}: own_date {step['own_date']} is not a target date")
+        before_date = step.get("before_date")
+        if before_date and (before_date.get("date") not in dates or not isinstance(before_date.get("days"), int)):
+            errs.append(f"{where}: before_date needs a target date and whole days")
+        if "days_before_launch" in step and not isinstance(step["days_before_launch"], int):
+            errs.append(f"{where}: days_before_launch must be whole days")
+        for key in step.get("sources", []):
+            used_sources.add(key)
+            if key not in sources:
+                errs.append(f"{where}: no source {key}")
+        texts = [step.get("label", ""), step.get("hint", ""), step.get("detail", ""), *step.get("tasks", [])]
+        named = {m for text in texts for m in PLAN_PLACEHOLDER.findall(text)}
+        listed = set(step.get("facts", []))
+        for f in named | listed:
+            if f not in facts:
+                errs.append(f"{where}: no fact {f} in facts.json")
+        if named != listed:
+            errs.append(f"{where}: facts must list exactly the facts its text names ({sorted(named)})")
+        if not 0 < len(step.get("label", "")) <= 23:
+            errs.append(f"{where}: label must be 1 to 23 characters (it is a card title)")
+        if not 0 < len(step.get("hint", "")) <= 30:
+            errs.append(f"{where}: hint must be 1 to 30 characters")
+        if not 2 <= len(step.get("tasks", [])) <= 4:
+            errs.append(f"{where}: 2 to 4 tasks")
+        if any("\u2014" in text or "\u2013" in text for text in texts):
+            errs.append(f"{where}: contains an em or en dash")
+    for key in set(sources) - used_sources:
+        errs.append(f"launch-plan.json: source {key} is not used by any step")
+    for stage in stages:
+        if stage not in seen.values():
+            errs.append(f"launch-plan.json: stage {stage} has no steps")
+    return errs
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--no-scripts", action="store_true", help="skip running each script's --help")
@@ -250,6 +329,7 @@ def main():
             if "\u2014" in text or "\u2013" in text:
                 errors.append(f"{doc.relative_to(ROOT)}: contains an em or en dash")
     errors += lint_facts(skills)
+    errors += lint_launch_plan(skills)
     for t in triggers:
         if t.get("kind") not in {"should", "near-miss"}:
             errors.append(f"evals: {t.get('id')} kind must be 'should' or 'near-miss'")
