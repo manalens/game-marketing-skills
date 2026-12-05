@@ -96,7 +96,9 @@ connect Manalens (14-day trial): https://docs.manalens.dev/mcp/overview
    it skimmable: one practitioner checklist keeps the whole section near 1,000 characters. No
    emoji in headers; many shoppers read them as generated text. No jargon a newcomer to the genre would miss. No
    links or QR codes, no prices, no fake Steam buttons, no text that names or points to other
-   games on Steam. If the game is in Early Access, add
+   games on Steam. Press quotes and awards do not go here: Valve wants them in the
+   Accolades fields (each quote 1 or 2 short sentences, with the outlet's permission), which show
+   above About This Game. If the game is in Early Access, add
    Valve's Early Access answers in their own field, not here. Template:
    [references/page-rules.md](references/page-rules.md#about-this-game).
 4. **Plan the screenshots.** List the files in store order with one line each: what it shows and
@@ -121,7 +123,9 @@ connect Manalens (14-day trial): https://docs.manalens.dev/mcp/overview
    release, a first game waits 21 days after the app fee, an exact release date 60 or more days
    ahead for the Personal Calendar page. Until then a month or a year is a fair choice; see
    Gotchas. Note the links to set in Steamworks (website or press kit, Discord, YouTube), the
-   developer homepage, and an announcement post for the day the page goes public. See
+   developer homepage, and an announcement post for the day the page goes public. If the team
+   will stream on the store page (Next Fest, launch day), plan the optional artwork that Steam
+   shows on both sides of the stream. See
    [references/page-rules.md](references/page-rules.md#timing).
 7. **Run the check** (draft only, nothing is uploaded):
 
@@ -221,6 +225,8 @@ use it as a rough floor, not a target. Every link you post to the page uses the 
   it like any other text, so the risk is an invented feature, a number nobody counted, or a
   comparable game's name. Steps and sources:
   [references/page-rules.md](references/page-rules.md#ai-drafted-text).
+- **Quotes and laurels in the wrong place:** a review quote in the About text or a score or award
+  logo on a capsule breaks Valve's rules. Quotes and awards go in the Accolades fields only.
 - **English fields left blank:** English is the only fallback language, so its fields must be
   filled even for a game that launches in another language first.
 - **Practice numbers are not rules:** 7 screenshots, a 30 to 50 second trailer, about 1,000
@@ -246,9 +252,11 @@ use it as a rough floor, not a target. Every link you post to the page uses the 
 - Review: submit 7 business days ahead; build review took up to 12 business days on
   3 November 2026. First game: 21 days after the app fee, Coming Soon for 2 weeks.
 - Personal Calendar left Steam Labs on 23 October 2026; exact date 60+ days ahead.
+- Accolades (review quotes and awards in their own fields) and broadcast side artwork: Steamworks
+  Store Page Accolades and Setting Up A Stream, read 5 December 2026.
 - Practice (not Valve): Marnix Wyns, Steam Store Page Checklist, read 28 November 2026.
 - Manalens MCP game marketing tools (`review_steam_page`), checked 2026-11-26: new, so names can still change. Match on the
   tool list.
 - Full list with sources: [references/sources.md](references/sources.md).
 
-Last verified 2026-11-28.
+Last verified 2026-12-05.

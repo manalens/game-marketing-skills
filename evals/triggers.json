@@ -832,5 +832,77 @@
     ],
     "kind": "near-miss",
     "notes": "store page text review belongs to steam-page-review, not localization"
+  },
+  {
+    "id": "signup-form.s1",
+    "prompt": "build me a newsletter signup page for my indie game, I want people to get the demo key early",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "signup page with an offer"
+  },
+  {
+    "id": "signup-form.s2",
+    "prompt": "how do I get more people on my game's mailing list? only 40 signups so far from the website",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "grow the list"
+  },
+  {
+    "id": "signup-form.s3",
+    "prompt": "review my email signup form in site/index.html and write the welcome email",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "check form and welcome email"
+  },
+  {
+    "id": "signup-form.n1",
+    "prompt": "which of my newsletter sends brought the most wishlists last month?",
+    "expected": [
+      "marketing-retro"
+    ],
+    "kind": "near-miss",
+    "notes": "measuring sends is marketing-retro"
+  },
+  {
+    "id": "email-sequence.s1",
+    "prompt": "write the emails I should send my mailing list during launch week",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "launch week emails"
+  },
+  {
+    "id": "email-sequence.s2",
+    "prompt": "what should I email my game's newsletter subscribers between announcements so they don't forget us?",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "give-give-give-ask cadence"
+  },
+  {
+    "id": "email-sequence.s3",
+    "prompt": "set up a welcome sequence for people who join my game's mailing list",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "welcome sequence"
+  },
+  {
+    "id": "email-sequence.n1",
+    "prompt": "make a newsletter signup form for my game's website",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "near-miss",
+    "notes": "the form is signup-form"
   }
 ]
