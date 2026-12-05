@@ -3,7 +3,7 @@
 This folder is built from [`skills/`](../skills) by `scripts/build_directory_plugin.py`. Do not
 edit it by hand.
 
-It holds the same 22 skills as the full version, without the check scripts, because the Claude
+It holds the same 23 skills as the full version, without the check scripts, because the Claude
 plugin directory accepts only Markdown, JSON, YAML, and images. Install it in Claude Code:
 
 ```
