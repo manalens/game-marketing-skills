@@ -1,0 +1,824 @@
+{
+  "note": "The launch plan: the steps to market and launch an indie game on Steam, in stages, as a graph. A step comes after the steps in its after list. Timing: own_date is a target date the team sets for the step, before_date is a number of days before another target date, and days_before_launch is a lead time from launch (negative: after launch). {fact_id} in a text is the value of that row of facts.json, and {fact_id:weeks} is the value in weeks, so the plan and the skills state the same numbers. facts lists every row a step uses. skill is the skill that helps with the step. Lead times are rules of thumb from the sources, not Valve rules, unless the step says Valve. Manalens shows this plan as its launch plan. scripts/lint_skills.py checks it, and scripts/build_launch_plan.py writes LAUNCH-PLAN.md from it.",
+  "target_dates": [
+    "steam_page",
+    "playtest",
+    "demo",
+    "next_fest",
+    "launch"
+  ],
+  "stages": [
+    {
+      "id": "foundations",
+      "label": "Foundations"
+    },
+    {
+      "id": "audience",
+      "label": "Build an audience"
+    },
+    {
+      "id": "demo",
+      "label": "Demo and festivals"
+    },
+    {
+      "id": "launch-prep",
+      "label": "Launch prep"
+    },
+    {
+      "id": "launch",
+      "label": "Launch"
+    },
+    {
+      "id": "after",
+      "label": "After launch"
+    }
+  ],
+  "sources": {
+    "zukowski_10": {
+      "name": "Chris Zukowski, \"How to market your indie game: a 10 step plan\"",
+      "url": "https://howtomarketagame.com/2021/07/12/how-to-market-your-indie-game-a-10-step-plan/"
+    },
+    "zukowski_60": {
+      "name": "Chris Zukowski, \"60 mistakes\" ebook",
+      "url": "https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf"
+    },
+    "zukowski_tiktok": {
+      "name": "Chris Zukowski, \"How to go viral on TikTok\"",
+      "url": "https://howtomarketagame.com/2022/02/14/how-to-go-viral-on-tiktok/"
+    },
+    "immutable_market": {
+      "name": "Immutable, \"How to market an indie game\"",
+      "url": "https://www.immutable.com/guides/how-to-market-an-indie-game"
+    },
+    "immutable_steam": {
+      "name": "Immutable, \"Steam game marketing\"",
+      "url": "https://www.immutable.com/guides/steam-game-marketing"
+    },
+    "immutable_publish": {
+      "name": "Immutable, \"How to publish a game on Steam\"",
+      "url": "https://www.immutable.com/guides/how-to-publish-a-game-on-steam"
+    },
+    "flockbay_plan": {
+      "name": "Flockbay, \"Indie game marketing plan\"",
+      "url": "https://flockbay.com/blog/indie-game-marketing-plan/"
+    },
+    "flockbay_when": {
+      "name": "Flockbay, \"When to start marketing your game\"",
+      "url": "https://flockbay.com/blog/when-to-start-marketing-your-game/"
+    },
+    "valve_coming_soon": {
+      "name": "Valve, Steamworks documentation: Coming Soon",
+      "url": "https://partner.steamgames.com/doc/store/coming_soon"
+    },
+    "valve_onboarding": {
+      "name": "Valve, Steamworks documentation: Onboarding",
+      "url": "https://partner.steamgames.com/doc/gettingstarted/onboarding"
+    },
+    "valve_next_fest": {
+      "name": "Valve, Steamworks documentation: Steam Next Fest",
+      "url": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest"
+    },
+    "valve_demos": {
+      "name": "Valve, Steamworks documentation: Demos",
+      "url": "https://partner.steamgames.com/doc/store/application/demos"
+    },
+    "valve_playtest": {
+      "name": "Valve, Steamworks documentation: Steam Playtest",
+      "url": "https://partner.steamgames.com/doc/features/playtest"
+    },
+    "valve_discounts": {
+      "name": "Valve, Steamworks documentation: Discounting",
+      "url": "https://partner.steamgames.com/doc/marketing/discounts"
+    },
+    "valve_utm": {
+      "name": "Valve, Steamworks documentation: UTM analytics",
+      "url": "https://partner.steamgames.com/doc/marketing/utm_analytics"
+    },
+    "valve_review": {
+      "name": "Valve, Steamworks documentation: Review process",
+      "url": "https://partner.steamgames.com/doc/store/review_process"
+    },
+    "valve_update_rounds": {
+      "name": "Valve, Steamworks documentation: Update Visibility Rounds",
+      "url": "https://partner.steamgames.com/doc/marketing/visibility/update_rounds"
+    },
+    "valve_events": {
+      "name": "Valve, Steamworks documentation: Events and Announcements",
+      "url": "https://partner.steamgames.com/doc/marketing/event_tools"
+    },
+    "valve_broadcast": {
+      "name": "Valve, Steamworks documentation: Steam Broadcasting",
+      "url": "https://partner.steamgames.com/doc/store/broadcast"
+    },
+    "valve_curators": {
+      "name": "Valve, Steamworks documentation: Curator Connect",
+      "url": "https://partner.steamgames.com/doc/marketing/curators"
+    },
+    "valve_widget": {
+      "name": "Valve, Steamworks documentation: Store widget",
+      "url": "https://partner.steamgames.com/doc/marketing/widget"
+    },
+    "valve_wishlist": {
+      "name": "Valve, Steamworks documentation: Wishlists",
+      "url": "https://partner.steamgames.com/doc/marketing/wishlist"
+    },
+    "valve_homepage": {
+      "name": "Valve, Steamworks documentation: Developer and publisher homepages",
+      "url": "https://partner.steamgames.com/doc/store/creator_homepage"
+    },
+    "valve_seasonal": {
+      "name": "Valve, Steamworks documentation: Seasonal sales",
+      "url": "https://partner.steamgames.com/doc/marketing/discounts/seasonalsales"
+    },
+    "valve_deck": {
+      "name": "Valve, Steamworks documentation: Steam Deck compatibility",
+      "url": "https://partner.steamgames.com/doc/steamhardware/compat"
+    },
+    "valve_points": {
+      "name": "Valve, Steamworks documentation: Points Shop items",
+      "url": "https://partner.steamgames.com/doc/marketing/pointsshopitems"
+    },
+    "valve_trading_cards": {
+      "name": "Valve, Steamworks documentation: Trading Cards",
+      "url": "https://partner.steamgames.com/doc/marketing/tradingcards"
+    },
+    "valve_bundles": {
+      "name": "Valve, Steamworks documentation: Bundles",
+      "url": "https://partner.steamgames.com/doc/store/application/bundles"
+    }
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "stage": "foundations",
+      "label": "Hook and genre",
+      "hint": "Say what makes it different",
+      "detail": "Players buy a genre first. Write one sentence that says the genre and the one thing that makes your game different, and test it on strangers.",
+      "tasks": [
+        "Write the genre and the hook in one sentence",
+        "Name the 3 best-selling games closest to yours, play them, and read their reviews",
+        "Show a GIF to strangers and see if they understand it in 3 seconds"
+      ],
+      "after": [],
+      "sources": [
+        "zukowski_10",
+        "zukowski_60"
+      ]
+    },
+    {
+      "id": "steamworks",
+      "stage": "foundations",
+      "label": "Open Steamworks",
+      "hint": "Pay the fee, get an App ID",
+      "detail": "Pay the Steam Direct fee and finish the bank, tax, and identity forms. For a first game, Valve makes you wait {app_fee_wait_days} days after the fee before you can release. First-time studios often need 8 to 10 weeks from here to a live Coming Soon page.",
+      "tasks": [
+        "Pay the Steam Direct fee",
+        "Fill in the bank, tax, and identity forms (tax checks can take up to {tax_check_days} days)",
+        "Note the earliest release day: {app_fee_wait_days} days after the fee"
+      ],
+      "after": [],
+      "before_date": {
+        "date": "steam_page",
+        "days": 63
+      },
+      "days_before_launch": 336,
+      "sources": [
+        "valve_onboarding",
+        "immutable_publish",
+        "immutable_market"
+      ],
+      "facts": [
+        "app_fee_wait_days",
+        "tax_check_days"
+      ]
+    },
+    {
+      "id": "capsule",
+      "stage": "foundations",
+      "label": "Capsule and screenshots",
+      "hint": "Art that reads at small sizes",
+      "detail": "The capsule is the image that Steam shows in its lists. Make it easy to read at small sizes, and make it look like its genre.",
+      "tasks": [
+        "Make the main and header capsules with a clear logo",
+        "Collect 5 or more gameplay screenshots, the first one showing the main mechanic",
+        "Check the logo at 120x45"
+      ],
+      "after": [
+        "hook"
+      ],
+      "skill": "steam-capsules",
+      "before_date": {
+        "date": "steam_page",
+        "days": 21
+      },
+      "days_before_launch": 294,
+      "sources": [
+        "zukowski_60"
+      ]
+    },
+    {
+      "id": "homepage",
+      "stage": "foundations",
+      "label": "Steam developer page",
+      "hint": "Followers get new game alerts",
+      "detail": "This is a page on Steam for you or your studio. You do not need a studio website. Followers get an email when any of your games launches. Valve asks you to link a new game before its store page is released.",
+      "tasks": [
+        "Make a Steam Community group for the studio",
+        "Set up the developer homepage and its short URL",
+        "Link the game to it before the store page goes live"
+      ],
+      "after": [
+        "steamworks"
+      ],
+      "sources": [
+        "valve_homepage"
+      ]
+    },
+    {
+      "id": "steam-page",
+      "stage": "foundations",
+      "label": "Steam page live",
+      "hint": "Go live as Coming Soon",
+      "detail": "Put the page live as Coming Soon so wishlists start to add up. Valve needs it public at least {coming_soon_min_days:weeks} weeks before release. Plan on 6 to 12 months before launch, once the art direction and core loop are settled.",
+      "tasks": [
+        "Write the short description: genre, goal, and what the player does",
+        "Add a trailer that opens on gameplay",
+        "Use all 20 tags, with the most specific ones in the top 5",
+        "Submit the page for review at least {page_review_business_days} business days early. The title locks when Valve approves it"
+      ],
+      "after": [
+        "capsule",
+        "steamworks"
+      ],
+      "skill": "steam-page-review",
+      "own_date": "steam_page",
+      "days_before_launch": 273,
+      "sources": [
+        "valve_coming_soon",
+        "valve_review",
+        "flockbay_when"
+      ],
+      "facts": [
+        "coming_soon_min_days",
+        "page_review_business_days"
+      ]
+    },
+    {
+      "id": "utm",
+      "stage": "foundations",
+      "label": "Tag your Steam links",
+      "hint": "Track wishlist sources",
+      "detail": "Use a Steam UTM link for every post, so you can see which post brought wishlists.",
+      "tasks": [
+        "Make one UTM link per channel and campaign",
+        "Use the link in every post, bio, and email"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "sources": [
+        "valve_utm"
+      ]
+    },
+    {
+      "id": "badge",
+      "stage": "foundations",
+      "label": "Game website",
+      "hint": "A page with a wishlist button",
+      "detail": "One simple page for the game is enough. You do not need a studio website. Put a live wishlist badge on the page and on your press kit, so visitors can go straight to your Steam page.",
+      "tasks": [
+        "Make one page for the game (a one-page site is fine)",
+        "Add a wishlist button to it and to your press kit",
+        "Add Steam's own store widget too (the Embed button on your store page)"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "sources": [
+        "valve_widget"
+      ]
+    },
+    {
+      "id": "devlog",
+      "stage": "audience",
+      "label": "YouTube devlogs",
+      "hint": "Devlogs and Shorts, every week",
+      "detail": "A YouTube channel keeps your devlogs and Shorts in one place, and people can find the videos in search for a long time. Start once the Steam page is up, so every video has a page to send players to.",
+      "tasks": [
+        "Post a first devlog or Short this week, with your Steam link in the description",
+        "Keep a list of video ideas from your commits",
+        "Post on a schedule you can keep every week"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "devlog-from-git",
+      "before_date": {
+        "date": "steam_page",
+        "days": -7
+      },
+      "days_before_launch": 266,
+      "sources": [
+        "flockbay_plan",
+        "immutable_market"
+      ]
+    },
+    {
+      "id": "community",
+      "stage": "audience",
+      "label": "Discord or mailing list",
+      "hint": "A place to reach your fans",
+      "detail": "Give interested players one place to join, so you can reach them on demo and launch day.",
+      "tasks": [
+        "Open a mailing list sign-up, then a Discord server a few weeks later",
+        "Put the link in every post and on the Steam page"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "before_date": {
+        "date": "steam_page",
+        "days": -14
+      },
+      "days_before_launch": 259,
+      "sources": [
+        "flockbay_plan"
+      ]
+    },
+    {
+      "id": "shorts",
+      "stage": "audience",
+      "label": "TikTok clips",
+      "hint": "Vertical clips with a hook",
+      "detail": "Short vertical clips with a hook in the first 3 seconds reach players who do not follow you yet. The same clips can go on Reels too.",
+      "tasks": [
+        "Cut 3 vertical clips of 15 to 30 seconds, with a hook in the first 3 seconds",
+        "Post them on TikTok, with your Steam link in the bio",
+        "Keep the formats that bring wishlists"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "short-video",
+      "sources": [
+        "zukowski_tiktok"
+      ]
+    },
+    {
+      "id": "reddit",
+      "stage": "audience",
+      "label": "Reddit posts",
+      "hint": "Post where your players are",
+      "detail": "Post where your players are, in the format that each subreddit allows.",
+      "tasks": [
+        "Pick 5 subreddits that fit your genre and read their rules",
+        "Post a GIF or a short story, not only a link",
+        "Space posts out so you follow each rule"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "reddit-post",
+      "sources": [
+        "zukowski_10"
+      ]
+    },
+    {
+      "id": "measure",
+      "stage": "audience",
+      "label": "Weekly marketing review",
+      "hint": "Check what worked this week",
+      "detail": "Each week, see which posts brought wishlists, and do more of what works.",
+      "tasks": [
+        "Compare wishlists per post and channel this week",
+        "Keep the top 2 formats and stop the others"
+      ],
+      "after": [
+        "utm"
+      ],
+      "skill": "marketing-retro",
+      "sources": [
+        "immutable_steam"
+      ]
+    },
+    {
+      "id": "playtest",
+      "stage": "demo",
+      "label": "Playtest",
+      "hint": "Watch players, fix problems",
+      "detail": "Let players outside your team try the game early to find what confuses them, and to collect sign-ups.",
+      "tasks": [
+        "Pick a build and a short survey",
+        "Open a Steam Playtest or send keys",
+        "Fix the top 3 problems"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "playtest",
+      "own_date": "playtest",
+      "before_date": {
+        "date": "demo",
+        "days": 42
+      },
+      "days_before_launch": 224,
+      "sources": [
+        "valve_playtest"
+      ]
+    },
+    {
+      "id": "demo",
+      "stage": "demo",
+      "label": "Demo",
+      "hint": "A free slice to win wishlists",
+      "detail": "Release the demo on its own App ID at least 2 to 4 weeks before Next Fest, and test it in smaller festivals first. The Valve demo deadline for the fest Press Preview is {next_fest_preview_weeks} weeks before it starts. Show what is fun about the game in the first 5 minutes.",
+      "tasks": [
+        "Pick a slice that shows the fun in the first 5 minutes",
+        "Track checkpoints: tutorial done, first death, last level",
+        "End the demo with a wishlist prompt",
+        "Send the demo email to wishlisters within {demo_notify_window_days:weeks} weeks of the demo going public"
+      ],
+      "after": [
+        "playtest"
+      ],
+      "own_date": "demo",
+      "before_date": {
+        "date": "next_fest",
+        "days": 56
+      },
+      "days_before_launch": 168,
+      "sources": [
+        "valve_demos",
+        "valve_wishlist",
+        "immutable_market"
+      ],
+      "facts": [
+        "next_fest_preview_weeks",
+        "demo_notify_window_days"
+      ]
+    },
+    {
+      "id": "creators",
+      "stage": "demo",
+      "label": "Creator outreach",
+      "hint": "Send keys to fitting creators",
+      "detail": "Contact creators who played games like yours, in waves. Start with smaller creators, then go to bigger ones. Send a big wave of demo keys 1 to 4 weeks before Next Fest.",
+      "tasks": [
+        "List creators who play games like yours, in A, B, and C tiers",
+        "Send a short pitch to the C tier first",
+        "Track every reply in one sheet"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "press-outreach",
+      "before_date": {
+        "date": "next_fest",
+        "days": 28
+      },
+      "days_before_launch": 168,
+      "sources": [
+        "immutable_market"
+      ]
+    },
+    {
+      "id": "curator-connect",
+      "stage": "demo",
+      "label": "Steam Curator Connect",
+      "hint": "Send copies to Steam Curators",
+      "detail": "Send the game to Steam Curators through Steam, with no keys. It works before release, once the store page is live and a build is uploaded.",
+      "tasks": [
+        "Turn on Curator Connect under Marketing",
+        "Pick up to {curator_connect_curators} Curators who cover games like yours",
+        "Send up to {curator_connect_copies} copies each, with a short note"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "sources": [
+        "valve_curators"
+      ],
+      "facts": [
+        "curator_connect_curators",
+        "curator_connect_copies"
+      ]
+    },
+    {
+      "id": "next-fest-register",
+      "stage": "demo",
+      "label": "Next Fest registration",
+      "hint": "Sign up 7 weeks before",
+      "detail": "Register from the base game before the Valve deadline (about 7 weeks before the fest). Valve reviews the demo build up to {next_fest_fest_weeks} weeks before the fest. Next Fest is a one-time event per game, so enter the last one before launch. Valve cancelled the February 2027 Next Fest. The next one runs 14 to 21 June 2027, and a game must release after it to join. Chris Zukowski advises {next_fest_wishlists_zukowski} or more wishlists before you enter. Immutable looks for about {next_fest_wishlists_immutable} and {next_fest_daily_wishlists_immutable} or more new wishlists a day.",
+      "tasks": [
+        "Check the next fest dates and the deadline",
+        "Check your wishlist total and your new wishlists a day",
+        "Register from the base game"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "launch-timeline",
+      "before_date": {
+        "date": "next_fest",
+        "days": 49
+      },
+      "days_before_launch": 140,
+      "sources": [
+        "valve_next_fest"
+      ],
+      "facts": [
+        "next_fest_fest_weeks",
+        "next_fest_wishlists_zukowski",
+        "next_fest_wishlists_immutable",
+        "next_fest_daily_wishlists_immutable"
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "stage": "demo",
+      "label": "Wishlist checkpoint",
+      "hint": "Wishlist count before the fest",
+      "detail": "Before you spend more, see if players respond. If wishlists, playtest feedback, and creator interest are all flat, fix the hook, the capsule, or the trailer before you market more.",
+      "tasks": [
+        "Check your best week: did one week ever bring 1,000 or more wishlists?",
+        "Compare demo players to wishlists (about 16 to 20 percent is a typical median)",
+        "List what to fix first: hook, capsule, or trailer"
+      ],
+      "after": [
+        "demo",
+        "shorts",
+        "reddit"
+      ],
+      "skill": "wishlist-analysis",
+      "before_date": {
+        "date": "next_fest",
+        "days": 14
+      },
+      "days_before_launch": 105,
+      "sources": [
+        "zukowski_10",
+        "immutable_steam"
+      ]
+    },
+    {
+      "id": "next-fest",
+      "stage": "demo",
+      "label": "Steam Next Fest",
+      "hint": "Stream the demo all week",
+      "detail": "During the fest, stream, reply to players, and post each day. Most of the gains come in the first 3 days, so do the most work then.",
+      "tasks": [
+        "Set the demo live at least 30 minutes before the fest opens",
+        "Have 10 or more creators ready to cover it on day 1",
+        "Stream and post one update each day",
+        "Reply to every player comment"
+      ],
+      "after": [
+        "next-fest-register",
+        "demo",
+        "creators",
+        "checkpoint"
+      ],
+      "own_date": "next_fest",
+      "days_before_launch": 91,
+      "sources": [
+        "valve_next_fest"
+      ]
+    },
+    {
+      "id": "festivals",
+      "stage": "demo",
+      "label": "Other festivals",
+      "hint": "Apply to fitting showcases",
+      "detail": "Curated festivals and showcases outside Valve show your game to more players before launch. Itch.io runs a new games and demos festival in late February 2027. Its submissions close on 15 February.",
+      "tasks": [
+        "List the festivals that fit your genre",
+        "Apply to the ones with a deadline in the next 2 months"
+      ],
+      "after": [
+        "demo"
+      ],
+      "skill": "launch-timeline"
+    },
+    {
+      "id": "press-kit",
+      "stage": "launch-prep",
+      "label": "Press kit and trailer",
+      "hint": "Trailer, art, and facts ready",
+      "detail": "Have a launch trailer and a press kit with screenshots, a logo, and facts about 3 months before launch.",
+      "tasks": [
+        "Cut the launch trailer",
+        "Put logo, screenshots, and facts on one press kit page",
+        "Send the kit to your top creators"
+      ],
+      "after": [
+        "steam-page"
+      ],
+      "skill": "press-outreach",
+      "days_before_launch": 84
+    },
+    {
+      "id": "date-lock",
+      "stage": "launch-prep",
+      "label": "Release date and price",
+      "hint": "Pick a clear day and a price",
+      "detail": "Pick a date that is not during Next Fest or a seasonal sale, and set the price from similar games. Valve suggests a launch discount of {launch_discount_min_pct} to {launch_discount_suggested_pct} percent. It can be at most {launch_discount_max_pct} percent and runs {launch_discount_min_days} to {launch_discount_max_days} days. Allow about a month for Valve to review the build.",
+      "tasks": [
+        "Check fests, sales, and big releases near your date",
+        "Set the price from the median of 5 to 10 similar games",
+        "Lock the release date and the launch discount in Steamworks",
+        "Submit the build for review at least a month before launch"
+      ],
+      "after": [
+        "next-fest"
+      ],
+      "skill": "steam-pricing",
+      "days_before_launch": 56,
+      "sources": [
+        "valve_discounts"
+      ],
+      "facts": [
+        "launch_discount_min_pct",
+        "launch_discount_suggested_pct",
+        "launch_discount_max_pct",
+        "launch_discount_min_days",
+        "launch_discount_max_days"
+      ]
+    },
+    {
+      "id": "launch-events",
+      "stage": "launch-prep",
+      "label": "Launch post and stream",
+      "hint": "Plan the launch day post",
+      "detail": "Schedule the launch day post with Steam Events, and a stream on your store page with Steam Broadcasting. The store page shows your last two announcements.",
+      "tasks": [
+        "Write the launch announcement and schedule it for launch day",
+        "Schedule a launch week stream and test it with OBS",
+        "Add the Steam accounts of everyone who will stream"
+      ],
+      "after": [
+        "date-lock"
+      ],
+      "days_before_launch": 14,
+      "sources": [
+        "valve_events",
+        "valve_broadcast"
+      ]
+    },
+    {
+      "id": "deck",
+      "stage": "launch-prep",
+      "label": "Steam Deck check",
+      "hint": "Test the game on Steam Deck",
+      "detail": "Steam shows a Deck badge on your page. Valve tests for controller play, readable text (at least 9 pixels at 1280x800), and 30 frames a second.",
+      "tasks": [
+        "Play the whole game with a controller only",
+        "Check that the smallest text is readable on a Deck screen",
+        "Ask Valve for the compatibility review once the build passes review"
+      ],
+      "after": [
+        "date-lock"
+      ],
+      "days_before_launch": 42,
+      "sources": [
+        "valve_deck"
+      ]
+    },
+    {
+      "id": "keys",
+      "stage": "launch-prep",
+      "label": "Review keys",
+      "hint": "Keys to press and creators",
+      "detail": "Send keys to press about 4 weeks out and to creators about 2 weeks out, with the embargo date.",
+      "tasks": [
+        "Send keys to press with the embargo date",
+        "Send keys to creators 2 weeks out",
+        "Plan launch day posts for every channel"
+      ],
+      "after": [
+        "press-kit",
+        "date-lock"
+      ],
+      "skill": "press-outreach",
+      "days_before_launch": 28
+    },
+    {
+      "id": "launch",
+      "stage": "launch",
+      "label": "Launch",
+      "hint": "Release and watch the numbers",
+      "detail": "Post on all your channels on launch day. Ask early players for reviews and answer feedback fast.",
+      "tasks": [
+        "Post the launch announcement on all your channels",
+        "Email your list and post in your Discord",
+        "Aim for 10 reviews from paying players (free keys do not count)",
+        "Reply to negative reviews within 48 hours, and have a patch ready"
+      ],
+      "after": [
+        "keys",
+        "launch-events"
+      ],
+      "own_date": "launch",
+      "days_before_launch": 0
+    },
+    {
+      "id": "first-week",
+      "stage": "after",
+      "label": "First week review",
+      "hint": "Read sales, reviews, sources",
+      "detail": "Read the numbers of the first week: sales, reviews, and where buyers came from.",
+      "tasks": [
+        "Compare sales per source",
+        "Read every negative review",
+        "List the top 3 fixes"
+      ],
+      "after": [
+        "launch"
+      ],
+      "skill": "wishlist-analysis",
+      "days_before_launch": -7
+    },
+    {
+      "id": "update",
+      "stage": "after",
+      "label": "First update",
+      "hint": "Fix, announce, use a round",
+      "detail": "Ship a first update that fixes what players asked for, and announce it. Each game starts with {update_visibility_rounds} Update Visibility Rounds: a front page slot for owners and wishlisters, for up to 30 days or 1 million views. Valve can grant more to games that sell well. Use rounds for content updates, not for small fixes.",
+      "tasks": [
+        "Ship the top fixes",
+        "Post the update notes on Steam as a community announcement",
+        "For a content update, start an Update Visibility Round within 30 days of that announcement"
+      ],
+      "after": [
+        "first-week"
+      ],
+      "days_before_launch": -21,
+      "sources": [
+        "valve_update_rounds"
+      ],
+      "facts": [
+        "update_visibility_rounds"
+      ]
+    },
+    {
+      "id": "community-items",
+      "stage": "after",
+      "label": "Points Shop and cards",
+      "hint": "Profile items for players",
+      "detail": "Steam profile items keep the game in front of players. Any game can add Points Shop items. Trading cards come once the game meets Valve's player engagement bar.",
+      "tasks": [
+        "Submit 1 to 3 animated avatar frames or stickers to the Points Shop (review takes 2 to 3 days)",
+        "Check the Community Items page for trading cards as players grow"
+      ],
+      "after": [
+        "first-week"
+      ],
+      "sources": [
+        "valve_points",
+        "valve_trading_cards"
+      ]
+    },
+    {
+      "id": "bundle",
+      "stage": "after",
+      "label": "Bundles",
+      "hint": "Game plus soundtrack or DLC",
+      "detail": "Once you have a soundtrack, DLC, or a second game, a bundle adds one more page on Steam where players can buy your game. Bundles do not send wishlist emails.",
+      "tasks": [
+        "Make a bundle of the game and its soundtrack or DLC",
+        "Add it to your store page (up to 3 bundles show)"
+      ],
+      "after": [
+        "first-week"
+      ],
+      "sources": [
+        "valve_bundles"
+      ]
+    },
+    {
+      "id": "next-sale",
+      "stage": "after",
+      "label": "Next sale",
+      "hint": "Plan the next discount",
+      "detail": "Plan the next discount and seasonal sales. Valve allows no discount in the first {release_cooldown_days} days after release, and {discount_cooldown_days} days between discounts. A discount of {wishlist_email_discount_pct} percent or more emails your wishlisters.",
+      "tasks": [
+        "Pick the next seasonal sale (Steam runs 4 a year, and any released game can join)",
+        "Set the discount at least {discount_cooldown_days} days after the last one",
+        "Use {wishlist_email_discount_pct} percent or more to trigger the wishlist email"
+      ],
+      "after": [
+        "first-week"
+      ],
+      "days_before_launch": -30,
+      "sources": [
+        "valve_discounts",
+        "valve_seasonal",
+        "valve_wishlist"
+      ],
+      "facts": [
+        "release_cooldown_days",
+        "discount_cooldown_days",
+        "wishlist_email_discount_pct"
+      ]
+    }
+  ]
+}
