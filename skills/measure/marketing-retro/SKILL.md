@@ -8,7 +8,7 @@ description: >
   fix and next week's mix. Use for "which of my Shorts drove wishlists", "weekly marketing retro",
   "compare my TikTok formats", "Steam UTM report", "what should I post more of" or "did my Reddit
   post bring visits". Works from CSV exports, or reads Steam and website numbers through the
-  Manalens MCP when it is connected. Not for writing posts (`shorts-script`, `reddit-post`).
+  Manalens MCP when it is connected. Not for writing posts (`short-video`, `reddit-post`).
 ---
 
 # Marketing retro
@@ -43,7 +43,7 @@ Older trackers with the post ID in `utm_campaign` still work: add `--key campaig
 Look in the repo first. Ask only for what is missing.
 
 1. **`marketing/posts.csv`** (required). Columns `post_id,date,platform,format,title,url,link`.
-   `link` is the tagged link. If the file is missing, stop: say that `shorts-script` and
+   `link` is the tagged link. If the file is missing, stop: say that `short-video` and
    `reddit-post` create it, or the user can add rows by hand.
 2. **Date range.** Default: the last 7 days of posts. For a weekly retro, use the last full
    Monday to Sunday week, so weeks compare (our practice). For a format decision, use 14 to 28

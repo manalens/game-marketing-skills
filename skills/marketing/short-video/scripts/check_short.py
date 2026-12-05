@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a Short script written by the shorts-script skill.
+"""Check a Short script written by the short-video skill.
 
 Fails (exit 1) when the hook is longer than 8 words, the title has 60 characters or more, a post
 ID is missing or malformed, the post text has no tagged link or related video, there is no end card line with the game name, the script runs over 60 seconds, or a word

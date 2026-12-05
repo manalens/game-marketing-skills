@@ -8,8 +8,7 @@ description: >
   to send the finished file. A script checks an exported trailer with ffprobe and ffmpeg:
   resolution, frame rate, codec, bit rate, length, loudness, and black frames or silence at the
   start. Use for "plan my game trailer", "shot list for my announcement trailer" or "check my
-  trailer export for Steam". Not for short vertical clips or Shorts scripts (`clip-cut`,
-  `shorts-script`) or capsule art (`steam-capsules`).
+  trailer export for Steam". Not for short vertical clips or Shorts scripts (`short-video`) or capsule art (`steam-capsules`).
 ---
 
 # Trailer plan
@@ -104,12 +103,12 @@ Look in the repo first. Ask only for what is missing.
      the game.
    - **YouTube:** the user's channel, with a tagged Steam link first in the description (below).
      Shorts can point to it as their "related video".
-   - **Press kit:** a direct 1080p MP4 download plus the raw gameplay. See `press-kit` if present.
+   - **Press kit:** a direct 1080p MP4 download plus the raw gameplay. See `press-outreach` for the press kit.
    - **Trailer channels, showcases and aggregators:** list the ones that cover the genre and their
      submission rules, and ask the user to send it. For festivals and showcases, start from the
      user's event list. A clear, polished cut matters: aggregators skip games that are hard to
      understand from the trailer.
-   - **Social:** 30 and 15 s cuts (16:9 here; vertical through `clip-cut`).
+   - **Social:** 30 and 15 s cuts (16:9 here; vertical through `short-video`).
    - **Next Fest:** a public trailer must be on the base game page; Valve pulls trailers for the
      official fest trailer, and you can opt out by a set date.
 

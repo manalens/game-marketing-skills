@@ -22,7 +22,7 @@ def load(name, path):
 
 
 lint = load("lint_skills", "scripts/lint_skills.py")
-press_kit = load("check_press_kit", "skills/launch/press-kit/scripts/check_press_kit.py")
+press_kit = load("check_press_kit", "skills/launch/press-outreach/scripts/check_press_kit.py")
 OUTREACH = ROOT / "skills/launch/press-outreach/scripts/check_outreach.py"
 
 

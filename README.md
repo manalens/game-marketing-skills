@@ -32,15 +32,14 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 
 ## Skills
 
-23 skills in three groups. Each one drafts files in your repo and ends with a check script.
+20 skills in three groups. Each one drafts files in your repo and ends with a check script.
 
 ### Marketing: make and post content
 
 | Skill | Ask it | You get |
 |---|---|---|
 | [`devlog-from-git`](skills/marketing/devlog-from-git/SKILL.md) | "Find devlog ideas in my commits" | Real bugs, cut features and visible changes from your git log, with the commit to record the "before" from. |
-| [`shorts-script`](skills/marketing/shorts-script/SKILL.md) | "Write a Short for this clip" | Hooks for the first 3 seconds, beat-by-beat scripts, post text, a weekly plan, TikTok notes. |
-| [`clip-cut`](skills/marketing/clip-cut/SKILL.md) | "Make a vertical clip with a hook" | 9:16, 4:5, 16:9 and GIF cuts with hook text, end card and even loudness. |
+| [`short-video`](skills/marketing/short-video/SKILL.md) | "Write a Short for this clip and cut it" | Hooks for the first 3 seconds, beat-by-beat scripts, post text, a weekly plan, and 9:16, 4:5, 16:9, and GIF files with hook text, end card, and even loudness. |
 | [`reddit-post`](skills/marketing/reddit-post/SKILL.md) | "Which subreddits, and how often?" | 200 subreddits with their rules, titles per sub, a calendar that respects the rules, and a scoreboard of what worked. |
 | [`social-post`](skills/marketing/social-post/SKILL.md) | "What do I post for Screenshot Saturday?" | X, Bluesky and Threads posts with alt text, hashtag days and a weekly plan. |
 | [`email-sequence`](skills/marketing/email-sequence/SKILL.md) | "Build a newsletter signup and write my launch week emails" | A signup offer and form, a dated send calendar, a welcome sequence, launch week emails around Steam\'s own, and checks for the form and every draft. |
@@ -64,10 +63,8 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 | [`steam-tags`](skills/launch/steam-tags/SKILL.md) | "Pick Steam tags for my game" | An ordered tag list checked against similar games. |
 | [`steam-pricing`](skills/launch/steam-pricing/SKILL.md) | "How much should I charge?" | A base price, regional prices and a first-year discount plan. |
 | [`trailer-plan`](skills/launch/trailer-plan/SKILL.md) | "Plan my announcement trailer" | A beat sheet, a shot list, and an export check. |
-| [`launch-timeline`](skills/launch/launch-timeline/SKILL.md) | "Can I launch on 3 December and join the Winter Sale?" | A dated plan from Valve's rules, with a check for plans that break them. |
-| [`events-calendar`](skills/launch/events-calendar/SKILL.md) | "Which festivals can my game enter?" | Festivals, showcases and Steam events with deadlines. |
-| [`press-kit`](skills/launch/press-kit/SKILL.md) | "Make a press kit for my game" | A presskit()-style kit with fact sheet, descriptions and checked assets. |
-| [`press-outreach`](skills/launch/press-outreach/SKILL.md) | "Pitch my game to YouTubers" | A contact tracker, one-to-one email drafts and follow-ups due. |
+| [`launch-timeline`](skills/launch/launch-timeline/SKILL.md) | "Can I launch on 3 December and join the Winter Sale?" | A dated plan from Valve's rules, the festivals and showcases to enter with their deadlines, and a check for plans that break the rules. |
+| [`press-outreach`](skills/launch/press-outreach/SKILL.md) | "Make a press kit and pitch my game to YouTubers" | A presskit()-style kit with checked assets, a contact tracker, one-to-one email drafts, and follow-ups due. |
 | [`localization-plan`](skills/launch/localization-plan/SKILL.md) | "Which languages should I translate into?" | Word counts from your string files, cost, and an order of languages. |
 | [`playtest`](skills/launch/playtest/SKILL.md) | "Plan a playtest for my demo" | A plan, a survey and a report from the answers. |
 | [`game-name-check`](skills/launch/game-name-check/SKILL.md) | "Is my game name taken?" | A scored name check: searchability, handles, similar titles, trademark checklist. |
@@ -79,10 +76,9 @@ creator sent players to your store page, and still add up the beat when Steam hi
 ## The weekly loop
 
 1. `devlog-from-git` finds this week's stories.
-2. `shorts-script` turns the best ones into scripts; `reddit-post` and `social-post` plan where
-   else they go.
-3. `clip-cut` makes the files. You post them yourself.
-4. `marketing-retro` reads the numbers a week later. Keep what works, drop what doesn't.
+2. `short-video` turns the best ones into scripts and cuts the files. `reddit-post` and
+   `social-post` plan where else they go. You post them yourself.
+3. `marketing-retro` reads the numbers a week later. Keep what works, drop what doesn't.
 
 ## Measuring
 

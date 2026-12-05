@@ -1,39 +1,39 @@
 [
   {
-    "id": "shorts-script.s1",
+    "id": "short-video.s1",
     "prompt": "can you write me a youtube short for my roguelike? i have a clip of the boss splitting into 8 slimes, want a good hook",
     "expected": [
-      "shorts-script"
+      "short-video"
     ],
     "kind": "should",
     "notes": "hook and script for one clip"
   },
   {
-    "id": "shorts-script.s2",
+    "id": "short-video.s2",
     "prompt": "what should I post on tiktok this week for my cozy farming game? I have trailer footage and a few gameplay recordings",
     "expected": [
-      "shorts-script"
+      "short-video"
     ],
     "kind": "should",
     "notes": "weekly short-form plan"
   },
   {
-    "id": "shorts-script.s3",
+    "id": "short-video.s3",
     "prompt": "my reels get 200 views and everyone swipes in the first second. here's my script, how do i fix the opening",
     "expected": [
-      "shorts-script"
+      "short-video"
     ],
     "kind": "should",
     "notes": "fix a weak hook"
   },
   {
-    "id": "shorts-script.nm",
-    "prompt": "crop my 16:9 gameplay recording to vertical 1080x1920 and burn in a caption",
+    "id": "short-video.nm",
+    "prompt": "plan my 90 second announcement trailer: beats, shot list, and what to show first",
     "expected": [
-      "clip-cut"
+      "trailer-plan"
     ],
     "kind": "near-miss",
-    "notes": "video processing, not script writing"
+    "notes": "a long trailer, not a short vertical video"
   },
   {
     "id": "devlog-from-git.s1",
@@ -104,40 +104,31 @@
     "notes": "automated posting is out of scope; skill drafts only"
   },
   {
-    "id": "clip-cut.s1",
+    "id": "short-video.s4",
     "prompt": "cut a vertical clip for shorts and tiktok from footage/boss-fight.mp4, from 0:40 to 0:58",
     "expected": [
-      "clip-cut"
+      "short-video"
     ],
     "kind": "should",
     "notes": "9:16 cut from a path and times"
   },
   {
-    "id": "clip-cut.s2",
+    "id": "short-video.s5",
     "prompt": "make a gif of my gameplay for reddit, it needs to loop and stay under the upload limit",
     "expected": [
-      "clip-cut"
+      "short-video"
     ],
     "kind": "should",
     "notes": "looping size-capped GIF"
   },
   {
-    "id": "clip-cut.s3",
+    "id": "short-video.s6",
     "prompt": "add hook text to my gameplay clip for the first 3 seconds and put a wishlist on steam end card at the end",
     "expected": [
-      "clip-cut"
+      "short-video"
     ],
     "kind": "should",
     "notes": "burn in hook and end card"
-  },
-  {
-    "id": "clip-cut.nm",
-    "prompt": "what hook line should I open my tiktok with? the clip shows my cat character delivering mail by boat",
-    "expected": [
-      "shorts-script"
-    ],
-    "kind": "near-miss",
-    "notes": "writing the hook, not cutting the video"
   },
   {
     "id": "marketing-retro.s1",
@@ -179,7 +170,7 @@
     "id": "marketing-retro.nm",
     "prompt": "write three tiktok hooks for my cozy fishing game",
     "expected": [
-      "shorts-script"
+      "short-video"
     ],
     "kind": "near-miss",
     "notes": "writing content, not measuring it"
@@ -215,7 +206,7 @@
     "id": "social-post.nm",
     "prompt": "write a 20 second tiktok script for my bug fix clip",
     "expected": [
-      "shorts-script"
+      "short-video"
     ],
     "kind": "near-miss",
     "notes": "vertical video script"
@@ -557,51 +548,42 @@
   },
   {
     "id": "launch-timeline.nm",
-    "prompt": "which festivals and showcases can my cozy farming game enter next spring?",
+    "prompt": "how deep should my first Steam sale discount be and when can I run it after launch?",
     "expected": [
-      "events-calendar"
+      "steam-pricing"
     ],
     "kind": "near-miss",
-    "notes": "festivals and showcases belong to events-calendar, not the launch plan"
+    "notes": "discount depth is pricing, not the launch plan"
   },
   {
-    "id": "events-calendar.s1",
+    "id": "launch-timeline.s4",
     "prompt": "which festivals can my game enter? it's a pixel art roguelike with a demo, we're a 2 person studio in Poland",
     "expected": [
-      "events-calendar"
+      "launch-timeline"
     ],
     "kind": "should",
     "notes": "filter by status demo, tags and region eu"
   },
   {
-    "id": "events-calendar.s2",
+    "id": "launch-timeline.s5",
     "prompt": "what are the Next Fest deadlines for 2027 and which edition should I pick if I launch in September?",
     "expected": [
-      "events-calendar"
+      "launch-timeline"
     ],
     "kind": "should",
     "notes": "Valve Next Fest dates, registration deadlines, last edition before launch"
   },
   {
-    "id": "events-calendar.s3",
+    "id": "launch-timeline.s6",
     "prompt": "showcases for cozy games 2027, anything I can still submit to?",
     "expected": [
-      "events-calendar"
+      "launch-timeline"
     ],
     "kind": "should",
     "notes": "Wholesome Direct, Cozy Quest, matching Steam fests, open deadlines"
   },
   {
-    "id": "events-calendar.nm",
-    "prompt": "make me a dated launch plan from now to my release on 20 May 2027",
-    "expected": [
-      "launch-timeline"
-    ],
-    "kind": "near-miss",
-    "notes": "the overall launch plan belongs to launch-timeline"
-  },
-  {
-    "id": "press-kit.s1",
+    "id": "press-outreach.s1",
     "prompt": "Make a press kit for my game. Everything is in this repo: the README, the art folder and the trailer export.",
     "expected": [
       "press/index.md",
@@ -613,7 +595,7 @@
     "notes": "Core request. Should write the press/ folder in presskit() order and run the check with --zip."
   },
   {
-    "id": "press-kit.s2",
+    "id": "press-outreach.s2",
     "prompt": "Write my game's fact sheet: developer, release window, platforms, price, press contact.",
     "expected": [
       "press/factsheet.md",
@@ -624,7 +606,7 @@
     "notes": "Fact sheet only is still this skill."
   },
   {
-    "id": "press-kit.s3",
+    "id": "press-outreach.s3",
     "prompt": "What goes in an indie press kit? I want screenshots and logos writers can actually use.",
     "expected": [
       "6 to 12 screenshots",
@@ -636,16 +618,16 @@
     "notes": "A question about contents; answer from the skill, offer to build press/."
   },
   {
-    "id": "press-kit.nm",
-    "prompt": "Write a pitch email to Rock Paper Shotgun about my launch and include a review key.",
+    "id": "press-outreach.nm",
+    "prompt": "write the launch day email to my newsletter subscribers with the Steam link",
     "expected": [
-      "press-outreach"
+      "email-sequence"
     ],
     "kind": "near-miss",
-    "notes": "Pitch emails belong to press-outreach, which links to the press kit."
+    "notes": "an email to the mailing list, not a pitch to press"
   },
   {
-    "id": "press-outreach.s1",
+    "id": "press-outreach.s4",
     "prompt": "Pitch my game to YouTubers. It's a cozy farming game coming out in March.",
     "expected": [
       "marketing/outreach/contacts.csv",
@@ -657,7 +639,7 @@
     "notes": "Finds creators via similar games, drafts one-to-one emails, never sends."
   },
   {
-    "id": "press-outreach.s2",
+    "id": "press-outreach.s5",
     "prompt": "Write a press email for my launch with an embargo for review sites.",
     "expected": [
       "Embargo",
@@ -669,7 +651,7 @@
     "notes": "Press pitch with key, embargo time and time zone, one follow-up."
   },
   {
-    "id": "press-outreach.s3",
+    "id": "press-outreach.s6",
     "prompt": "Who should I send keys to? I got some emails from curators asking for 5 keys each.",
     "expected": [
       "Curator Connect",
@@ -679,15 +661,6 @@
     ],
     "kind": "should",
     "notes": "Key handling and the curator email scam."
-  },
-  {
-    "id": "press-outreach.nm",
-    "prompt": "Put together a press kit page with screenshots, logo and a fact sheet for my game.",
-    "expected": [
-      "press-kit"
-    ],
-    "kind": "near-miss",
-    "notes": "Building the kit belongs to press-kit."
   },
   {
     "id": "steam-capsules.s1",
@@ -756,7 +729,7 @@
     "id": "trailer-plan.nm",
     "prompt": "cut a 9:16 tiktok clip from my trailer with hook text in the first seconds",
     "expected": [
-      "clip-cut"
+      "short-video"
     ],
     "kind": "near-miss",
     "notes": "short vertical clip, not trailer planning"

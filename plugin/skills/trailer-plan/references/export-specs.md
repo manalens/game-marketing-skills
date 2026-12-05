@@ -44,12 +44,12 @@ Cinematic, Teaser, Interview or Dev Diary. Each trailer can be limited to langua
 ## Social cuts (`--profile social --max-seconds 15` or `30`)
 
 Same file rules as Steam, plus a hard length cap. Horizontal 16:9 for X, Bluesky and YouTube.
-For vertical 9:16 and 4:5 versions, use `clip-cut`; this script checks 16:9 and 4:3 only.
+For vertical 9:16 and 4:5 versions, use `short-video`; this script checks 16:9 and 4:3 only.
 
 ## Loudness (our practice)
 
 The script aims at -14 LUFS integrated, plus or minus 2, with true peak at or under -1 dBTP. That
-matches `clip-cut`. Neither Valve nor this skill's sources set a loudness target for Steam; YouTube
+matches `short-video`. Neither Valve nor this skill's sources set a loudness target for Steam; YouTube
 turns loud uploads down on playback, so a hot master gains nothing. Treat the loudness check as a
 warning, and trust your ears and a phone speaker test.
 

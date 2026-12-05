@@ -1,15 +1,9 @@
 # Press kit templates
 
-Contents:
-
-1. `press/factsheet.md`
-2. `press/index.md` (presskit() order)
-3. `press/assets.csv`
-4. Folder layout
-5. HTML instead of Markdown
-
-Replace every value. The check script fails on anything left in square brackets, on TODO and TBD,
-and on "Your Game".
+Replace every value. The check fails on anything left in square brackets, on TODO and TBD, and on
+"Your Game". The `.example` domains below are placeholders. The check rejects `example.com`, so
+use real addresses. As a last pass, read the
+[press kit mistakes list](https://manalens.dev/blog/indie-game-press-kit-mistakes?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=press_outreach).
 
 ## 1. press/factsheet.md
 
@@ -33,12 +27,11 @@ Last updated: 2026-11-26
 - **Press contact:** Ana Lopez, press@gourdgames.example
 ```
 
-(The `.example` domains above are placeholders for this template; the script rejects
-`example.com`. Use real addresses.)
-
 ## 2. press/index.md
 
-Section order follows presskit() by Rami Ismail. The `##` names are what the check looks for.
+Section order follows presskit() by Rami Ismail. The `##` names are what the check looks for. For
+a web page, write `press/index.html` with the same `<h2>` headings and `<h3>` description
+lengths. A trailer can be a YouTube `<iframe>`.
 
 ```markdown
 # Pumpkin Patch: press kit
@@ -71,8 +64,8 @@ A cozy farming game where your pumpkins grow legs and you herd them to market.
 ## Features
 
 - 40 pumpkin breeds, each with its own walk and its own fear.
-- Herd up to 200 pumpkins at once; they follow light, not you.
-- (4 to 6 bullets, each a concrete thing a player does or sees, at most 25 words.)
+- Herd up to 200 pumpkins at once. They follow light, not you.
+- (4 to 6 bullets, each at most 25 words.)
 
 ## History
 
@@ -140,12 +133,13 @@ Ana Lopez, press@gourdgames.example
 [keyart-clean]: images/keyart/keyart-clean.png
 ```
 
-The links use reference style (`[text][label]` plus `[label]: path` at the end). Inline links
-(text in brackets, then the path in parentheses) work as well; the check reads both.
+The check reads reference links (as above) and inline links.
 
 ## 3. press/assets.csv
 
-One row per file. `with_logo` matters for key art; `text_free` must be `yes` for screenshots.
+One row per file. `with_logo` matters for key art. `text_free` must be `yes` for screenshots.
+Kinds: screenshot, keyart, capsule, logo, icon, gif, trailer. Put files in `images/screenshots/`,
+`images/keyart/`, `images/logo/`, `images/gifs/`, and `videos/`.
 
 ```csv
 path,kind,with_logo,text_free,alt
@@ -162,26 +156,8 @@ Minimum sizes the check uses (our practice unless a source is named):
 | Kind | Minimum | Why |
 |---|---|---|
 | screenshot | 1920x1080 | Writers ask for full size with no watermark (Manalens press kit mistakes guide). |
-| keyart | 1920x1080 | Used as an article header; 1200x675 crops from it. |
+| keyart | 1920x1080 | Used as an article header. 1200x675 crops from it. |
 | logo | 1000 px wide, transparent | Writers place it on their own thumbnails. |
 | icon | 256x256 | Our practice. |
-| gif | 480 px wide | Our practice; a smaller GIF looks broken in an article. |
+| gif | 480 px wide | Our practice. A smaller GIF looks broken in an article. |
 | trailer | 1280x720, MP4 | Warns below 1920x1080. Valve takes up to 1920x1080, H.264 with AAC. |
-
-## 4. Folder layout
-
-```
-press/
-  index.md
-  factsheet.md
-  assets.csv
-  images/screenshots/  images/keyart/  images/logo/  images/gifs/
-  videos/trailer.mp4
-  <game>-press-kit.zip   (built by check_press_kit.py --zip)
-```
-
-## 5. HTML instead of Markdown
-
-If the user hosts the kit as a web page, write `press/index.html` with the same `<h2>` headings
-and `<h3>` description lengths. The check reads either file. A trailer can be an `<iframe>` from
-YouTube. Or hand the text to the Manalens press kit builder, which exports a finished HTML page.

@@ -32,7 +32,7 @@ from pathlib import Path
 
 STEAM_FPS = (29.97, 30.0, 59.94, 60.0)
 YT_FPS = (23.976, 24.0, 25.0, 29.97, 30.0, 48.0, 50.0, 59.94, 60.0)
-LUFS_TARGET, LUFS_TOL, TRUE_PEAK_MAX = -14.0, 2.0, -1.0  # our practice, same as clip-cut
+LUFS_TARGET, LUFS_TOL, TRUE_PEAK_MAX = -14.0, 2.0, -1.0  # our practice, same as short-video
 START_SILENCE = 1.0  # seconds of silence at the start before we warn
 
 
