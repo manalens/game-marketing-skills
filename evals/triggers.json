@@ -868,5 +868,41 @@
     ],
     "kind": "near-miss",
     "notes": "measuring sends is marketing-retro"
+  },
+  {
+    "id": "email-sequence.s1",
+    "prompt": "write the emails I should send my mailing list during launch week",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "launch week emails"
+  },
+  {
+    "id": "email-sequence.s2",
+    "prompt": "what should I email my game's newsletter subscribers between announcements so they don't forget us?",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "give-give-give-ask cadence"
+  },
+  {
+    "id": "email-sequence.s3",
+    "prompt": "set up a welcome sequence for people who join my game's mailing list",
+    "expected": [
+      "email-sequence"
+    ],
+    "kind": "should",
+    "notes": "welcome sequence"
+  },
+  {
+    "id": "email-sequence.n1",
+    "prompt": "make a newsletter signup form for my game's website",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "near-miss",
+    "notes": "the form is signup-form"
   }
 ]

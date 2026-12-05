@@ -284,11 +284,29 @@
       "read_date": "2026-12-04",
       "skills": [
         "steam-pricing",
-        "wishlist-analysis"
+        "wishlist-analysis",
+        "email-sequence"
       ],
       "terms": [
         "wishlist email",
         "email"
+      ]
+    },
+    {
+      "id": "wishlist_email_cap_weeks",
+      "rule": "Steam sends each player at most one wishlist email per game every 2 weeks, and the gap can be longer during big sales.",
+      "value": 2,
+      "unit": "weeks",
+      "kind": "steam_rule",
+      "source": "Steamworks: Wishlists",
+      "source_url": "https://partner.steamgames.com/doc/marketing/wishlist",
+      "read_date": "2026-12-05",
+      "skills": [
+        "email-sequence"
+      ],
+      "terms": [
+        "every 2 weeks",
+        "wishlist email"
       ]
     },
     {
@@ -486,7 +504,8 @@
       "source_url": "https://howtomarketagame.com/2022/06/28/using-mailing-lists-to-gain-thousands-of-wishlists/",
       "read_date": "2026-12-05",
       "skills": [
-        "signup-form"
+        "signup-form",
+        "email-sequence"
       ],
       "terms": [
         "open rate",
