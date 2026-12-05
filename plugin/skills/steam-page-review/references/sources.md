@@ -75,3 +75,12 @@ tool rules this skill follows, unless noted).
 - Derek Lieu, Game Developer, 19 April 2021 (trailer length and shot length).
 - Chris Zukowski, How To Market A Game, 19 November 2026 ("as soon as presentable"; queue of about
   47 days for new accounts and 15 days for build review, a claim).
+
+- Valve, Steamworks "Store Page Accolades". Review quotes (organization, link, optional score,
+  quote) and awards in their own fields; quotes ideally 1 or 2 short sentences; permission
+  needed. Read 2026-12-05. https://partner.steamgames.com/doc/store/page/accolades
+- Valve, Steamworks "Review Process". Put reviews and awards in their own fields. Read
+  2026-12-05. https://partner.steamgames.com/doc/store/review_process
+- Valve, Steamworks "Setting Up A Stream". Optional artwork on both sides of a store page
+  livestream, set in the event's Broadcasting tab. Read 2026-12-05.
+  https://partner.steamgames.com/doc/store/broadcast/setting_up

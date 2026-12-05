@@ -475,6 +475,23 @@
         "per day",
         "daily"
       ]
+    },
+    {
+      "id": "newsletter_open_rate_example",
+      "rule": "One Mask of the Rose newsletter send had a 26% open rate and a 2% click rate, and brought about 1,200 wishlists. One example, not a target.",
+      "value": 26,
+      "unit": "percent",
+      "kind": "benchmark",
+      "source": "How To Market A Game: Using mailing lists to gain thousands of wishlists (Chris Zukowski, 28 June 2022)",
+      "source_url": "https://howtomarketagame.com/2022/06/28/using-mailing-lists-to-gain-thousands-of-wishlists/",
+      "read_date": "2026-12-05",
+      "skills": [
+        "signup-form"
+      ],
+      "terms": [
+        "open rate",
+        "newsletter"
+      ]
     }
   ]
 }

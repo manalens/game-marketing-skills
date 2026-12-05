@@ -832,5 +832,41 @@
     ],
     "kind": "near-miss",
     "notes": "store page text review belongs to steam-page-review, not localization"
+  },
+  {
+    "id": "signup-form.s1",
+    "prompt": "build me a newsletter signup page for my indie game, I want people to get the demo key early",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "signup page with an offer"
+  },
+  {
+    "id": "signup-form.s2",
+    "prompt": "how do I get more people on my game's mailing list? only 40 signups so far from the website",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "grow the list"
+  },
+  {
+    "id": "signup-form.s3",
+    "prompt": "review my email signup form in site/index.html and write the welcome email",
+    "expected": [
+      "signup-form"
+    ],
+    "kind": "should",
+    "notes": "check form and welcome email"
+  },
+  {
+    "id": "signup-form.n1",
+    "prompt": "which of my newsletter sends brought the most wishlists last month?",
+    "expected": [
+      "marketing-retro"
+    ],
+    "kind": "near-miss",
+    "notes": "measuring sends is marketing-retro"
   }
 ]

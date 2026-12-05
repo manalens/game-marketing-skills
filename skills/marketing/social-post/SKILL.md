@@ -49,7 +49,10 @@ https://docs.manalens.dev/mcp/overview
 ## Workflow
 
 1. **Pick the week's ideas.** One idea per post: a mechanic, a before and after, a bug, a piece of
-   art, a question. Pull from `devlog-from-git` and from clips already made for Shorts.
+   art, a question, a milestone. Pull from `devlog-from-git` and from clips already made for
+   Shorts. [references/post-ideas.md](references/post-ideas.md) lists ideas with the public
+   evidence for each; fill most of the week from "Ideas with evidence" and test one idea from
+   "Ideas to test".
 2. **Write the post** for each platform. Shared rules:
    - First line: what is happening in the clip, said like a person. "My cat delivers the mail by
      boat. Today she learned to steer by the wind." Not "Introducing our new wind system!"
@@ -160,4 +163,4 @@ not likes, and drop the platform that brings the fewest. More:
 Character limits, media limits and how each feed treats links change often. Keep the numbers in
 `references/platforms.md`, with a date on each.
 
-Last verified 2026-11-26.
+Last verified 2026-12-05.
