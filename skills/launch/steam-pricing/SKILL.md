@@ -8,7 +8,7 @@ description: >
   Writes launch/pricing.md and launch/regional-prices.csv and checks both with a script. Use for
   "how much should I charge for my game", "regional pricing for Steam", "plan my discounts for
   the first year", "is $19.99 too much for my roguelike" or "check my price CSV". Not for picking
-  the launch date or building the launch plan (`launch-timeline`).
+  the launch date or building the launch playbook (`launch-timeline`).
 ---
 
 # Steam pricing

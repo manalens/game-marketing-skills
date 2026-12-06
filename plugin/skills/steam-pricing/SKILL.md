@@ -8,7 +8,7 @@ description: >
   Writes launch/pricing.md and launch/regional-prices.csv and checks both with a script. Use for
   "how much should I charge for my game", "regional pricing for Steam", "plan my discounts for
   the first year", "is $19.99 too much for my roguelike" or "check my price CSV". Not for picking
-  the launch date or building the launch plan (`launch-timeline`).
+  the launch date or building the launch playbook (`launch-timeline`).
 ---
 
 > **Claude directory version.** This copy has no check scripts. Where a step runs a script from `scripts/`, check the draft by hand against the rules in this file, or install the full version with the scripts: `npx skills add manalens/game-marketing-skills` (https://github.com/manalens/game-marketing-skills).

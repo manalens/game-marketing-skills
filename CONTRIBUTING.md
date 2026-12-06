@@ -31,7 +31,7 @@ Start from [`templates/SKILL.template.md`](templates/SKILL.template.md).
 - **Facts table:** a Steam rule or a market benchmark that a skill states also has a row in
   [`facts.json`](facts.json). A row has the rule, the value and unit, the kind, the source and
   its URL, and the read date. It also lists the skills that state the value, and the terms that
-  tie the number to the rule. The kind is `steam_rule` or `benchmark`. The Manalens launch plan
+  tie the number to the rule. The kind is `steam_rule` or `benchmark`. The Manalens launch playbook
   and Agent read the same rows. When a source changes, edit the row, then the skills it lists.
   The lint checks that each listed skill states the value.
 - **Measurable:** each skill ends with a `## Measure` section: the link or tag to add, and the
@@ -61,11 +61,11 @@ each skill directly in `plugin/skills/`. It is built from `skills/`, so never ed
 After you change a skill, run `python3 scripts/build_directory_plugin.py` and commit `plugin/` with
 your change. CI fails if `plugin/` is out of date.
 
-## The launch plan
+## The launch playbook
 
-[`launch-plan.json`](launch-plan.json) is the launch plan: the steps to market and launch an indie
-game on Steam, in stages, as a graph. [`LAUNCH-PLAN.md`](LAUNCH-PLAN.md) is the same plan to read.
-Manalens shows this plan in its app and on its website, so a fix here reaches every team that uses it.
+[`launch-plan.json`](launch-plan.json) is the launch playbook: the steps to market and launch an indie
+game on Steam, in stages, as a graph. [`LAUNCH-PLAN.md`](LAUNCH-PLAN.md) is the same playbook to read.
+Manalens shows this playbook in its app and on its website, so a fix here reaches every team that uses it.
 
 To correct a step or add one:
 

@@ -1,5 +1,5 @@
 {
-  "note": "One table of the Steam rules and market benchmarks that the skills state, each with its source and the date it was read. The skills, the Manalens launch plan, and the Manalens Agent use these numbers. kind is steam_rule (a Valve rule) or benchmark (one source's market number). skills lists the skills that state the number. terms are words that tie a number in a text to the rule. scripts/lint_skills.py checks every row. When a source changes, edit the row here, then the skills it lists.",
+  "note": "One table of the Steam rules and market benchmarks that the skills state, each with its source and the date it was read. The skills, the Manalens launch playbook, and the Manalens Agent use these numbers. kind is steam_rule (a Valve rule) or benchmark (one source's market number). skills lists the skills that state the number. terms are words that tie a number in a text to the rule. scripts/lint_skills.py checks every row. When a source changes, edit the row here, then the skills it lists.",
   "facts": [
     {
       "id": "app_fee_usd",
