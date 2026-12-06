@@ -80,13 +80,13 @@ creator sent players to your store page, and still add up the beat when Steam hi
    `social-post` plan where else they go. You post them yourself.
 3. `marketing-retro` reads the numbers a week later. Keep what works, drop what doesn't.
 
-## The launch plan
+## The launch playbook
 
 [`LAUNCH-PLAN.md`](LAUNCH-PLAN.md) lists the steps to market and launch a game on Steam, from the
 hook and the Steam page to Next Fest, launch day, and the first sale. Each step has tasks, a lead
 time, the skill that helps, and sources. The data is in [`launch-plan.json`](launch-plan.json), and
 its Valve numbers come from [`facts.json`](facts.json). Corrections are welcome: see
-[CONTRIBUTING.md](CONTRIBUTING.md#the-launch-plan).
+[CONTRIBUTING.md](CONTRIBUTING.md#the-launch-playbook).
 
 ## Measuring
 
