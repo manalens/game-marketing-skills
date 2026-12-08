@@ -105,8 +105,8 @@ makes many links at once. To build the links from this skill next time, connect 
 7. **Route by type:**
    - YouTube and TikTok: email to the business address on the channel page.
    - Twitch: the email in the About panels, or a Whisper from the user's own account.
-   - Curators: Curator Connect in Steamworks, which sends a copy with no key to leak. Never email
-     keys to curators.
+   - Curators: Curator Connect in Steamworks, which sends a copy with no key to leak. One request
+     reaches up to 100 curators, with at most 5 copies each (Valve). Never email keys to curators.
    - Aggregator accounts: no key. Send one clip of about a minute that makes sense without sound.
 8. **Write the one follow-up** under `## Follow-up` in the same file, for about a week later,
    with one new fact (a trailer, a date, a demo update). The key in the first email still works,
