@@ -2,15 +2,16 @@
 name: press-outreach
 description: >
   Builds and checks an indie game press kit, then plans and drafts outreach to games press and
-  creators (YouTubers, streamers, Steam curators, aggregator accounts). Writes a press/ folder
+  keeps the shared contacts tracker for press and creators. Writes a press/ folder
   (fact sheet, three description lengths, 4 to 6 features, clean screenshots, key art, transparent
   logo, trailer, streaming line, key route, embargo, one ZIP) and checks it. Then finds writers and
   channels who covered similar games, keeps a contacts tracker CSV, drafts one-to-one pitch emails
   and one follow-up, handles Steam keys safely, tags each contact's link and logs coverage. Never
   sends email. Use for "make a press kit for my game", "check my press kit", "write my game's fact
-  sheet", "find YouTubers to email", "write a pitch email to press", "Steam keys for creators",
-  "pitch my game to YouTubers" or "track my press outreach". Not for the trailer (`trailer-plan`),
-  the Steam store page (`steam-page-review`) or capsule art (`steam-capsules`).
+  sheet", "write a pitch email to press", "review keys for journalists" or "track my press
+  outreach". Not for pitches and keys to YouTubers, streamers, and curators (`creator-outreach`),
+  the trailer (`trailer-plan`), the Steam store page (`steam-page-review`) or capsule art
+  (`steam-capsules`).
 ---
 
 # Press outreach
@@ -124,7 +125,9 @@ in [references/press-kit-templates.md](references/press-kit-templates.md).
    audience (`press-launch-1`, `creators-launch-1`). The
    [Manalens press email generator](https://manalens.dev/tools/game-press-email-generator?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=press_outreach)
    also dates this plan and writes subject lines.
-8. **Find the people** with [references/finding-contacts.md](references/finding-contacts.md):
+8. **Find the people** with [references/finding-contacts.md](references/finding-contacts.md).
+   For YouTubers, streamers, TikTok creators, and curators, use `creator-outreach`: it writes the
+   same tracker, and its check makes sure every creator pitch carries the key. Here:
    writers who covered the similar games, small and mid YouTube creators, Twitch streamers,
    curators by tag fit, and aggregator accounts. Rank creators by recent coverage of games like
    yours, not by subscribers. Tag each creator A (best fit or reach, hard to get), B, or C (weaker
@@ -152,11 +155,12 @@ in [references/press-kit-templates.md](references/press-kit-templates.md).
     and templates in [references/emails.md](references/emails.md), plus the one follow-up. Set
     `status` to `drafted`.
 11. **Keys, safely.**
-    - Put the key in the first email for a checked contact (business email on their own page,
-      active, covers games like yours). Mike Rose (Game Developer, 2013) and TrampolineTales (2024)
-      say send the game, do not ask. Hold it back only for a contact you cannot check yet, a very
-      large channel, or when keys are short (Rigney, Push to Talk, 2025). Valve generally limits
-      Release State Override keys to 2,500.
+    - Put the key in the first email. Never write "reply and I will send a key": every extra step
+      loses coverage (Chris Zukowski, 60 Mistakes, mistake 38). Mike Rose (Game Developer, 2013)
+      and TrampolineTales (2024) also say send the game, do not ask. Check the contact first
+      (business email on their own page, active, covers games like yours). If you cannot check
+      them, do not pitch them yet. If keys are short, pitch fewer contacts, each with a key. Valve
+      generally limits Release State Override keys to 2,500.
     - Send keys only to the published business email. If a request comes from another address,
       reply to the published one.
     - One key per contact, from this beat's batch. Log the date in `key_sent` and the batch in
@@ -226,6 +230,8 @@ first.
 - **Fake creators and curators:** a request for several keys, from an address the channel does
   not list, or from an inactive channel, is a scam.
 - **Too many follow-ups:** send one, with news. Three or more annoy creators.
+- **"Reply for a key":** a pitch that makes the contact ask for the key adds a step and loses
+  coverage. The key goes in the first email.
 - **Paying for UTM sales:** Valve advises against paying creators by UTM purchases, because the
   count undercounts. Judge by lift and coverage.
 - **AI-found contacts:** language models produce plausible but false facts. Copy each email from
@@ -240,7 +246,8 @@ first.
   Word ranges and asset minimums are our practice.
 - Key rules (3-week wait, 2,500 Release State Override keys, Curator Connect 100 curators and
   5 copies each), FTC 16 CFR 255.5 disclosure, and the 289 character pitch: read 2026-11-26.
-- Creator tiers and the Next Fest target: Immutable, read 4 December 2026. UTM values follow
+- Key in the first email, never on request: Chris Zukowski, 60 Mistakes, mistake 38, read
+  2026-12-08. Creator tiers and the Next Fest target: Immutable, read 4 December 2026. UTM values follow
   docs/LINKS.md. Every source is in [references/sources.md](references/sources.md).
 
-Last verified 2026-12-05.
+Last verified 2026-12-08.

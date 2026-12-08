@@ -39,6 +39,8 @@ notes). Ask only for what is missing.
 - **Demo** planned? **Next Fest** edition (`auto`, `june-2027`, or a start date)? Was the game in
   a Next Fest before? A game joins Next Fest once, ever.
 - **Seasonal sale** they want to discount in, if any (`--join-sale`).
+- **Launch discount** length in days, if any (`--launch-discount-days`, 7 to 14). It dates the two
+  last-chance reminders.
 - **Owners:** who does store work and who does press. Default owners are `you`, `marketing`, and
   `Valve`. Replace them with names in the Markdown file if the user gives them.
 - **For events:** status (`unreleased` with no demo, `demo`, or `released`), the store page's top
@@ -138,12 +140,19 @@ Run both scripts from the repo root with their full path, so `launch/` lands in 
    `demo`, `nextfest`, `showcase`, `launch`), and `utm_content` = the contact, post, or event ID.
    For Next Fest, aim for 10 or more creators confirmed before day 1. Put the team's effort into
    days 1 to 3. More than half of the fest's gains are in by the end of day 3 (Immutable,
-   practice). This skill only dates the emails, and drafting them is a separate job. If the team
+   practice). This skill only dates the emails. `press-outreach` and `creator-outreach` draft them. If the team
    drafts posts, emails, or store text with AI, add one early task: a fact sheet (genre, what the
    player does, the hook, comparable games, real feature counts) that every draft starts from.
    Give AI-assisted posts their own `utm_content`, so the retro can compare them with posts
    written by hand (Manalens practice).
-8. **Launch day.** Keep the checklist at the end of `timeline.md`. It includes one studio's
+8. **Count down to the launch.** The plan dates a message to the community 7, 3, and 1 days
+   before launch, on launch day, and 3 days after. With `--launch-discount-days`, it adds two
+   more: 1 day and 8 hours before the discount ends. One message on launch day surprises fans,
+   and most of them miss it (Chris Zukowski, 60 Mistakes, mistake 32). Use the same countdown for
+   the announcement and for each big sale. `email-sequence` drafts the emails, and `social-post`
+   drafts the posts.
+
+   **Launch day.** Keep the checklist at the end of `timeline.md`. It includes one studio's
    advice that many developers share: line up players who will buy at launch and leave an honest
    review. Valve counts only reviews from Steam purchases in the score, not key activations. A
    score appears only after a minimum number of reviews (10 is the number developers cite, and
@@ -246,7 +255,10 @@ Run both scripts from the repo root with their full path, so `launch/` lands in 
   and https://www.immutable.com/guides/how-to-market-an-indie-game, both read 4 December 2026.
   Practice, not Valve rules. Immutable is also the source for setup to page (8 to 10 weeks),
   day 3, 10 creators, and the 48-hour reply.
+- Countdown dates (7, 3, 1 days before, the day of, 3 days after, 1 day and 8 hours before a
+  promotion ends): Chris Zukowski, 60 Mistakes ebook, mistake 32, read 2026-12-08. Practice, not
+  a Valve rule.
 - Manalens MCP `plan_marketing_timeline`, checked 2026-11-26: new, so its name and fields can
   still change. Match on the tool list.
 
-Last verified 2026-12-04.
+Last verified 2026-12-08.

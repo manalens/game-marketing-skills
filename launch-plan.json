@@ -462,23 +462,24 @@
       "stage": "demo",
       "label": "Creator outreach",
       "hint": "Send keys to fitting creators",
-      "detail": "Contact creators who played games like yours, in waves. Start with smaller creators, then go to bigger ones. Send a big wave of demo keys 1 to 4 weeks before Next Fest.",
+      "detail": "Contact creators who played games like yours, in waves. Start with smaller creators, then go to bigger ones. Put the Steam key in the first email, so nobody has to reply to ask for one. Send a big wave of demo keys 1 to 4 weeks before Next Fest.",
       "tasks": [
         "List creators who play games like yours, in A, B, and C tiers",
-        "Send a short pitch to the C tier first",
+        "Send the C tier a short pitch with the key already in it",
         "Track every reply in one sheet"
       ],
       "after": [
         "steam-page"
       ],
-      "skill": "press-outreach",
+      "skill": "creator-outreach",
       "before_date": {
         "date": "next_fest",
         "days": 28
       },
       "days_before_launch": 168,
       "sources": [
-        "immutable_market"
+        "immutable_market",
+        "zukowski_60"
       ]
     },
     {
@@ -665,6 +666,27 @@
       ]
     },
     {
+      "id": "countdown",
+      "stage": "launch-prep",
+      "label": "Launch countdown",
+      "hint": "Message fans 7, 3, 1 days out",
+      "detail": "One message on launch day surprises your fans, and most of them miss it. Count down to the day, then remind them before the launch discount ends. Use the same countdown for your announcement and every big sale.",
+      "tasks": [
+        "Schedule messages 7, 3, and 1 days before launch, and on launch day",
+        "Post again 3 days after launch with first reactions",
+        "Remind fans 1 day and 8 hours before the launch discount ends"
+      ],
+      "after": [
+        "community",
+        "date-lock"
+      ],
+      "skill": "email-sequence",
+      "days_before_launch": 7,
+      "sources": [
+        "zukowski_60"
+      ]
+    },
+    {
       "id": "deck",
       "stage": "launch-prep",
       "label": "Steam Deck check",
@@ -691,7 +713,7 @@
       "detail": "Send keys to press about 4 weeks out and to creators about 2 weeks out, with the embargo date.",
       "tasks": [
         "Send keys to press with the embargo date",
-        "Send keys to creators 2 weeks out",
+        "Send creators the key in the first email, 2 weeks out",
         "Plan launch day posts for every channel"
       ],
       "after": [
@@ -699,7 +721,10 @@
         "date-lock"
       ],
       "skill": "press-outreach",
-      "days_before_launch": 28
+      "days_before_launch": 28,
+      "sources": [
+        "zukowski_60"
+      ]
     },
     {
       "id": "launch",
@@ -715,7 +740,8 @@
       ],
       "after": [
         "keys",
-        "launch-events"
+        "launch-events",
+        "countdown"
       ],
       "own_date": "launch",
       "days_before_launch": 0
@@ -803,7 +829,8 @@
       "tasks": [
         "Pick the next seasonal sale (Steam runs 4 a year, and any released game can join)",
         "Set the discount at least {discount_cooldown_days} days after the last one",
-        "Use {wishlist_email_discount_pct} percent or more to trigger the wishlist email"
+        "Use {wishlist_email_discount_pct} percent or more to trigger the wishlist email",
+        "Count down to the sale, and remind fans 1 day and 8 hours before it ends"
       ],
       "after": [
         "first-week"
@@ -812,7 +839,8 @@
       "sources": [
         "valve_discounts",
         "valve_seasonal",
-        "valve_wishlist"
+        "valve_wishlist",
+        "zukowski_60"
       ],
       "facts": [
         "release_cooldown_days",

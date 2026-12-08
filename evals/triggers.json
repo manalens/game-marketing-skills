@@ -628,15 +628,15 @@
   },
   {
     "id": "press-outreach.s4",
-    "prompt": "Pitch my game to YouTubers. It's a cozy farming game coming out in March.",
+    "prompt": "Write a pitch email to a games site for my launch, with the review key and the press kit link.",
     "expected": [
-      "marketing/outreach/contacts.csv",
-      "emails/",
-      "4 to 6 weeks",
-      "utm_content"
+      "Embargo",
+      "press kit",
+      "key",
+      "follow-up"
     ],
     "kind": "should",
-    "notes": "Finds creators via similar games, drafts one-to-one emails, never sends."
+    "notes": "Press pitch to a writer. Creators go to creator-outreach."
   },
   {
     "id": "press-outreach.s5",
@@ -661,6 +661,52 @@
     ],
     "kind": "should",
     "notes": "Key handling and the curator email scam."
+  },
+  {
+    "id": "creator-outreach.s1",
+    "prompt": "Pitch my game to YouTubers. It's a cozy farming game coming out in March.",
+    "expected": [
+      "marketing/outreach/creators/",
+      "<key>",
+      "C tier",
+      "utm_content",
+      "check_pitch.py"
+    ],
+    "kind": "should",
+    "notes": "Finds creators via similar games, tiers them, drafts one email each with the key already in it, never sends."
+  },
+  {
+    "id": "creator-outreach.s2",
+    "prompt": "is this streamer email ok? 'Hey, would you like to cover my game? If so, reply and I will give you a key.'",
+    "expected": [
+      "put the key in the first email",
+      "mistake 38",
+      "streaming line",
+      "disclos"
+    ],
+    "kind": "should",
+    "notes": "Rewrites a reply-for-a-key pitch into one that sends the key."
+  },
+  {
+    "id": "creator-outreach.s3",
+    "prompt": "plan creator outreach for my Next Fest demo, which streamers should I send keys to and when",
+    "expected": [
+      "4 to 6 weeks",
+      "10 or more creators",
+      "C",
+      "creators-demo-1"
+    ],
+    "kind": "should",
+    "notes": "Waves and tiers before Next Fest."
+  },
+  {
+    "id": "creator-outreach.nm",
+    "prompt": "Make a press kit for my game with screenshots, logos, and a fact sheet.",
+    "expected": [
+      "press-outreach"
+    ],
+    "kind": "near-miss",
+    "notes": "The press kit belongs to press-outreach."
   },
   {
     "id": "steam-capsules.s1",
@@ -877,5 +923,18 @@
     ],
     "kind": "should",
     "notes": "the signup form"
+  },
+  {
+    "id": "email-sequence.s8",
+    "prompt": "my launch is in two weeks, how many emails should I send my list and when?",
+    "expected": [
+      "7 days before",
+      "3 days before",
+      "1 day before",
+      "3 days after",
+      "8 hours before"
+    ],
+    "kind": "should",
+    "notes": "The launch countdown cadence (60 Mistakes, mistake 32)."
   }
 ]

@@ -19,6 +19,11 @@ Each line: what we took from the source, in our own words, and the date we read 
   29 November 2017. At least one email every two weeks, three value emails per sales email, the
   first launch email one week before launch. Read 2026-12-05.
   https://www.gamedeveloper.com/business/email-marketing-101-how-to-actually-use-your-mailing-list
+- Chris Zukowski, "60 Mistakes" ebook, May 2023, mistake 32: one message on launch day is not
+  enough. For an announcement, a launch, or a big sale, message the community one week, three
+  days, and one day before, on the day, three days after, one day before the promotion ends,
+  and eight hours before it ends. Read 2026-12-08.
+  https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf
 - Chris Zukowski, "4 common email marketing mistakes and how to fix them", How To Market A Game,
   24 August 2020. Phones cut subject lines after about 30 characters, one call to action per email.
   Read 2026-12-05.

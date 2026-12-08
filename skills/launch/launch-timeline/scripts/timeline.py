@@ -32,6 +32,11 @@ D = dt.date
 
 # ---------- parsing the rules file ----------
 
+COUNTDOWN_SOURCE = "https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf"
+COUNTDOWN = [(-7, "one week to go"), (-3, "three days to go"), (-1, "out tomorrow, with the hour in a few time zones"),
+             (0, "out now, one link"), (3, "three days after launch, first reactions and a clip")]
+
+
 def parse_tables(text):
     """Return {section heading: [row dicts]} for every Markdown table under a '## ' heading."""
     tables, section, header = {}, None, None
@@ -318,7 +323,7 @@ def build(args, R, C, events, editions, announced_until):
     P.add(friday_or_before(launch - days(7 * num(R, "creator_outreach_weeks"))), "Start creator emails (4 to 6 weeks ahead); one tagged link per creator", "marketing", "no", src("creator_outreach_weeks"), "Press and creators")
     press_keys = friday_or_before(launch - days(7 * num(R, "press_keys_weeks")))
     P.add(max(press_keys, cs), "Wave 3: review keys to press with the embargo date and time", "marketing", "no", src("press_keys_weeks"), "Press and creators")
-    P.add(max(friday_or_before(launch - days(7 * num(R, "creator_keys_weeks"))), cs), "Wave 4: keys to creators; ask when they will stream", "marketing", "no", src("creator_keys_weeks"), "Press and creators")
+    P.add(max(friday_or_before(launch - days(7 * num(R, "creator_keys_weeks"))), cs), "Wave 4: keys to creators, in the first email so nobody has to ask; ask when they will stream", "marketing", "no", src("creator_keys_weeks"), "Press and creators")
     if first_keys and first_keys > press_keys:
         P.notes.append(f"First-time developers wait 3 weeks after app ID creation for keys. If the app ID is created at page submission, keys arrive about {fmt(first_keys)}, after the press key date.")
     c = C["claim_press_build_weeks"]
@@ -331,7 +336,18 @@ def build(args, R, C, events, editions, announced_until):
     P.add(lock, f"Release date locks. From now a delay of more than {num(R, 'late_delay_hours')} hours drops the game off the Personal Calendar until release", "Valve", "yes", src("date_lock_days"), "Build")
     P.add(lock, f"Set the launch discount if you want one: up to {num(R, 'launch_discount_max_pct')}%, {num(R, 'launch_discount_min_days')} to {num(R, 'launch_discount_max_days')} days, only before release", "you", "yes", src("launch_discount_max_pct"), "Launch")
     P.add(launch - days(30), "Email your own list: one month to go", "marketing", "no", "https://manalens.dev/tools/game-launch-email-templates?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=launch_timeline", "Wishlist emails")
-    P.add(launch - days(7), "Email your own list: one week to go", "marketing", "no", "https://manalens.dev/tools/game-launch-email-templates?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=launch_timeline", "Wishlist emails")
+    # The launch countdown: one message on the day surprises the community (60 Mistakes, mistake 32).
+    for offset, what in COUNTDOWN:
+        P.add(launch + days(offset), f"Countdown: {what} (email your list, post in Discord and on socials)", "marketing", "no", COUNTDOWN_SOURCE, "Countdown")
+    if args.launch_discount_days:
+        lo, hi = num(R, "launch_discount_min_days"), num(R, "launch_discount_max_days")
+        if not lo <= args.launch_discount_days <= hi:
+            P.problems.append(f"A launch discount runs {lo} to {hi} days, not {args.launch_discount_days}.")
+        end = launch + days(args.launch_discount_days)
+        P.add(end - days(1), "Countdown: one day left of the launch discount", "marketing", "no", COUNTDOWN_SOURCE, "Countdown")
+        P.add(end, "Countdown: last chance, 8 hours before the launch discount ends (check the end hour in Steamworks)", "marketing", "no", COUNTDOWN_SOURCE, "Countdown")
+    else:
+        P.notes.append("With a launch discount, add two reminders: 1 day and 8 hours before it ends (--launch-discount-days).")
 
     # --- Launch ---
     P.add(launch, "Launch: press Release yourself (approved games do not release themselves); Steam emails every wishlister", "you", "yes", "https://partner.steamgames.com/doc/store/releasing", "Launch")
@@ -389,7 +405,7 @@ def to_md(launch, cs, P, args, today):
             "- [ ] Press Release App in Steamworks at the planned hour; check the page shows the price",
             "- [ ] Launch trailer and posts up, each link tagged (utm_campaign=launch)",
             "- [ ] Press release sent under a personal email; embargo lifts at the same time for everyone",
-            "- [ ] Email your own list; post a Steam event",
+            "- [ ] Email your own list; post a Steam event (the day-of message of the countdown)",
             "- [ ] Creators with keys reminded of the date",
             "- [ ] Watch crashes, refunds and reviews every few hours; reply to reviews",
             "- [ ] First 10 reviews: Steam shows a score from 10 reviews by buyers, and key activations do not count. "
@@ -422,6 +438,7 @@ def main():
     p.add_argument("--next-fest-before", action="store_true", help="the game was already in a Next Fest")
     p.add_argument("--coming-soon", help="date the Coming Soon page goes (or went) public")
     p.add_argument("--join-sale", action="append", help="seasonal sale you want to discount in (start date or name); repeatable")
+    p.add_argument("--launch-discount-days", type=int, help="length of the launch discount in days (7 to 14), to date the last-chance reminders")
     p.add_argument("--not-first-game", action="store_true", help="the account already released a game: no fee wait")
     p.add_argument("--new-account", action="store_true", help="add the claimed new-account onboarding queue to 'asap'")
     p.add_argument("--out-dir", default="launch", help="folder for timeline.md/.csv/.ics (default: launch)")

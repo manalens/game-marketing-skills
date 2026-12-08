@@ -32,7 +32,7 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 
 ## Skills
 
-20 skills in three groups. Each one drafts files in your repo and ends with a check script.
+21 skills in three groups. Each one drafts files in your repo and ends with a check script.
 
 ### Marketing: make and post content
 
@@ -42,7 +42,7 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 | [`short-video`](skills/marketing/short-video/SKILL.md) | "Write a Short for this clip and cut it" | Hooks for the first 3 seconds, beat-by-beat scripts, post text, a weekly plan, and 9:16, 4:5, 16:9, and GIF files with hook text, end card, and even loudness. |
 | [`reddit-post`](skills/marketing/reddit-post/SKILL.md) | "Which subreddits, and how often?" | 200 subreddits with their rules, titles per sub, a calendar that respects the rules, and a scoreboard of what worked. |
 | [`social-post`](skills/marketing/social-post/SKILL.md) | "What do I post for Screenshot Saturday?" | X, Bluesky and Threads posts with alt text, hashtag days and a weekly plan. |
-| [`email-sequence`](skills/marketing/email-sequence/SKILL.md) | "Build a newsletter signup and write my launch week emails" | A signup offer and form, a dated send calendar, a welcome sequence, launch week emails around Steam\'s own, and checks for the form and every draft. |
+| [`email-sequence`](skills/marketing/email-sequence/SKILL.md) | "Build a newsletter signup and write my launch week emails" | A signup offer and form, a dated send calendar, a welcome sequence, launch countdown emails around Steam\'s own, and checks for the form and every draft. |
 
 ### Measure: find out what worked
 
@@ -64,7 +64,8 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 | [`steam-pricing`](skills/launch/steam-pricing/SKILL.md) | "How much should I charge?" | A base price, regional prices and a first-year discount plan. |
 | [`trailer-plan`](skills/launch/trailer-plan/SKILL.md) | "Plan my announcement trailer" | A beat sheet, a shot list, and an export check. |
 | [`launch-timeline`](skills/launch/launch-timeline/SKILL.md) | "Can I launch on 3 December and join the Winter Sale?" | A dated plan from Valve's rules, the festivals and showcases to enter with their deadlines, and a check for plans that break the rules. |
-| [`press-outreach`](skills/launch/press-outreach/SKILL.md) | "Make a press kit and pitch my game to YouTubers" | A presskit()-style kit with checked assets, a contact tracker, one-to-one email drafts, and follow-ups due. |
+| [`press-outreach`](skills/launch/press-outreach/SKILL.md) | "Make a press kit and pitch my game to the press" | A presskit()-style kit with checked assets, a contact tracker, one-to-one email drafts, and follow-ups due. |
+| [`creator-outreach`](skills/launch/creator-outreach/SKILL.md) | "Pitch my game to YouTubers and streamers" | Creators who played games like yours in A, B, and C tiers, dated waves, one short pitch each with the Steam key already in it, and a check that no pitch asks them to reply for a key. |
 | [`localization-plan`](skills/launch/localization-plan/SKILL.md) | "Which languages should I translate into?" | Word counts from your string files, cost, and an order of languages. |
 | [`playtest`](skills/launch/playtest/SKILL.md) | "Plan a playtest for my demo" | A plan, a survey and a report from the answers. |
 | [`game-name-check`](skills/launch/game-name-check/SKILL.md) | "Is my game name taken?" | A scored name check: searchability, handles, similar titles, trademark checklist. |

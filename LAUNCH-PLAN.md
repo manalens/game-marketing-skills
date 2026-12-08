@@ -226,17 +226,17 @@ Sources: [Valve, Steamworks documentation: Demos](https://partner.steamgames.com
 
 `creators`: Send keys to fitting creators.
 
-Contact creators who played games like yours, in waves. Start with smaller creators, then go to bigger ones. Send a big wave of demo keys 1 to 4 weeks before Next Fest.
+Contact creators who played games like yours, in waves. Start with smaller creators, then go to bigger ones. Put the Steam key in the first email, so nobody has to reply to ask for one. Send a big wave of demo keys 1 to 4 weeks before Next Fest.
 
 - List creators who play games like yours, in A, B, and C tiers
-- Send a short pitch to the C tier first
+- Send the C tier a short pitch with the key already in it
 - Track every reply in one sheet
 
 After: Steam page live  
 When: 4 weeks before the Next Fest date, else 24 weeks before launch  
-Skill: [`press-outreach`](skills/launch/press-outreach/SKILL.md)
+Skill: [`creator-outreach`](skills/launch/creator-outreach/SKILL.md)
 
-Sources: [Immutable, "How to market an indie game"](https://www.immutable.com/guides/how-to-market-an-indie-game).
+Sources: [Immutable, "How to market an indie game"](https://www.immutable.com/guides/how-to-market-an-indie-game); [Chris Zukowski, "60 mistakes" ebook](https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf).
 
 ### Steam Curator Connect
 
@@ -360,6 +360,22 @@ When: 2 weeks before launch
 
 Sources: [Valve, Steamworks documentation: Events and Announcements](https://partner.steamgames.com/doc/marketing/event_tools); [Valve, Steamworks documentation: Steam Broadcasting](https://partner.steamgames.com/doc/store/broadcast).
 
+### Launch countdown
+
+`countdown`: Message fans 7, 3, 1 days out.
+
+One message on launch day surprises your fans, and most of them miss it. Count down to the day, then remind them before the launch discount ends. Use the same countdown for your announcement and every big sale.
+
+- Schedule messages 7, 3, and 1 days before launch, and on launch day
+- Post again 3 days after launch with first reactions
+- Remind fans 1 day and 8 hours before the launch discount ends
+
+After: Discord or mailing list, Release date and price  
+When: 7 days before launch  
+Skill: [`email-sequence`](skills/marketing/email-sequence/SKILL.md)
+
+Sources: [Chris Zukowski, "60 mistakes" ebook](https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf).
+
 ### Steam Deck check
 
 `deck`: Test the game on Steam Deck.
@@ -382,12 +398,14 @@ Sources: [Valve, Steamworks documentation: Steam Deck compatibility](https://par
 Send keys to press about 4 weeks out and to creators about 2 weeks out, with the embargo date.
 
 - Send keys to press with the embargo date
-- Send keys to creators 2 weeks out
+- Send creators the key in the first email, 2 weeks out
 - Plan launch day posts for every channel
 
 After: Press kit and trailer, Release date and price  
 When: 4 weeks before launch  
 Skill: [`press-outreach`](skills/launch/press-outreach/SKILL.md)
+
+Sources: [Chris Zukowski, "60 mistakes" ebook](https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf).
 
 ## Launch
 
@@ -402,7 +420,7 @@ Post on all your channels on launch day. Ask early players for reviews and answe
 - Aim for 10 reviews from paying players (free keys do not count)
 - Reply to negative reviews within 48 hours, and have a patch ready
 
-After: Review keys, Launch post and stream  
+After: Review keys, Launch post and stream, Launch countdown  
 When: on launch
 
 ## After launch
@@ -471,8 +489,9 @@ Plan the next discount and seasonal sales. Valve allows no discount in the first
 - Pick the next seasonal sale (Steam runs 4 a year, and any released game can join)
 - Set the discount at least 30 days after the last one
 - Use 20 percent or more to trigger the wishlist email
+- Count down to the sale, and remind fans 1 day and 8 hours before it ends
 
 After: First week review  
 When: 30 days after launch
 
-Sources: [Valve, Steamworks documentation: Discounting](https://partner.steamgames.com/doc/marketing/discounts); [Valve, Steamworks documentation: Seasonal sales](https://partner.steamgames.com/doc/marketing/discounts/seasonalsales); [Valve, Steamworks documentation: Wishlists](https://partner.steamgames.com/doc/marketing/wishlist).
+Sources: [Valve, Steamworks documentation: Discounting](https://partner.steamgames.com/doc/marketing/discounts); [Valve, Steamworks documentation: Seasonal sales](https://partner.steamgames.com/doc/marketing/discounts/seasonalsales); [Valve, Steamworks documentation: Wishlists](https://partner.steamgames.com/doc/marketing/wishlist); [Chris Zukowski, "60 mistakes" ebook](https://howtomarketagame.com/wp-content/uploads/2023/05/Zukowski_60MistakesEbookV1.pdf).

@@ -4,7 +4,7 @@
     "name": "Manalens"
   },
   "metadata": {
-    "description": "Agent skills for indie game marketing and launch: Shorts, devlogs from git, Reddit and social posts, Steam page, capsules, press kit, launch timeline, and analysis of what drove wishlists."
+    "description": "Agent skills for indie game marketing and launch: Shorts, devlogs from git, Reddit and social posts, Steam page, capsules, press kit, creator outreach, launch timeline, and analysis of what drove wishlists."
   },
   "plugins": [
     {
@@ -29,6 +29,7 @@
         "./skills/launch/playtest",
         "./skills/launch/launch-timeline",
         "./skills/launch/press-outreach",
+        "./skills/launch/creator-outreach",
         "./skills/launch/steam-capsules",
         "./skills/launch/trailer-plan",
         "./skills/launch/steam-pricing",

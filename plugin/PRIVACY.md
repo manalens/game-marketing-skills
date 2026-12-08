@@ -13,7 +13,7 @@ and send nothing to us by themselves. They only draft files; they never post, up
 
 - **Your repository.** The skills read your game's files and git history, and write drafts into
   your repository (for example `marketing/`, `launch/`, `press/`, and `analytics/`).
-- **Personal data you give them.** `press-outreach` keeps a contacts file with the names, email
+- **Personal data you give them.** `press-outreach` and `creator-outreach` keep a contacts file with the names, email
   addresses, and outlets of press and creators you plan to contact. `playtest` summarises a survey
   export you provide, which can hold tester answers. These files stay in your repository. Delete
   them when you no longer need them.
@@ -27,7 +27,7 @@ permission prompts:
 
 | Service | Skills | What is sent | When |
 |---|---|---|---|
-| Manalens MCP (`https://api.manalens.dev/mcp`) | attribution-report, launch-timeline, marketing-retro, player-funnel, press-outreach, reddit-post, short-video, social-post, steam-capsules, steam-page-review, steam-pricing, tracking-plan, wishlist-analysis | Tool arguments such as a Steam app ID, a URL to tag, UTM values, date ranges, and draft store text to check | Only if you connected the Manalens MCP yourself. Manalens handles that data under its privacy policy: https://manalens.dev/privacy |
+| Manalens MCP (`https://api.manalens.dev/mcp`) | attribution-report, creator-outreach, launch-timeline, marketing-retro, player-funnel, press-outreach, reddit-post, short-video, social-post, steam-capsules, steam-page-review, steam-pricing, tracking-plan, wishlist-analysis | Tool arguments such as a Steam app ID, a URL to tag, UTM values, date ranges, and draft store text to check | Only if you connected the Manalens MCP yourself. Manalens handles that data under its privacy policy: https://manalens.dev/privacy |
 | Web search and public web pages | game-name-check, marketing-retro, tracking-plan | Search terms such as your game's name, and requests for public pages (Steam store, trademark databases, social handles) | When the skill asks your agent to look something up |
 
 Nothing else is sent anywhere by the skills. Your agent and its provider (for example Anthropic for

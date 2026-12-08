@@ -4,13 +4,14 @@ description: >
   Grows and runs an indie game's own mailing list. Picks the signup offer (a demo key, an older
   game, a soundtrack), writes the one-field form, the consent line, the thank-you page with a
   tagged Steam wishlist link, and where to place the signup link. Then plans and drafts the emails:
-  the welcome sequence, give-give-give-ask emails between announcements, launch week emails around
-  Steam's own wishlist emails, sale, update, and back catalog emails, and the yearly list cleanup.
+  the welcome sequence, give-give-give-ask emails between announcements, a countdown for each
+  announcement, launch, and big sale (7, 3, and 1 days before, the day of, 3 days after, and two
+  last-chance reminders) around Steam's own emails, update emails, and the yearly list cleanup.
   Checks a local HTML form and every email draft with scripts. Use for "build a newsletter signup
   for my game", "how do I get more mailing list subscribers", "write my launch week emails", "plan
   my game newsletter" or "set up a welcome sequence". Drafts only; never sends email or connects a
-  mail service. Not for measuring what a send brought (`marketing-retro`) or emails to press and
-  creators (`press-outreach`).
+  mail service. Not for measuring what a send brought (`marketing-retro`), emails to press
+  (`press-outreach`), or pitches to creators (`creator-outreach`).
 ---
 
 > **Claude directory version.** This copy has no check scripts. Where a step runs a script from `scripts/`, check the draft by hand against the rules in this file, or install the full version with the scripts: `npx skills add manalens/game-marketing-skills` (https://github.com/manalens/game-marketing-skills).
@@ -112,21 +113,30 @@ https://docs.manalens.dev/mcp/overview
 7. **Fill the calendar between announcements** with give emails from
    [references/email-ideas.md](references/email-ideas.md). Put each real milestone (page live,
    demo, Next Fest, Kickstarter, release date) on its date as an ask email.
-8. **Plan launch week around Steam.** Steam emails wishlisters at release and for discounts of
-   20% or more that run over 8 hours, at most one email per player per game every 2 weeks. The
-   developer's own list has no such limit, so it carries the dates and the story:
-   | When | Email | Link |
-   |---|---|---|
-   | 7 days before | Date, time, price, launch discount | Wishlist |
-   | 1 day before | Tomorrow, exact time in a few time zones | Wishlist |
-   | Launch day | Out now, short, one button | Store page |
-   | Mid-week | Only readers who opened but did not click | Store page |
-   | Last day of the launch discount | Last call, price goes up tomorrow | Store page |
-   | After week one | Thanks, best reviews, first patch, what comes next | Review |
-   Email the list before any social post. For a Kickstarter, use the same shape around the
-   campaign's first and last 48 hours.
-9. **Plan after launch:** one email per content update, own discount, seasonal sale, and
-   anniversary. One back catalog story per older game. A partner email only for a game in the
+8. **Count down to every big beat.** One message on the day surprises the list, and most readers
+   miss it. Count down to the day, then remind readers before the offer ends (Chris Zukowski,
+   60 Mistakes, mistake 32). Use this countdown for the announcement, the launch, and every big
+   sale. Steam emails wishlisters at release and for discounts of 20% or more that run over
+   8 hours, at most one email per player per game every 2 weeks. The developer's own list has no
+   such limit, so it carries the dates and the story:
+   | When | Email | Link | Send id |
+   |---|---|---|---|
+   | 7 days before | Date, time, price, launch discount | Wishlist | `launch_minus_7` |
+   | 3 days before | One thing to see, and the date again | Wishlist | `launch_minus_3` |
+   | 1 day before | Tomorrow, exact time in a few time zones | Wishlist | `launch_minus_1` |
+   | The day of | Out now, short, one button | Store page | `launch_day` |
+   | 3 days after | First reactions, a clip, the discount end date | Store page | `launch_plus_3` |
+   | 1 day before the discount ends | Last day tomorrow, the full price after | Store page | `launch_last_day` |
+   | 8 hours before the discount ends | Last chance, the end time in a few time zones | Store page | `launch_last_call` |
+   | After week one | Thanks, best reviews, first patch, what comes next | Review | `launch_thanks` |
+   For an announcement, use the first four rows with the reveal as the day. For a sale, use the
+   same rows with the sale's start and end, and `sale_` in place of `launch_`. With no discount,
+   skip the two last-chance rows. Countdown emails are asks, so they replace the
+   give-give-give-ask rule for that week. Put the same dates on Discord, socials, and Steam events
+   (`social-post` drafts those). Email the list before any social post. For a Kickstarter, use
+   the same shape around the campaign's first and last 48 hours.
+9. **Plan after launch:** one email per content update and anniversary, and a countdown (step 8)
+   for each own discount and seasonal sale. One back catalog story per older game. A partner email only for a game in the
    same genre that the developer likes. Once or twice a year, email readers with no click in six
    months, ask if they still want the emails, and remove those who do not answer.
 10. **Draft each email** in `marketing/email/drafts/<send id>.md`: `Subject:` (game name or the
@@ -217,6 +227,8 @@ Protection makes open rates run high. One public send for scale: a Mask of the R
 - **Two asks in one email:** readers pick neither. One link, one action.
 - **Selling in every email:** unsubscribes rise. Keep three gives for each ask.
 - **Long silences:** a list that hears nothing for months forgets the game. Keep the two-week floor.
+- **One email on launch day:** the list is surprised, and readers who miss that one email miss
+  the launch. Count down 7, 3, and 1 days before, and remind them before the discount ends.
 - **Copying the Steam announcement:** the list wants what the store page does not have: the
   story, the art, the first look.
 - **Untagged links:** a send with no `utm_campaign` cannot be measured.
@@ -229,6 +241,8 @@ Protection makes open rates run high. One public send for scale: a Mask of the R
   Steamworks Wishlists documentation, read 2026-12-05.
 - Steam description links: Steamworks Store Page Written Description, read 2026-12-05.
 - Consent and opt-out: UK ICO, FTC CAN-SPAM and COPPA guides, read 2026-12-05.
+- The countdown (7, 3, 1 days before, the day of, 3 days after, 1 day and 8 hours before the
+  end): Chris Zukowski, 60 Mistakes, mistake 32, read 2026-12-08.
 - Cadence, cases, and benchmarks: see [references/sources.md](references/sources.md).
 
-Last verified 2026-12-05.
+Last verified 2026-12-08.

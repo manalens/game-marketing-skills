@@ -10,15 +10,15 @@ sends from their own address.
   first: `[Embargo 10 Mar, 17:00 UTC]`.
 - First line: why them. Name the similar game they covered or played, and link it if you can.
 - Then the news in one or two sentences: what the game is and what is happening, with the date.
-- Key in the first email for a checked contact. If you hold it back (SKILL.md, step 11), write one
-  line: "Reply and I will send a Steam key". Writers and creators skim: nearly 40% of journalists
-  spent under 20 seconds per email in one survey (Mike Rose, old, claim).
+- Key in the first email. Never ask the contact to reply for one (60 Mistakes, mistake 38).
+  Writers and creators skim: nearly 40% of journalists spent under 20 seconds per email in one
+  survey (Mike Rose, old, claim).
 - Embargo: date, time, and time zone, the same for press and creators.
 - Links: the contact's tagged Steam link, the press kit, the trailer. Three links, no more.
 - Short. One studied cold email body was 289 characters (Ryan K. Rigney, Push to Talk,
   11 Jul 2025): one sentence with the genre and the hook, the release date about a month away,
   the full store.steampowered.com link, and a request to reply for a key, with a 5 second gameplay
-  GIF under the signature. One day later the YouTuber posted a preview with 80,000 views, and
+  GIF under the signature. Keep the length, and swap the request for the key itself. One day later the YouTuber posted a preview with 80,000 views, and
   the game got 6,000 wishlists. Rigney notes that most pitches overwhelm the reader with detail.
   Aim for under 150 words for press, and near that 289 character length for creators.
 - Plain text, no attachments over a few MB. Link the press kit instead.
@@ -74,6 +74,8 @@ Ana Lopez, Gourd Games
 ```
 
 ## 3. First pitch to a creator
+
+`creator-outreach` writes and checks creator pitches. This is the short form.
 
 ```
 Subject: Pumpkin Patch: your Moonstone Island run, but the crops walk away (key inside)
