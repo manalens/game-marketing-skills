@@ -86,6 +86,13 @@ https://docs.manalens.dev/mcp/overview
    Pin the best post of the month. Our practice for hooks: test two first lines on one clip as
    separate posts on different days, each with its own post ID, and mark AI-drafted versions in
    `marketing/posts.csv` so `marketing-retro` can compare them.
+
+   **Count down to every big beat** (the announcement, the launch, a big sale). One post on the
+   day surprises followers, and most miss it. Post 7, 3, and 1 days before, on the day, and
+   3 days after. If there is a discount, post again 1 day and 8 hours before it ends (Chris
+   Zukowski, 60 Mistakes, mistake 32). Each post is new: a different clip and first line, with
+   the date and time in the text, and its own post ID. Use the same dates in Discord and for
+   Steam events, and match the email dates from `email-sequence`.
 5. **Tag links:** each platform gets its own post ID (`x`, `bs`, `th` codes in
    [docs/LINKS.md](https://github.com/manalens/game-marketing-skills/blob/main/docs/LINKS.md)) and `utm_source` (`x`, `bluesky`, `threads`).
 6. **Check:**
@@ -158,12 +165,15 @@ not likes, and drop the platform that brings the fewest. More:
 - **AI video or voice on Threads:** Meta labels AI content it detects on Threads, and its policy
   requires the AI-disclosure tool for photorealistic video or realistic audio made or altered
   digitally. Real gameplay with real sound does not match that wording.
+- **One post on launch day:** followers miss it in a fast feed. Count down to the day, and post a
+  last-chance reminder before a discount ends.
 - **Only promotion:** reply to other devs, share their work, join the hashtag threads. An account
   that only posts its own game grows slowly everywhere.
 
 ## Version notes
 
 Character limits, media limits and how each feed treats links change often. Keep the numbers in
-`references/platforms.md`, with a date on each.
+`references/platforms.md`, with a date on each. The countdown dates: Chris Zukowski, 60 Mistakes
+ebook, mistake 32, read 2026-12-08.
 
-Last verified 2026-12-05.
+Last verified 2026-12-08.
