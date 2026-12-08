@@ -16,9 +16,8 @@ vendor's own. Read dates are given per group.
 - Game influencer marketing, and Game influencer marketing cost: agency or platform or DIY, paid
   versus free keys, the disclosure table, the FTC cases, beats, the brief and contract, cost per
   thousand views, and cost per wishlist.
-- Best creator platforms for indie games; Game key scams and fake streamers; Steam curators and
-  Curator Connect; Track Steam key activations; How to work with non-English creators; How to
-  find and pitch creators with AI.
+- Game key scams and fake streamers; Steam curators and Curator Connect; Track Steam key
+  activations; How to work with non-English creators; How to find and pitch creators with AI.
 
 ## The key in the first email
 
@@ -103,11 +102,3 @@ vendor's own. Read dates are given per group.
   Press Preview starts 11 days before, the demo is submitted 5 weeks before.
 - Google, Email sender guidelines, https://support.google.com/a/answer/81126 : SPF or DKIM, spam
   rate under 0.3%.
-
-## Platforms (read 2026-11-19 and 2026-12-08)
-
-- Keymailer, https://keymailer.co/ ; Lurkit, https://www.lurkit.gg/pricing ; PressEngine ;
-  Terminals, https://services.terminals.io ; Dare Drop ; IMPRESS Launchpad,
-  https://impress.games/launchpad ; Letstrack, https://www.letstrack.games/ ; Gamesight,
-  https://gamesight.io/ ; Twitch Drops, https://dev.twitch.tv/docs/drops/campaign-guide/ ;
-  TikTok One, https://ads.tiktok.com/resources/help/article/how-to-find-creators-who-work-with-tiktok-one

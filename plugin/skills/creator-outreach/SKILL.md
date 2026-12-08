@@ -204,8 +204,6 @@ next time.
 - **Paid views priced by subscribers:** price by median views and your own value per view.
 - **Paying for a review, or by UTM sales:** Valve forbids rewards for reviews, and UTM counts
   undercount. Pay for a disclosed video, and judge by lift.
-- **A key platform as the whole plan:** platforms bring volume, mostly small channels. Vet every
-  request, and keep your own list for the creators who fit best.
 
 ## Version notes
 
@@ -215,8 +213,7 @@ next time.
   Manalens creator guides (list, pitch, email templates, influencer marketing, cost), read
   2026-12-08. Thresholds and scores are our practice.
 - Tiers, waves, and the Next Fest target: Immutable, read 2026-12-04. Valve key and Curator
-  Connect rules, read 2026-11-26. Platforms and prices change often: see
-  [references/platforms.md](references/platforms.md). Every source is in
+  Connect rules, read 2026-11-26. Every source is in
   [references/sources.md](references/sources.md).
 
 Last verified 2026-12-08.
