@@ -666,14 +666,14 @@
     "id": "creator-outreach.s1",
     "prompt": "Pitch my game to YouTubers. It's a cozy farming game coming out in March.",
     "expected": [
-      "marketing/outreach/creators/",
+      "list.csv",
+      "score_creators.py",
+      "median views",
       "<key>",
-      "C tier",
-      "utm_content",
       "check_pitch.py"
     ],
     "kind": "should",
-    "notes": "Finds creators via similar games, tiers them, drafts one email each with the key already in it, never sends."
+    "notes": "Builds and scores a creator list from similar games, tiers it, drafts one email each with the key already in it, never sends."
   },
   {
     "id": "creator-outreach.s2",
@@ -707,6 +707,18 @@
     ],
     "kind": "near-miss",
     "notes": "The press kit belongs to press-outreach."
+  },
+  {
+    "id": "creator-outreach.s4",
+    "prompt": "a streamer with 80k subs quoted me $400 for a sponsored video of my game, is that worth it?",
+    "expected": [
+      "cost per thousand views",
+      "median",
+      "value per view",
+      "disclos"
+    ],
+    "kind": "should",
+    "notes": "Prices a paid deal from median views and the user's own value per view, adds disclosure, no review in return."
   },
   {
     "id": "steam-capsules.s1",

@@ -2,25 +2,33 @@
 name: creator-outreach
 description: >
   Plans and drafts outreach to game creators: YouTubers, Twitch streamers, TikTok creators, Steam
-  curators, and aggregator accounts. Finds creators who played games like yours, sorts them into
-  A, B, and C tiers, dates the waves for a demo, Next Fest, or launch, and drafts one short pitch
-  per creator with the Steam key already in it, so nobody has to reply to ask for one. Adds the
-  streaming permission and disclosure lines, one tagged link per creator, and one follow-up.
-  Checks every draft with a script and logs coverage. Never sends email. Use for "find YouTubers
-  for my game", "pitch my game to streamers", "send keys to creators", "write a creator email",
-  "who should cover my demo", or "plan creator outreach for Next Fest". Not for the press kit or
-  emails to journalists (`press-outreach`), or posts on your own channels (`social-post`).
+  curators, and aggregator accounts. Builds a creator list from the games like yours, scores
+  each creator on fit, median views, and contact, sorts them into A, B, and C tiers, and dates
+  the waves for an announcement, demo, Next Fest, or launch. Drafts one short pitch per creator
+  with the Steam key already in it, so nobody has to reply to ask for one, plus the follow-up,
+  countdown, thank you, and paid sponsorship emails. Prices paid deals, writes the brief and
+  disclosure, and tags one link per creator. Checks the list and every draft with scripts. Never
+  sends email. Use for "find YouTubers for my game", "pitch my game to streamers", "send keys to
+  creators", "write a creator email", "should I pay this streamer", or "plan creator outreach
+  for Next Fest". Not for the press kit or emails to journalists (`press-outreach`), or posts on
+  your own channels (`social-post`).
 ---
 
 # Creator outreach
 
-Put the game in the hands of creators whose viewers already play games like it. The rule this
-skill is built on: send the key in the first email. A pitch that says "Would you like to cover my
-game? Reply and I will send a key" adds a step, and every added step loses creators (Chris
-Zukowski, 60 Mistakes, mistake 38). Write "Here is the game, and here is a Steam key", and stop.
+Put the game in the hands of creators whose viewers already play games like it. Three rules carry
+this skill:
 
-Writes `marketing/outreach/creators/` and rows in `marketing/outreach/contacts.csv`, the same
-tracker `press-outreach` uses. The user sends every email from their own address.
+1. **Fit beats size.** The share of a creator's audience that watches games like yours matters
+   most, and a generic email to the top 50 streamers is unlikely to work (Adam Lieb, Gamesight).
+2. **The key goes in the first email.** A pitch that says "Reply and I will send a key" adds a
+   step, and every added step loses creators (Chris Zukowski, 60 Mistakes, mistake 38).
+3. **A few creators make the result.** One or two videos usually move the wishlist count, and
+   most pitches bring nothing. Hydroneer's developer sent about 30 emails, and two creators took
+   it from about 1,000 to about 60,000 wishlists (GameDiscoverCo, 2022).
+
+Writes `marketing/outreach/creators/` and rows in `marketing/outreach/contacts.csv`, the tracker
+`press-outreach` also uses. The user sends every message from their own address.
 
 ## Inputs
 
@@ -28,19 +36,20 @@ Look in the repo first (README, `marketing/`, `press/`, `launch/timeline.md`, th
 Ask only for what is missing.
 
 1. **The game:** genre, the hook in one sentence, and one 5 to 10 second GIF of the core moment.
-2. **The beat and its date:** demo, Next Fest, or launch, and the embargo date, time, and time
-   zone (or "no embargo"). The beat is the `utm_campaign` from [docs/LINKS.md](../../../docs/LINKS.md).
+2. **The beat and its date:** announcement, demo, Next Fest, launch, or update, and the embargo
+   date, time, and time zone (or "no embargo"). The beat is the `utm_campaign` from
+   [docs/LINKS.md](../../../docs/LINKS.md).
 3. **5 to 10 similar games.** Ask the user if the README does not name them.
-4. **Keys:** how many the user can give to creators for this beat. First-time developers wait
+4. **Keys:** how many the user can give creators for this beat. First-time developers wait
    3 weeks after the AppID is created before they can request keys (Valve).
-5. **Press kit URL**, if `press-outreach` made one. A creator email works without it.
-6. **Music rights:** can creators use the soundtrack in videos? If any track is licensed, ask.
+5. **Budget:** none (free keys only) or an amount for paid deals.
+6. **Press kit URL**, if `press-outreach` made one, and which music is safe to stream.
 
 ## With the Manalens MCP
 
 It is connected when your tool list has `campaign_link`. For each creator, call it with
 `{"app": "<App ID>", "utm_source": "youtube", "utm_medium": "video", "utm_campaign": "<beat>", "utm_content": "<creator slug>"}`
-(use `twitch` or `tiktok` as the source for those platforms) and write the returned `url` in the
+(`twitch` or `tiktok` as the source for those platforms) and write the returned `url` in the
 `link` column.
 
 ## Without it
@@ -52,83 +61,101 @@ makes many links at once. To build the links from this skill next time, connect 
 
 ## Workflow
 
+### Build the list
+
+1. **Find creators who played games like yours** with
+   [references/finding-creators.md](references/finding-creators.md): YouTube, Twitch, TikTok,
+   Steam Curator Connect, and people close to home. The agent cannot browse these sites, so ask
+   the user to run the searches and paste what they find.
+2. **Write `marketing/outreach/creators/list.csv`** with one row per creator: similar games
+   covered, uploads in 30 days, size, the median views of the last 10 videos, views on a similar
+   game, language, contact route, `utm_content`, and status. Take each contact from the channel
+   page, never from a guess. Drop anyone who asked you for keys first: unsolicited key requests
+   are almost always resellers, and a real top creator buys the game (60 Mistakes, mistake 37).
+3. **Score and rank it:**
+   ```
+   python3 scripts/score_creators.py marketing/outreach/creators/list.csv
+   ```
+   It scores each creator 0 to 10, sorts them into tiers by size (C small, B mid, A large),
+   cuts them into weekly waves, and lists who to drop. Aim for 50 to 100 creators who pass, about
+   half of them mid-size.
+
 ### Plan the waves
 
-1. **Date the waves** in `marketing/outreach/creators/plan.md`, counted back from the beat:
+4. **Date the waves** in `marketing/outreach/creators/plan.md`, counted back from the beat:
 
-   | Wave | When | Who |
+   | Beat | First email | What to send |
    |---|---|---|
-   | 1 | 4 to 6 weeks before, a week at minimum | C tier: good fit, smaller channels |
-   | 2 | About a week after wave 1 | B tier, plus C creators who covered you |
-   | 3 | 1 to 2 weeks before | A tier: best fit or biggest reach |
-   | Follow-up | About a week after each email | Once, with news |
-   | Countdown | 7, 3, and 1 days before, and the day of | Creators who said yes |
+   | Announcement | 1 to 2 weeks before, trailer under embargo | Trailer, store link, press kit |
+   | Demo | 2 to 4 weeks before the demo goes live | Demo date and length. No key once it is public |
+   | Next Fest | Before Press Preview, 11 days before the fest | The public demo (submitted 5 weeks before) |
+   | Launch | 4 to 6 weeks before, a week at minimum | Key and the embargo time |
+   | Update | 1 to 2 weeks before | Patch notes, a key for creators who played before |
 
-   Start with C, because they answer more often, and their videos give you clips to show A
-   creators (Immutable). For Next Fest, aim for 10 or more creators confirmed before day 1
-   (Immutable). Ask the user to request keys in Steamworks before wave 1, one batch per beat
-   (`creators-demo-1`, `creators-launch-1`).
+   Inside each beat, send wave 1 to tier C, wave 2 about a week later to tier B and to C
+   creators who covered you, and wave 3 to tier A, with the C and B videos as proof (Immutable).
+   Send 10 to 20 a week. Start months before the beat where you can: coverage cascades, and one
+   creator's video brings others (Chris Zukowski, 2025). Re-pitch silent creators after a demo
+   patch, with the news. For Next Fest, aim for 10 or more creators confirmed before day 1
+   (Immutable). Put the countdown dates in the plan too: 7, 3, and 1 days before, and the day
+   of, for creators who said yes. Ask the user to request keys in Steamworks before wave 1, one
+   batch per beat (`creators-launch-1`), and to use the same embargo time for press and creators.
 
-### Find creators
+### Write the pitches
 
-2. **Find creators who played games like yours** with
-   [references/finding-creators.md](references/finding-creators.md). Rank by recent videos of
-   similar games, not by subscribers. The agent cannot browse YouTube, Twitch, or TikTok, so ask
-   the user to run the searches and paste the results.
-3. **Check each one before you write.** The channel uploads now, plays your genre, and lists a
-   business email (or, on Twitch, can get a Whisper). Write where you found the address in
-   `contact_source`. Drop anyone who asked you for keys first: unsolicited key requests are
-   almost always resellers, and a real top creator buys the game (60 Mistakes, mistake 37).
-4. **Write one row per creator** in `marketing/outreach/contacts.csv` with the columns of
-   `press-outreach` (name, outlet, type, contact, contact_source, audience, similar_games,
-   status, sent_date, follow_up_date, key_sent, key_batch, coverage_url, utm_content, link).
-   `type` is `youtube`, `twitch`, `tiktok`, `curator`, or `aggregator`. Add the tier in `audience`
-   (`C, 4k subs, 900 avg views`).
-5. **Tag each creator's link.** `utm_content` is a unique slug (`cozy_pip_plays`). Steam hides
-   UTM rows with very few visits, so very small creators can share `creators_small`.
-
-### Write the pitch
-
-6. **Draft one email per creator** in `marketing/outreach/creators/<utm_content>.md` with the
-   shape in [references/pitches.md](references/pitches.md). Each first email has:
-   - A first line only this creator can get: the similar game they played, and when.
-   - The game in one sentence: genre, then the hook.
-   - The date and the embargo, if any.
+5. **Draft one message per creator** in `marketing/outreach/creators/<utm_content>.md` with the
+   shapes in [references/pitches.md](references/pitches.md). The first email has:
+   - A first line only this creator can get: the similar game they played, and when. The user
+     writes it from a video they watched.
+   - The game in one or two sentences: what the player does, then the hook.
+   - The status and the embargo.
    - `Steam key: <key>` on its own line. Never paste a real key into a draft or into git.
-   - The streaming line: they can stream, record, and earn money from videos, with no need to ask.
-   - One line asking them to say the key was free. Never ask for a positive video in return.
-   - Their tagged Steam link, and the press kit link if there is one.
+   - The streaming line: they can stream, record, and monetize, and which music is safe.
+   - One line asking them to mention that the key was free.
+   - Their tagged Steam link, and the press kit link.
 
-   Keep the body short. One cold email that worked was 289 characters (Ryan K. Rigney, Push to
-   Talk, 2025). Never write "reply and I will send a key", "would you like a key", or "let me
-   know if you want a key". If keys are short, email fewer creators, each with a key.
-7. **Route by type:**
+   Keep the body short: one cold email that worked was 289 characters (Ryan K. Rigney, Push to
+   Talk, 2025). Never write "reply and I will send a key". If keys are short, pitch fewer
+   creators, each with a key. "Steam key inside" goes in the subject only when the key is inside.
+6. **Route by type and channel:**
    - YouTube and TikTok: email to the business address on the channel page.
-   - Twitch: the email in the About panels, or a Whisper from the user's own account.
-   - Curators: Curator Connect in Steamworks, which sends a copy with no key to leak. One request
-     reaches up to 100 curators, with at most 5 copies each (Valve). Never email keys to curators.
-   - Aggregator accounts: no key. Send one clip of about a minute that makes sense without sound.
-8. **Write the one follow-up** under `## Follow-up` in the same file, for about a week later,
-   with one new fact (a trailer, a date, a demo update). The key in the first email still works,
-   so say so. Never send a third email without real news.
-9. **Run the check** until it prints `ok`:
+   - Twitch: the email in the About panels, or a Whisper from the user's account, with the key.
+   - A DM only when there is no business email and the DMs are open. TikTok allows one message
+     request, so keep it to three lines and ask where to email the key.
+   - Curators: Curator Connect in Steamworks, never keys by email. One request reaches up to
+     100 curators, with at most 5 copies each (Valve).
+   - Aggregator accounts: no key. One clip of about a minute that works without sound.
+7. **Write the one follow-up** under `## Follow-up`, for about a week later, with one new fact.
+   Say that the key still works, and that no reply is needed if it is not a fit.
+8. **Check every draft** until it prints `ok`:
    ```
    python3 scripts/check_pitch.py marketing/outreach/creators
    ```
-   It fails on a first email with no `<key>` line (except curators and aggregators), any line
-   that asks the creator to reply for a key, something like a real Steam key, no streaming line,
-   no disclosure line, a Steam link without this file's `utm_content`, a body over 900
-   characters, and more than one follow-up. It warns when a body is over 450 characters.
+   It fails on a missing key for a launch, announcement, or update email, any line that asks the
+   creator to reply for a key, "key inside" with no key, a real-looking key, a curator key, no
+   streaming line, no disclosure line, a request for a review or a positive video, an untagged
+   Steam link, a long body or DM, and more than one follow-up.
 
-### Hand over and track
+### Paid deals (only with a budget)
 
-10. **Hand over.** The user sends each email, one at a time, and sets `status` to `sent` with
-    `sent_date`, `key_sent`, and `key_batch`. Never send, schedule, or BCC.
-11. **Remind the creators who said yes** on the countdown dates in step 1, with the date, time,
-    and time zone. One line each. On the day, send the link.
-12. **Log coverage.** When a video goes live, fill `coverage_url`, set `status` to `covered`,
-    and add a row to `marketing/outreach/coverage.csv`. If `press-outreach` is installed, run its
-    `check_outreach.py` on the tracker too.
+9. **Price each quote** with [references/paid-deals.md](references/paid-deals.md): cost per
+   thousand views from the creator's median, then cost per wishlist from the user's own past
+   videos. Oriol Cosp measured $0.01 to $0.04 of value per view for his games (claim), and none
+   of the offers he got broke even. Pay only when the price is below the value, the video lands
+   on a beat, and the user can afford to lose the fee. Write the brief and the contract terms,
+   with the disclosure for the creator's country and platform. Never tie payment to a review.
+
+### Send, remind, and track
+
+10. **Hand over.** The user sends each email from a named person at the studio domain, with SPF
+    or DKIM set up, about 10 at a time with a gap, never as one blast or BCC. Then they set
+    `status` to `sent` with `sent_date`, `key_sent`, and `key_batch`.
+11. **Remind the creators who said yes** on the countdown dates: the date, time, and time zone,
+    one line each. On the day, send the link.
+12. **Log coverage and say thanks.** When a video goes live, fill `coverage_url`, set `status` to
+    `covered`, add a row to `marketing/outreach/coverage.csv`, and draft the thank you. For a
+    paid video, check the disclosure on a phone and log a screenshot. If `press-outreach` is
+    installed, run its `check_outreach.py` on the tracker too.
 
 ## Output
 
@@ -136,42 +163,57 @@ makes many links at once. To build the links from this skill next time, connect 
 marketing/outreach/
   contacts.csv                  shared with press-outreach
   coverage.csv                  date,utm_content,outlet,url,kind,notes
-  creators/plan.md              waves, dates, key batches, countdown dates
-  creators/<utm_content>.md     To, Type, Subject, the first email, ## Follow-up
+  creators/list.csv             one row per creator, the scoring inputs
+  creators/ranked.md            score, tier, and wave per creator (score_creators.py)
+  creators/plan.md              beats, waves, key batches, countdown dates, budget
+  creators/<utm_content>.md     To, Type, Channel, Beat, Subject, the message, ## Follow-up
 ```
 
 Then tell the user how many creators are in each tier, who to email first and when, how many
-keys to request, and the dates of the countdown reminders.
+keys to request, the countdown dates, and any paid deal with its cost per wishlist.
 
 ## Measure
 
-In Steamworks UTM Analytics, read visits and wishlists per creator slug about 4 days after the
-video goes live (Valve counts actions within 72 hours of a visit). Many viewers search for the
-game instead of clicking, so also read the daily wishlist lift on the day after each video. Note
-keys sent 14 or more days ago with no video. Two weeks after the beat, run `marketing-retro`, and
-email the creators who covered you first next time.
+Use three signals for each creator. The tagged link is the floor: Steam counts a wishlist when a
+signed-in visitor adds the game within 72 hours of the click, and finalizes it 4 days after the
+visit. A creator code catches viewers who type it. The daily wishlist lift catches viewers who
+search Steam instead of clicking: note the daily adds for the 7 days before the first video as
+the baseline. Read all three about 4 days after each video. Note keys sent 14 or more days ago
+with no video. Two weeks after the beat, run `marketing-retro`, compare cost with results per
+creator in the Manalens influencer ROI calculator, and email the creators who covered you first
+next time.
 
 ## Gotchas
 
 - **"Reply for a key":** each extra step loses creators. The key goes in the first email.
+- **Ranking by subscribers:** an old channel can have many subscribers and few viewers. Use the
+  median of the last 10 videos and the views on a similar game.
 - **Key requests from strangers:** a "small streamer" who needs three keys for the team is a
-  reseller. Send keys only to addresses you found yourself on the channel page.
-- **Biggest channels first:** a generic email to the top 50 streamers rarely works, and leaves you
-  no clips to show them later. Start with C.
+  reseller. Send keys only to addresses you found on the channel page.
+- **Biggest channels first:** a generic email to the top channels rarely works, and leaves no
+  videos to show them later. Start with C.
 - **Long pitches:** creators skim. One sentence on the game beats a feature list.
-- **No streaming line:** creators worry about copyright claims, mostly on music. Say what is safe.
-- **Curator keys by email:** use Curator Connect. Steam tracks the copy, and nothing can leak.
-- **Too many follow-ups:** one, with news. The countdown reminders go only to creators who said yes.
-- **Paying by UTM sales:** Valve advises against it, because UTM counts undercount. Judge by
-  wishlist lift and coverage.
+- **No streaming line, or licensed music:** creators fear copyright claims. Say what is safe.
+- **Staggered embargoes:** a press embargo before the creator one causes friction. One time for all.
+- **Too many follow-ups:** one, with news. The YouTuber Blitz says three or more reminders annoy
+  creators. Zukowski counts three attempts in total. This skill sends the first email and one
+  follow-up, then waits for real news.
+- **Paid views priced by subscribers:** price by median views and your own value per view.
+- **Paying for a review, or by UTM sales:** Valve forbids rewards for reviews, and UTM counts
+  undercount. Pay for a disclosed video, and judge by lift.
+- **A key platform as the whole plan:** platforms bring volume, mostly small channels. Vet every
+  request, and keep your own list for the creators who fit best.
 
 ## Version notes
 
 - Send the key unsolicited, and ignore unsolicited key requests: Chris Zukowski, 60 Mistakes
   ebook, mistakes 37 and 38, read 2026-12-08.
-- Tiers, waves, and the Next Fest target of 10 creators: Immutable, read 2026-12-04. The
-  289 character pitch: Ryan K. Rigney, Push to Talk, 11 Jul 2025. Key rules (3-week wait,
-  Curator Connect): Valve, read 2026-11-26. Every source is in
+- The list method, size bands, beats, templates, paid deal math, and disclosure table: the
+  Manalens creator guides (list, pitch, email templates, influencer marketing, cost), read
+  2026-12-08. Thresholds and scores are our practice.
+- Tiers, waves, and the Next Fest target: Immutable, read 2026-12-04. Valve key and Curator
+  Connect rules, read 2026-11-26. Platforms and prices change often: see
+  [references/platforms.md](references/platforms.md). Every source is in
   [references/sources.md](references/sources.md).
 
 Last verified 2026-12-08.

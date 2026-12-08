@@ -2,26 +2,36 @@
 """Check creator pitch drafts written by the creator-outreach skill. Never sends anything.
 
 Reads every <utm_content>.md file in the folder you give (default marketing/outreach/creators),
-except plan.md. Each file has To:, Type:, and Subject: lines, the first email, and an optional
-"## Follow-up" section. Type is youtube, twitch, tiktok, curator, or aggregator.
+except plan.md and ranked.md. Each file starts with header lines:
+
+  To:       the business email, or the channel URL for a DM
+  Type:     youtube, twitch, tiktok, curator, or aggregator
+  Channel:  email (default) or dm
+  Beat:     announce, demo, nextfest, launch, update, or paid (default launch)
+  Subject:  needed for email, not for a DM
+
+Then the first message, and an optional "## Follow-up" section.
 
 Fails (exit 1) when:
-  - To:, Type:, or Subject: is missing, or Type is unknown;
-  - the first email to a youtube, twitch, or tiktok creator has no "<key>" placeholder line
-    (the key goes in the first email, so the creator never has to ask: 60 Mistakes, mistake 38);
+  - To: or Type: is missing, an email has no Subject:, or Type, Channel, or Beat is unknown;
+  - an email to a youtube, twitch, or tiktok creator for announce, launch, or update has no
+    "<key>" line: the key goes in the first email, so the creator never has to ask
+    (60 Mistakes, mistake 38). A public demo (demo, nextfest) and a paid enquiry need no key;
   - any part asks the creator to reply or ask for a key ("reply and I will send a key",
     "would you like a key", "let me know if you want a key", "request a key");
+  - the subject says "key inside" and there is no <key> line (the YouTuber Blitz);
   - a real-looking Steam key (XXXXX-XXXXX-XXXXX) is pasted in;
   - a curator draft has a key (curators get copies through Curator Connect);
-  - the first email to a youtube, twitch, or tiktok creator has no streaming permission line
-    (stream or record, plus monetize) or no disclosure line (the key was free);
-  - a store.steampowered.com link does not carry utm_content equal to the file name, or a
-    youtube, twitch, or tiktok first email has no Steam link at all;
-  - the first email body is over --max-chars characters (default 900);
+  - an email to a youtube, twitch, or tiktok creator has no streaming permission line
+    (stream or record, plus monetize), or, when it carries a key or is paid, no disclosure line;
+  - any part asks for a positive video or a Steam review (Valve forbids rewards for reviews);
+  - a store.steampowered.com link does not carry utm_content equal to the file name, or an
+    email to a youtube, twitch, or tiktok creator has no Steam link;
+  - the first email is over --max-chars characters (default 900), or a DM over 400;
   - there is more than one "## Follow-up" section.
 
-Warns, without failing (unless --strict), when the first email body is over --warn-chars
-characters (default 450). One cold email that worked was 289 characters.
+Warns, without failing (unless --strict), when the first email is over --warn-chars characters
+(default 450). One cold email that worked was 289 characters.
 """
 import argparse
 import re
@@ -30,7 +40,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 TYPES = {"youtube", "twitch", "tiktok", "curator", "aggregator"}
+CHANNELS = {"email", "dm"}
+BEATS = {"announce", "demo", "nextfest", "launch", "update", "paid"}
 NEEDS_KEY = {"youtube", "twitch", "tiktok"}
+KEY_BEATS = {"announce", "launch", "update"}
+DM_MAX = 400
 STEAM_KEY = re.compile(r"\b[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}\b")
 KEY_LINE = re.compile(r"<key>", re.I)
 ASKS_FOR_KEY = re.compile(
@@ -42,46 +56,67 @@ ASKS_FOR_KEY = re.compile(
     r"|\bkey on request",
     re.I,
 )
+ASKS_FOR_REVIEW = re.compile(
+    r"\bpositive (?:video|review|coverage)"
+    r"|\b(?:leave|write|post) (?:us )?an? (?:good |positive |honest )?(?:steam )?review"
+    r"|\breview (?:it )?on steam",
+    re.I,
+)
 STREAM = re.compile(r"\b(?:stream|record)", re.I)
 MONEY = re.compile(r"\bmoneti[sz]e|\bearn money|\bmake money", re.I)
-DISCLOSE = re.compile(r"\bdisclos|\b(?:mention|say|note)\b[^.\n]{0,40}\bfree\b", re.I)
+DISCLOSE = re.compile(r"\bdisclos|\bpaid promotion|\bsponsored\b|\b#?ad\b|\b(?:mention|say|note)\b[^.\n]{0,40}\bfree\b", re.I)
 STEAM_LINK = re.compile(r"https?://store\.steampowered\.com/\S+", re.I)
-HEADER = re.compile(r"^(To|Type|Subject):\s*(.*)$", re.M)
+HEADER = re.compile(r"^(To|Type|Channel|Beat|Subject):[ \t]*(.*)$", re.M)
 
 
 def check_file(path, max_chars, warn_chars):
     errs, warns = [], []
     text = path.read_text(encoding="utf-8")
     slug = path.stem
-    head = dict((k.lower(), v.strip()) for k, v in HEADER.findall(text))
-    for field in ("to", "type", "subject"):
+    head = {k.lower(): v.strip() for k, v in HEADER.findall(text)}
+    kind = head.get("type", "").lower()
+    channel = head.get("channel", "email").lower() or "email"
+    beat = head.get("beat", "launch").lower() or "launch"
+    for field in ("to", "type"):
         if not head.get(field):
             errs.append(f"no {field.capitalize()}: line")
-    kind = head.get("type", "").lower()
+    if channel == "email" and not head.get("subject"):
+        errs.append("no Subject: line")
     if kind and kind not in TYPES:
         errs.append(f"Type {kind} is not one of {', '.join(sorted(TYPES))}")
+    if channel not in CHANNELS:
+        errs.append(f"Channel {channel} is not email or dm")
+    if beat not in BEATS:
+        errs.append(f"Beat {beat} is not one of {', '.join(sorted(BEATS))}")
 
     parts = re.split(r"^## Follow-up\s*$", text, flags=re.M | re.I)
     if len(parts) > 2:
         errs.append("more than one follow-up: send one, with news")
     first = HEADER.sub("", parts[0]).strip()
+    has_key = bool(KEY_LINE.search(first))
 
     if STEAM_KEY.search(text):
         errs.append("a real-looking Steam key is pasted in: write <key>, and paste keys only into the email you send")
     m = ASKS_FOR_KEY.search(text)
     if m:
         errs.append(f'asks the creator to reply for a key ("{m.group(0)}"): put the key in the first email instead')
-    if kind in NEEDS_KEY:
-        if not KEY_LINE.search(first):
-            errs.append("the first email has no <key> line: send the key with the pitch, do not make the creator ask")
-        if not (STREAM.search(first) and MONEY.search(first)):
-            errs.append("no streaming line: say they can stream, record, and monetize videos without asking")
-        if not DISCLOSE.search(first):
-            errs.append("no disclosure line: ask them to mention the key was free")
-        if not STEAM_LINK.search(first):
-            errs.append("no tagged Steam link in the first email")
+    m = ASKS_FOR_REVIEW.search(text)
+    if m:
+        errs.append(f'asks for a review or a positive video ("{m.group(0)}"): Valve forbids rewards for reviews')
+    if re.search(r"key inside", head.get("subject", ""), re.I) and not has_key:
+        errs.append('the subject says "key inside" but there is no <key> line')
     if kind == "curator" and KEY_LINE.search(text):
         errs.append("a curator draft has a key: curators get copies through Curator Connect")
+
+    if kind in NEEDS_KEY and channel == "email":
+        if beat in KEY_BEATS and not has_key:
+            errs.append("the first email has no <key> line: send the key with the pitch, do not make the creator ask")
+        if beat != "paid" and not (STREAM.search(first) and MONEY.search(first)):
+            errs.append("no streaming line: say they can stream, record, and monetize videos without asking")
+        if (has_key or beat == "paid") and not DISCLOSE.search(first):
+            errs.append("no disclosure line: ask them to say the key was free, or to label the paid video")
+        if not STEAM_LINK.search(first):
+            errs.append("no tagged Steam link in the first email")
 
     for link in STEAM_LINK.findall(text):
         tags = parse_qs(urlparse(link.rstrip(").,>")).query)
@@ -89,9 +124,10 @@ def check_file(path, max_chars, warn_chars):
             errs.append(f"Steam link without utm_content={slug}: {link}")
 
     n = len(first)
-    if n > max_chars:
-        errs.append(f"first email is {n} characters, over {max_chars}: cut it to the game, the key, and the link")
-    elif n > warn_chars:
+    limit = DM_MAX if channel == "dm" else max_chars
+    if n > limit:
+        errs.append(f"first {'DM' if channel == 'dm' else 'email'} is {n} characters, over {limit}: cut it to the game, the key, and the link")
+    elif channel == "email" and n > warn_chars:
         warns.append(f"first email is {n} characters; one that worked was 289")
     return errs, warns
 
@@ -105,7 +141,7 @@ def main():
     args = p.parse_args()
 
     folder = Path(args.folder)
-    files = sorted(f for f in folder.glob("*.md") if f.name != "plan.md") if folder.is_dir() else []
+    files = sorted(f for f in folder.glob("*.md") if f.name not in {"plan.md", "ranked.md"}) if folder.is_dir() else []
     if not files:
         sys.exit(f"no drafts found in {folder}")
     n_err = n_warn = 0
