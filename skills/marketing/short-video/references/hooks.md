@@ -25,6 +25,7 @@ read in about 2 seconds.
 
 - "<Ordinary task> is a puzzle in my game."
 - "In my game, <object> does <surprising thing>."
+- "Every <thing> you <verb> becomes <surprise>." (say what is about to happen, then show it)
 - "Did you know you can <action> in my game?"
 - "Some <things> only <happen> <when>."
 - "Which of these is yours?" (choice, close: "pick it in the demo")

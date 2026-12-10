@@ -49,7 +49,9 @@ what is missing.
    what you find. Ask what is in the current build or demo. Our practice: 10 to 20 clips of 5 to
    20 seconds each (a big hit, a strange mechanic, a close escape, a funny failure), with one line
    per clip on what happens and how long it is. Rank them by how fast a stranger gets them with
-   sound off. Post the top three first and keep the rest for the next two weeks.
+   sound off. Post the top three first and keep the rest for the next two weeks. For moments the
+   user can stage (a character close-up, a tall level, a long fall), suggest recording them
+   vertically in the game: a 9:16 capture fills the screen with nothing cut.
 4. **In and out points:** seconds (`12.5`) or `m:ss` (`1:02.5`). If the user has none, suggest
    them (step 10).
 5. **Platforms:** which of Shorts, TikTok, Reels, Reddit, and X. This decides the shapes.
@@ -155,8 +157,9 @@ https://docs.manalens.dev/mcp/overview
      their wishlists. Alternate and compare in `marketing-retro`.
 5. **Write the post text.** The title is under 60 characters with the hook in the first 40, often
    the hook itself. YouTube allows 100 but cuts long titles on phones. On TikTok and Reels, the
-   first caption line plays this part. The description is one sentence with the game's name and 3
-   to 5 hashtags such as `#indiegame #gamedev` plus genre tags. The pinned comment names the game
+   first caption line plays this part. The description is one sentence that starts with the game's
+   name, then 3 to 5 hashtags such as `#indiegame #gamedev` plus genre tags. Shorts show up in
+   YouTube search, so use the plain genre words people type ("roguelike", "cozy farming game"). The pinned comment names the game
    and where to find it. Make one post ID per platform (`YYYY-MM-DD-<platform>-<slug>`) with
    [docs/LINKS.md](https://github.com/manalens/game-marketing-skills/blob/main/docs/LINKS.md). Links are not clickable in Shorts descriptions or
    comments, so also:
@@ -171,7 +174,10 @@ https://docs.manalens.dev/mcp/overview
    the build the viewer can play.
 7. **Plan the week** when asked. A default mix is 7 a week: 2 Conflict, 2 Mechanic, 2 Caption, and
    1 series. Fewer is fine: 2 a week, kept up, beats 7 a week for one week. Cross-post each Short
-   the same day to YouTube Shorts, TikTok, and Reels (same file, no watermark).
+   to YouTube Shorts, TikTok, and Reels (same file, no watermark), on different days, a day or two
+   apart. Then a jump in wishlists or Steam searches the next day points to one platform (see
+   Measure). Our practice: lead with the clip that fits each platform best. A striking look on
+   Reels, a surprising moment on TikTok, and on Shorts a clip that leads to a longer video.
 8. **TikTok specifics** (see [references/tiktok.md](references/tiktok.md)): warm the account up,
    post from the phone, use original or allowed sounds, re-cut rather than repost, and turn on the
    "Your brand" disclosure.
@@ -196,15 +202,18 @@ https://docs.manalens.dev/mcp/overview
     | Reddit, X, YouTube, Bluesky | `16x9` (1920x1080) | Safe default for desktop. Use MP4, not GIF, on Bluesky. |
     | Reddit (GIF subs), Discord, press kit, Steam page | `gif` | Silent, looping, small. A press kit also wants 3 to 5 GIFs and 60 to 90 s of raw gameplay with no text or music (`--mute`, no `--hook`). |
 
-12. **Choose the fit.** `--fit crop` (default) fills the frame and cuts the sides. If the action is
-    off center, use `--crop-x PX` (left edge of the window, in source pixels). If the crop cuts HUD,
-    subtitles, or UI text, use `--fit blur`: the whole picture sits on a blurred copy of itself.
+12. **Choose the fit.** For 16:9 gameplay going to `9x16`, use `--fit blur`: the whole picture
+    sits full width on a blurred copy of itself, with room for the hook above it. A 9:16 crop of a
+    1920x1080 frame keeps a strip about 607 px wide, about a third of the picture, and usually cuts
+    the HUD, the UI text, and most of the scene. Use `--fit crop` (the script's default) only when
+    the action fills the middle third, such as a close-up, or for footage recorded vertically. If
+    the action is off center, move the window with `--crop-x PX` (left edge, in source pixels).
 13. **Run the script.** The hook text is the Hook section of the script file. The files are drafts
     and stay local. Example for one Short and its Reddit versions:
 
     ```bash
     python3 skills/marketing/short-video/scripts/clip_cut.py footage/run3.mp4 \
-      --start 41.2 --end 58 --shape 9x16 4x5 16x9 gif \
+      --start 41.2 --end 58 --shape 9x16 4x5 16x9 gif --fit blur \
       --hook "This boat can fly. Hold jump." \
       --end-text "Wishlist on Steam" --end-url "yourgame.com/s/fly" \
       --speed 1.15 --out-dir marketing/clips --name 2026-11-26-yt-boat-fly
@@ -297,7 +306,11 @@ Each post ID is the `utm_content` of its link (docs/LINKS.md). Name each clip af
 and slug. The end card URL is the short redirect that forwards to the tagged store link for that
 post ID.
 
-Because most viewers cannot click, UTM rows catch only part of the effect. Also watch daily
+Because most viewers cannot click, UTM rows catch only part of the effect. Steam counts a
+wishlist or purchase for a tagged link only if it happens within 72 hours of the click, in the same
+browser, while the viewer is logged into Steam there. Most social apps open links in their own
+browser, where few people are logged in, and anyone who later searches the game in the Steam
+client is not counted. Also watch daily
 wishlists and Steam search traffic on the days after a post spikes. A week after posting, read for
 each post ID: views, average view duration (or percent viewed), and store visits and wishlists by
 `utm_content` in Steamworks UTM Analytics. Note which hook and which shape held viewers. Then run
@@ -335,7 +348,8 @@ practice). Method: [from TikTok views to Steam wishlists](https://manalens.dev/b
   on, so keep the music.
 - **Music:** use your own or licensed music only. A Short over 60 seconds with any active
   copyright claim is blocked worldwide. TikTok business accounts can only use the Commercial Music
-  Library. Stock or game-licensed tracks do not always cover social posts, so check the license.
+  Library. On YouTube, tracks from the Shorts audio library are cleared for Shorts. Stock or
+  game-licensed tracks do not always cover social posts, so check the license.
   If the license asks for it, credit the composer in the description. Platform music libraries
   are added in the app, not by the script. The game's own soundtrack avoids all of these problems.
 - **AI voiceover or AI footage without the label:** a realistic AI narrator over real gameplay
@@ -372,8 +386,10 @@ practice). Method: [from TikTok views to Steam wishlists](https://manalens.dev/b
 - Safe area: 9:16 keeps text out of the right 16%, the top 14%, and the bottom 35%. The top and
   bottom come from Meta's Reels ad safe zone, the only published number. The right edge is a rule
   of thumb from the visible buttons. Recheck when a platform redesigns its player.
+- Steam UTM Analytics counts a conversion within 72 hours of the click, and the numbers are final
+  4 days after the visit (Steamworks documentation, UTM Analytics, read 2026-12-10).
 - Loudness: -14 LUFS integrated, -1.5 dBTP, one-pass `loudnorm`. Measured result on test clips
   was -14.0 to -14.1 LUFS.
 - `clip_cut.py` was tested with ffmpeg 6.1.1 and Python 3.13 on Linux.
 
-Last verified 2026-12-05.
+Last verified 2026-12-10.
