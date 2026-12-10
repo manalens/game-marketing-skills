@@ -1,14 +1,17 @@
 ---
 name: trailer-plan
 description: >
-  Plans and scripts a game trailer: the Steam page gameplay trailer (whose clips Steam reuses for
-  its microtrailer), announce, release date and launch trailers, and 15 and 30 second social cuts.
-  Writes a beat sheet and a shot list from the game's real features, with music licensing, capture
-  tips (60 fps, clean HUD option, no debug overlays), export specs for Steam and YouTube, and where
-  to send the finished file. A script checks an exported trailer with ffprobe and ffmpeg:
-  resolution, frame rate, codec, bit rate, length, loudness, and black frames or silence at the
-  start. Use for "plan my game trailer", "shot list for my announcement trailer" or "check my
-  trailer export for Steam". Not for short vertical clips or Shorts scripts (`short-video`) or capsule art (`steam-capsules`).
+  Plans, scripts and reviews a game trailer: the Steam page gameplay trailer (whose clips Steam
+  reuses for its microtrailer), announce, release date and launch trailers, and 15 and 30 second
+  social cuts. Finds the game's hook and one-line message, picks a structure, and writes a beat
+  sheet, title cards and a shot list from the game's real features, with music, capture tips
+  (60 fps, clean HUD option, sound effects on), export specs for Steam and YouTube, and where to
+  send the file. Reviews a plan or a finished cut against the common indie trailer mistakes. A
+  script checks an exported trailer with ffprobe and ffmpeg: resolution, frame rate, codec, bit
+  rate, length, loudness, and black frames or silence at the start. Use for "plan my game
+  trailer", "shot list for my announcement trailer", "review my trailer, why is it boring" or
+  "check my trailer export for Steam". Not for short vertical clips or Shorts scripts
+  (`short-video`) or capsule art (`steam-capsules`).
 ---
 
 > **Claude directory version.** This copy has no check scripts. Where a step runs a script from `scripts/`, check the draft by hand against the rules in this file, or install the full version with the scripts: `npx skills add manalens/game-marketing-skills` (https://github.com/manalens/game-marketing-skills).
@@ -16,10 +19,14 @@ description: >
 
 # Trailer plan
 
-Plan a game trailer that shows play from the first second, says the genre in five, and ends on
-the name and "Wishlist on Steam". The agent reads the repo for the game's features, writes a beat
-sheet and a shot list someone can capture from, and checks the exported file. Output:
+Plan a game trailer that shows play from the first second, says the genre in five, leads with
+what only this game has, and ends on the name and "Wishlist on Steam". The agent reads the repo
+for the game's features, finds the hook, writes a beat sheet and a shot list someone can capture
+from, reviews the plan or a finished cut, and checks the exported file. Output:
 `launch/trailer/<name>.md`.
+
+A trailer is not a feature list, a random montage or the opening cutscene. Its job is to show
+what makes the game different, clearly enough that a viewer can repeat it to a friend.
 
 The first trailer on a Steam page matters most. It autoplays at the top of the page, the first
 two trailers play before any screenshot, and Steam cuts its 6-second microtrailer from six
@@ -30,15 +37,19 @@ it under 10 seconds, often muted.
 
 Look in the repo first. Ask only for what is missing.
 
-1. **The game in one line and its genre:** README, design docs, store text.
+1. **The game in one line, its genre and its hook:** README, design docs, store text, the press
+   kit. If no line says what is different about this game, write it in step 2.
 2. **Features that are in the build:** design docs, feature lists, level and enemy folders, the
    changelog or git log. Only what a player can see today goes in the shot list.
 3. **Trailer type and date:** announce, gameplay (page), release date, launch, or a social cut.
    The beat it serves (`announce`, `launch`, ...) and the release date or window.
 4. **Music:** the game's soundtrack and who holds its rights, or a library track and its license.
+   Whether the composer can make a trailer edit.
 5. **Capture setup:** engine, debug or cheat commands, a free camera, a HUD toggle, save files.
 6. **Do-not-show list:** spoilers, placeholder art, features that may be cut. Check
    `marketing/rules.md` if it exists.
+7. **Who edits, and an existing cut:** the team's editing skill sets the structure in step 3. If
+   the user already has a cut or an old trailer, go to step 9 first.
 
 ## Workflow
 
@@ -53,49 +64,95 @@ Look in the repo first. Ask only for what is missing.
    | Social cut | 15 or 30 s | Stop the scroll | Name, Wishlist on Steam |
 
    Valve sets no length. Derek Lieu suggests 90 to 180 s for a store page trailer; shorter is fine
-   with less content. The first trailer on the page should be the gameplay one.
+   with less content, and a short trailer with no repeats never looks small. The first trailer on
+   the page should be the gameplay one. An announce trailer usually gets the most views and stays
+   in press articles for years, so it gets the most care. A release date trailer can be one short
+   scene and the date. Check there is enough finished game to fill the length without repeats; if
+   not, plan a shorter trailer.
 
-2. **List the features** from the repo, each with where it shows on screen. Output: a feature
-   list, ranked by what a genre fan would stop for. Drop anything not in the current build.
+2. **Find the hook and write the message.** Output: a hook line, a one-line message, and the
+   share line (what a viewer would tell a friend). Use the questions in
+   [references/trailer-craft.md](references/trailer-craft.md). Rules:
+   - A hook is new or surprising, and this game's audience wants it (Ryan Clark). Level counts,
+     upgrades and boss lists are not hooks.
+   - Say what the player is trying to do and how it feels, not the genre label or a feature list.
+     No "X meets Y".
+   - The hook must be true in the build. A trailer cannot invent one. If the repo shows none, say
+     so and ask the user what players remark on.
+   - Use the same line in the store text and press kit (`steam-page-review`, `press-outreach`).
 
-3. **Write the beat sheet** from [references/beat-sheets.md](references/beat-sheets.md).
+3. **List the features and pick a structure.** Output: a feature list from the repo, each with
+   where it shows on screen, ranked by how well it shows the hook and then by what a genre fan
+   would stop for; and one line naming the structure. Drop anything not in the current build.
+   Also list the areas, enemies, tools and verbs available, so the cut can show something new in
+   every shot. Structures, easiest first (details in the craft reference):
+   - **Simple montage:** loop, variety, end card. For the Steam page only.
+   - **Tell, Show, Repeat:** genre-setting gameplay, then a card and the footage that proves it,
+     two to four times, then a montage. Best for a first-time editor.
+   - **Rising intensity:** cold open, a slower introduction that explains the game, escalation
+     with shorter shots, a climax that stops on an open question, end slate, optional short
+     "button" after it. For announce and launch trailers.
+
+4. **Write the beat sheet** from [references/beat-sheets.md](references/beat-sheets.md).
    Output: a beat table. Rules:
    - Gameplay in the first second. No studio, engine or publisher logo, no laurels, no slow pan
      before it. Viewers will not wait 15 to 30 s for play (Simon Carless).
    - Genre clear by about 5 s: camera view, HUD and the core verb on screen. Valve recommends the
      first trailer be "primarily gameplay" with the HUD visible.
+   - The hook before anything the genre shares, inside the first 10 to 15 s.
+   - Teach the game: a viewer who cannot tell what they would do will not wishlist. Show cause
+     then effect in order. Use cards or a voice only for what pictures cannot carry.
+   - After the cold open, slow down once so the viewer can take the game in, then build. The
+     ending is the highest point, and it leaves a question open.
    - Play at every point of the timeline. Many viewers skip ahead, and the microtrailer is cut
      from points all through it.
    - Works muted: short on-screen words (about 3 words a caption), results visible in frame.
    - Shots of about 3 to 5 s; nothing shown more than three times (Lieu). Faster for launch and
-     social cuts.
+     social cuts. One idea per shot, and no two shots with the same place, enemy and action.
+   - Title cards: none on what the footage already shows, no content counts, no bare genre or
+     verb lists. Each card should fit only this game. Try the plan with all cards removed first.
+     Put cards between shots, not over busy play.
    - End card for the last 3 to 5 s: logo, "Wishlist on Steam" (or "Available now on Steam"),
-     date or window, platforms. Nothing after it.
+     date or window, platforms. One call to action only. Nothing after it on the Steam page
+     trailer; a short button is fine on YouTube and showcase cuts.
+   - Story trailer: write every line and card in order as plain text first. It must read as one
+     small story.
 
-4. **Write the shot list.** Output: a table with, per shot, the beat, the feature, the exact
+5. **Write the shot list.** Output: a table with, per shot, the beat, the feature, the exact
    setup to capture it (level, save, debug command, camera), length, HUD on or off, caption, and
-   a capture box. Plan about five times more footage than the cut needs.
+   a capture box. Plan about five times more footage than the cut needs. Note where the
+   subject sits in the frame (left, center, right) so neighboring shots can keep the viewer's
+   eye in one place across the cut.
 
-5. **Plan the music.** Output: a music section. The game's own soundtrack is simplest. For any
+6. **Plan the music and sound.** Output: a music section. The game's own soundtrack is simplest,
+   but looping game music has no build or ending: ask the composer for a trailer edit, or re-cut
+   the track so it starts, builds and ends higher than it began. Map the track's sections to the
+   beats. For any
    track, get a written license that names Steam, YouTube, social posts and paid ads, because the
    same trailer ends up in all four. YouTube Audio Library tracks are Content ID safe, but
    Creative Commons ones need credit in the description, and YouTube takes no responsibility for
-   "royalty-free" music from other places. Cut on the beat. Keep game sound effects under the
-   music where they sell the action.
+   "royalty-free" music from other places. Cut on the beat, and land key actions on the beat. Keep
+   chosen game sound effects in the mix: they carry how the game feels, and music alone sounds
+   flat.
 
-6. **Write the capture notes.** Output: a capture checklist:
+7. **Write the capture notes.** Output: a capture checklist:
+   - Capture for the beats, not from hours of normal play. Rehearse each shot and take it many
+     times. Play cleanly: no damage and no deaths unless the shot is about them.
+   - Game music off, sound effects on, so the edit can use the game's own sound.
+   - A clean frame: no button prompts, tutorial popups, unwanted subtitles or stray cursor. For a
+     busy screen, crop or zoom to the one thing the shot is about.
    - 1920 x 1080 or more, 60 fps (Steam accepts 30 or 60), steady frame rate. Record at the
      final frame rate.
    - A capture build with no debug text, FPS counters, version watermarks, dev names or
      placeholder art. Hide the OS cursor unless the game uses it.
-   - A clean HUD option: capture key shots twice, HUD on (for the gameplay trailer) and HUD off
-     (for the press kit, capsule art and cinematic beats).
+   - A clean HUD option: capture key shots twice, HUD on (for the loop shots of the gameplay
+     trailer) and HUD off (for calm and climax shots, the press kit and capsule art).
    - Debug helpers for the shoot: god mode, spawn commands, free camera, time of day, slow motion.
    - OBS: Game Capture on Windows, record to MKV (a crash does not lose the file), then remux to
      MP4. Put game audio and music on separate tracks.
    - Capture 60 to 90 s of raw gameplay with no music or text for the press kit.
 
-7. **Write the export and delivery plan.** Output: an export table and a send list. Specs in
+8. **Write the export and delivery plan.** Output: an export table and a send list. Specs in
    [references/export-specs.md](references/export-specs.md): Steam wants .mp4, .mov or .wmv,
    H.264 and AAC preferred, up to 1920 x 1080, 30 or 60 fps, 5,000 Kbps or more, 44.1 or 48 kHz
    audio. YouTube recommends MP4, H.264, AAC-LC 48 kHz, 8 Mbps (30 fps) or 12 Mbps (60 fps) at
@@ -115,9 +172,21 @@ Look in the repo first. Ask only for what is missing.
    - **Next Fest:** a public trailer must be on the base game page; Valve pulls trailers for the
      official fest trailer, and you can opt out by a set date.
 
-8. **Run the checks.** Output: check results in the file.
-   - On the plan: every shot names a feature from step 2, the first beat starts at 0 s with
-     gameplay, and the last beat is the end card.
+9. **Review, then run the checks.** Output: review and check results in the file.
+   - On the plan: every shot names a feature from step 3, the first beat starts at 0 s with
+     gameplay, the hook is in by 15 s, and the last beat is the end card.
+   - On the plan or a finished cut: go through the 11-point review checklist in
+     [references/trailer-craft.md](references/trailer-craft.md), easiest fixes first: unknown
+     logos, slow intro, repeats, no game audio, eye trace, flat music, unfocused capture,
+     overloaded frames, generic cards, scattered story, hook not first. To review a video file,
+     pull frames with ffmpeg (one every 2 s) and read them; say plainly that sound and motion
+     were not judged unless the user describes them.
+   - Ask the user to show the cut to someone who has not played, with no explanation, and ask
+     "what do you do in this game?" and "how would you tell a friend about it?". Also watch it
+     muted and at phone size.
+   - Before export, the quality check in the same reference: spelling, title-safe text, capture
+     overlays, wrong button prompts, mixed frame rates, flash frames, audio sync, the end slate
+     held to the last frame.
    - On the export, once the user has one:
 
      ```bash
@@ -131,12 +200,12 @@ Look in the repo first. Ask only for what is missing.
      the start, black gaps, and loudness away from -14 LUFS or a true peak over -1 dBTP. Exit 0
      means it passes; `--strict` turns warnings into failures.
 
-9. **Hand off.** Draft only. Never upload or submit. Ask the user to upload to Steam and YouTube
-   and report back the YouTube URL for `marketing/posts.csv`. For the reasoning behind gameplay
-   first and how to measure the change, see
-   [Steam trailer best practices](https://manalens.dev/blog/steam-trailer-best-practices?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=trailer_plan);
-   for the full capture and edit walkthrough, see
-   [How to make a game trailer](https://manalens.dev/blog/how-to-make-a-game-trailer?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=trailer_plan).
+10. **Hand off.** Draft only. Never upload or submit. Ask the user to upload to Steam and YouTube
+    and report back the YouTube URL for `marketing/posts.csv`. For the reasoning behind gameplay
+    first and how to measure the change, see
+    [Steam trailer best practices](https://manalens.dev/blog/steam-trailer-best-practices?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=trailer_plan);
+    for the full capture and edit walkthrough, see
+    [How to make a game trailer](https://manalens.dev/blog/how-to-make-a-game-trailer?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=trailer_plan).
 
 ## Output
 
@@ -148,6 +217,9 @@ Look in the repo first. Ask only for what is missing.
 - Type: announce. Length: 75 s. Beat: announce. Date: 2027-03-10 (with the Coming Soon page).
 - Post ID: 2027-03-10-yl-announce-trailer
 - YouTube link: https://store.steampowered.com/app/<appid>/?utm_source=youtube&utm_medium=video&utm_campaign=announce&utm_content=2027-03-10-yl-announce-trailer
+
+## Hook and message
+Hook, one-line message, share line. Structure: rising intensity.
 
 ## Beat sheet
 | Time | Beat | On screen | Text | Music |
@@ -166,7 +238,7 @@ Track, composer, license (Steam, YouTube, social, ads: yes/no), credit line.
 
 ## Capture checklist
 ## Export and send list
-## Checks
+## Review and checks
 ```
 
 Append the YouTube upload to `marketing/posts.csv` with format `trailer`.
@@ -182,6 +254,16 @@ Steamworks UTM Analytics (counted within 72 hours, final after about 4 days), an
 
 ## Gotchas
 
+- **No hook:** a trailer that could be any game in the genre is the hardest mistake to fix and
+  the most costly. Lead with what is new, then show the familiar.
+- **Feature list cards:** "50 levels" and "Run, jump, climb" could be any game. Cut them or
+  write cards that fit only this one.
+- **Music only:** muting the game's sound effects makes play feel weightless.
+- **Looping music:** a trailer cut to a loop ends at the energy it started with.
+- **Repeats:** the same room and enemy twice makes the game look small. Shorten the trailer.
+- **Read and watch at once:** dialogue boxes, popups and cards over fast play. Split them.
+- **Following the pattern too closely:** the structures are a start. A one-shot trailer or a
+  joke can beat the standard arc if it still shows the hook and how the game plays.
 - **Logo first:** a studio or engine logo before play costs viewers and can land in the
   microtrailer. Put logos on the end card or leave them out.
 - **Cinematic first trailer:** a story or CG trailer in slot one hides the game. Put it second.
@@ -210,5 +292,10 @@ Steamworks UTM Analytics (counted within 72 hours, final after about 4 days), an
 - The -14 LUFS loudness target is our practice, not a Valve or YouTube rule.
 - Lengths and shot timing are trailer editors' advice (Derek Lieu 2021, GameDiscoverCo 2022), not
   platform rules. See [references/sources.md](references/sources.md).
+- Hook, message, structure, title card, capture and review advice: Derek Lieu's "Start here"
+  guide and "10 common indie game trailer mistakes" (2020), the Trebella and Lieu GDC messaging
+  talk, Ryan Clark on hooks, and Game Maker's Toolkit, read 10 December 2026. Editors' advice,
+  not platform rules. Valve's HUD-visible guidance applies to the first Steam trailer; editors'
+  advice to hide the HUD applies to shots where it clutters.
 
-Last verified 2026-12-03.
+Last verified 2026-12-10.

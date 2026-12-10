@@ -784,6 +784,15 @@
     "notes": "run check_trailer.py on an export"
   },
   {
+    "id": "trailer-plan.s4",
+    "prompt": "here's my trailer cut at media/trailer_v2.mp4, it feels boring and generic. review it and tell me what to fix",
+    "expected": [
+      "trailer-plan"
+    ],
+    "kind": "should",
+    "notes": "review a cut against the common trailer mistakes"
+  },
+  {
     "id": "trailer-plan.nm",
     "prompt": "cut a 9:16 tiktok clip from my trailer with hook text in the first seconds",
     "expected": [

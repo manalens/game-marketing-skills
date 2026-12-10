@@ -21,7 +21,15 @@ simple store page trailer, shots of about 3 to 5 s, and nothing shown more than 
 - Works muted: short on-screen words, the result of each action visible in frame.
 - End card: game name (logo), platform, "Wishlist on Steam" (or "Play now on Steam" at launch),
   the date or window if known. 3 to 5 s. Nothing after it.
-- One idea per shot. Cut on the music.
+- One idea per shot. Cut on the music. Game sound effects stay in the mix.
+- The hook (what only this game has) comes before what the genre shares, inside 10 to 15 s.
+- After the cold open, one slower beat that shows how the game is played; then each beat is
+  more intense than the last, with shorter shots. End on the highest point.
+- Something new in every shot: a new place, enemy, tool or verb.
+- Title cards only where pictures cannot carry the idea, and only ones that fit this game alone.
+
+For the hook, the three structures, title cards and the review checklist, see
+[trailer-craft.md](trailer-craft.md).
 
 ## Gameplay trailer (Steam page, first slot), 60 to 120 s
 
@@ -36,6 +44,10 @@ simple store page trailer, shots of about 3 to 5 s, and nothing shown more than 
 
 Category in Steamworks: Gameplay. Drag it to the first slot.
 
+Tell, Show, Repeat version (first-time editor): cold open, then two to four pairs of one title
+card (about 2 s) and 8 to 15 s of footage that proves it, then a 10 to 20 s montage and the end
+card.
+
 ## Announce trailer, 45 to 90 s
 
 Goal: tell genre fans this game exists and get the wishlist. Released with the Coming Soon page,
@@ -46,12 +58,14 @@ capsule and press kit on the same day.
 | Cold open | 0 to 5 s | Gameplay that shows the genre and the hook at once |
 | Premise | 5 to 15 s | One or two lines of on-screen text: who you are, what you do |
 | Loop | 15 to 40 s | The core loop |
-| Tease | 40 to 60 s | Two or three bigger moments, not all of them |
+| Tease | 40 to 60 s | Two or three bigger moments, not all of them. Stop at the peak, on an open question |
 | End card | last 4 s | Logo, "Wishlist on Steam", release window ("2027"), platforms |
 
 ## Release date trailer, 45 to 75 s
 
-Goal: give wishlisters a date. Reuse the gameplay trailer's best shots plus one new feature.
+Goal: give wishlisters a date. Reuse the gameplay trailer's best shots plus one new feature. The
+viewer came for the date, so shorter is fine: one short scene and the date also works (20 to
+30 s), and it suits social posts.
 
 | Beat | Time | What |
 |---|---|---|
