@@ -22,6 +22,15 @@ own reports and were not checked independently.
 - How To Market A Game, "Wishlist inflation is real, but they are still important" (Oct 2026):
   total wishlists still predict sales; 30-day velocity predicts no better.
   https://howtomarketagame.com/2026/10/13/wishlist-inflation-is-real-but-they-are-still-important/
+- Flockbay blog, "YouTube Shorts for games" and "TikTok for indie games" (both updated
+  28 Oct 2026, read 2026-12-10): a 9:16 crop of 1080p keeps about 607 px, so fit gameplay over a
+  blurred copy; capture staged moments vertically; post the same clip on different days per
+  platform; the "Every enemy you kill becomes a turret" hook shape. Flockbay sells a game-making
+  tool with a clip cutter. https://flockbay.com/blog/youtube-shorts-for-games/ and
+  https://flockbay.com/blog/tiktok-for-indie-games/
+- Steamworks documentation, UTM Analytics (read 2026-12-10): conversions count within 72 hours of
+  the click, are final after 4 days, and only for visitors logged into Steam in that browser.
+  https://partner.steamgames.com/doc/marketing/utm_analytics
 - Marc Brysbaert, "How many words do we read per minute? A review and meta-analysis of reading
   rate", Journal of Memory and Language 109 (2019): silent reading of English non-fiction averages
   238 words a minute, about 4 a second. Basis for hooks of 8 words or fewer (about 2 seconds).
