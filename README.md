@@ -62,7 +62,7 @@ game: the code, the commits, the bugs you fixed yesterday. These skills put that
 | [`steam-capsules`](skills/launch/steam-capsules/SKILL.md) | "Make my Steam capsules from my key art" | Every capsule size from one key art and logo, a size check, and a small-size squint preview. |
 | [`steam-tags`](skills/launch/steam-tags/SKILL.md) | "Pick Steam tags for my game" | An ordered tag list checked against similar games. |
 | [`steam-pricing`](skills/launch/steam-pricing/SKILL.md) | "How much should I charge?" | A base price, regional prices and a first-year discount plan. |
-| [`trailer-plan`](skills/launch/trailer-plan/SKILL.md) | "Plan my announcement trailer" | A beat sheet, a shot list, and an export check. |
+| [`trailer-plan`](skills/launch/trailer-plan/SKILL.md) | "Plan my announcement trailer" | The hook and one-line message, a beat sheet, a shot list, a review against the common trailer mistakes, and an export check. |
 | [`launch-timeline`](skills/launch/launch-timeline/SKILL.md) | "Can I launch on 3 December and join the Winter Sale?" | A dated plan from Valve's rules, the festivals and showcases to enter with their deadlines, and a check for plans that break the rules. |
 | [`press-outreach`](skills/launch/press-outreach/SKILL.md) | "Make a press kit and pitch my game to the press" | A presskit()-style kit with checked assets, a contact tracker, one-to-one email drafts, and follow-ups due. |
 | [`creator-outreach`](skills/launch/creator-outreach/SKILL.md) | "Pitch my game to YouTubers and streamers" | A scored creator list from the games like yours (median views, fit, contact), A, B, and C waves per beat, one short pitch each with the Steam key already in it, paid deal pricing and disclosure, and checks for the list and every draft. |

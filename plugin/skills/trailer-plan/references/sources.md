@@ -22,6 +22,33 @@ Written in our own words.
 - Derek Lieu, Game Developer, "The simplest trailer to make for your Steam page" (19 April 2021):
   90 to 180 s, 3 to 5 s shots, nothing more than three times, no logos or slow pans.
   https://www.gamedeveloper.com/business/the-simplest-trailer-to-make-for-your-steam-page
+- Derek Lieu, "Start here" guide to the trailer process (concept, capture, editing, polish,
+  finishing), read 10 December 2026: https://www.derek-lieu.com/start-here
+- Derek Lieu, "10 common indie game trailer mistakes and how to fix them" (14 September 2020):
+  the review checklist order, logos, slow intros, repeats, game audio, eye trace, trailer music,
+  focused capture, overload, title cards, story through-line, differentiation.
+  https://www.derek-lieu.com/blog/2020/9/14/10-common-indie-game-trailer-mistakes-and-how-to-fix-them
+- Derek Lieu, "Tell, Show, Repeat: the 2nd easiest game trailer to make" (9 April 2023):
+  https://www.derek-lieu.com/blog/2023/4/9/tell-show-repeat-the-2nd-easiest-game-trailer-to-make
+- Derek Lieu, "How to write trailer title cards with strong messaging" (20 April 2020):
+  https://www.derek-lieu.com/blog/2020/4/19/how-to-write-trailer-title-cards-with-strong-messaging
+- Derek Lieu, "Game trailer varieties, and when to make them" (11 September 2018): announce
+  trailers get the most views; release date trailers can be short.
+  https://www.derek-lieu.com/blog/2018/9/11/game-trailer-varieties-and-when-to-make-them
+- Derek Lieu, "Quality control check list for game trailers" (11 July 2022):
+  https://www.derek-lieu.com/blog/2022/7/11/quality-control-check-list-for-game-trailers
+- Derek Lieu, "Editing hack for making smooth edits with good eye trace" (video, transcript read
+  10 December 2026): the cross-fade check. https://www.youtube.com/watch?v=iBBBaSe8zQU
+- Dana Trebella and Derek Lieu, GDC, "More feelings, fewer features: showcasing your indie game
+  through messaging and video" (video, transcript read 10 December 2026): the message exercises,
+  what to avoid, show video to someone not holding the controller.
+  https://www.youtube.com/watch?v=vH40oLUJ-d8
+- Game Maker's Toolkit, "How to make an indie game trailer" (video, transcript read 10 December
+  2026): the rising intensity shape, cold open to button, readability, one call to action.
+  https://www.youtube.com/watch?v=4CSYA9R70R8
+- Ryan Clark, Brace Yourself Games, "How to make video game hooks: part 1" (video, transcript
+  read 10 December 2026): a hook is surprising and desirable; pre-play and post-play hooks.
+  https://www.youtube.com/watch?v=NOb-PdYwkwk
 - Simon Carless, GameDiscoverCo, "Game trailers, breaking down a key discovery mistake"
   (19 September 2022): viewers do not wait for gameplay; do not stack old trailers.
   https://newsletter.gamediscover.co/p/game-trailers-breaking-down-a-key
