@@ -69,7 +69,10 @@ makes many links at once. To build the links from this skill next time, connect 
 1. **Find creators who played games like yours** with
    [references/finding-creators.md](references/finding-creators.md): YouTube, Twitch, TikTok,
    Steam Curator Connect, and people close to home. The agent cannot browse these sites, so ask
-   the user to run the searches and paste what they find.
+   the user to run the searches and paste what they find. If the user has Manalens, the
+   [Creators page](https://docs.manalens.dev/features/creators) lists the channels that streamed a
+   game like yours on Twitch, YouTube, or Kick, and keeps each wave as a campaign with a tracked
+   link per creator. The user works in that page. This skill does not read its data.
 2. **Write `marketing/outreach/creators/list.csv`** with one row per creator: similar games
    covered, uploads in 30 days, size, the median views of the last 10 videos, views on a similar
    game, language, contact route, `utm_content`, and status. Take each contact from the channel
@@ -181,7 +184,9 @@ Use three signals for each creator. The tagged link is the floor: Steam counts a
 signed-in visitor adds the game within 72 hours of the click, and finalizes it 4 days after the
 visit. A creator code catches viewers who type it. The daily wishlist lift catches viewers who
 search Steam instead of clicking: note the daily adds for the 7 days before the first video as
-the baseline. Read all three about 4 days after each video. Note keys sent 14 or more days ago
+the baseline. Read all three about 4 days after each video. If the wave is a campaign on the
+Manalens Creators page, its Results table shows the visitors, wishlists, installs, purchases, and
+cost per wishlist of each creator code. Note keys sent 14 or more days ago
 with no video. Two weeks after the beat, run `marketing-retro`, compare cost with results per
 creator in the Manalens influencer ROI calculator, and email the creators who covered you first
 next time.
@@ -212,8 +217,9 @@ next time.
 - The list method, size bands, beats, templates, paid deal math, and disclosure table: the
   Manalens creator guides (list, pitch, email templates, influencer marketing, cost), read
   2026-12-08. Thresholds and scores are our practice.
+- Manalens Creators page (Creator Radar, campaigns, Results): the Manalens docs, read 2026-12-12.
 - Tiers, waves, and the Next Fest target: Immutable, read 2026-12-04. Valve key and Curator
   Connect rules, read 2026-11-26. Every source is in
   [references/sources.md](references/sources.md).
 
-Last verified 2026-12-08.
+Last verified 2026-12-12.
