@@ -134,7 +134,10 @@ in [references/press-kit-templates.md](references/press-kit-templates.md).
    fit, easy to get). Send in waves of mostly C with some B before you try A (Immutable). For Next
    Fest, aim for 10 or more creators confirmed before day 1 (same source). The agent cannot browse
    YouTube or Twitch, so ask the user to run the searches and paste the results. Write one row per
-   contact in `marketing/outreach/contacts.csv` (finding-contacts.md, section 7).
+   contact in `marketing/outreach/contacts.csv` (finding-contacts.md, section 7). If the user has
+   Manalens, the Press Outreach part of its Agent matches the game to a list of gaming press
+   outlets and gives a contact route for each.
+   The user asks the Agent and pastes the outlets here. This skill does not read that list.
 9. **Tag each contact's link.** `utm_content` is a unique slug (`cozy_weekly_sam`), lower case
    with underscores. `utm_campaign` is the beat. Put the full Steam link in the `link` column.
 
@@ -248,6 +251,7 @@ first.
   5 copies each), FTC 16 CFR 255.5 disclosure, and the 289 character pitch: read 2026-11-26.
 - Key in the first email, never on request: Chris Zukowski, 60 Mistakes, mistake 38, read
   2026-12-08. Creator tiers and the Next Fest target: Immutable, read 4 December 2026. UTM values follow
+  docs/LINKS.md. Manalens Press Outreach (outlet matching in the Agent): read 2026-12-12.
   docs/LINKS.md. Every source is in [references/sources.md](references/sources.md).
 
 Last verified 2026-12-08.
