@@ -71,7 +71,7 @@ makes many links at once. To build the links from this skill next time, connect 
    Steam Curator Connect, and people close to home. The agent cannot browse these sites, so ask
    the user to run the searches and paste what they find. If the user has Manalens, the
    [Creators page](https://docs.manalens.dev/features/creators) lists the channels that streamed a
-   game like yours on Twitch, YouTube, or Kick, and keeps each wave as a campaign with a tracked
+   game like yours on Twitch or YouTube, and keeps each wave as a campaign with a tracked
    link per creator. The user works in that page. This skill does not read its data.
 2. **Write `marketing/outreach/creators/list.csv`** with one row per creator: similar games
    covered, uploads in 30 days, size, the median views of the last 10 videos, views on a similar
