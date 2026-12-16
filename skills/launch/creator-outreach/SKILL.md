@@ -69,8 +69,11 @@ makes many links at once. To build the links from this skill next time, connect 
    exports. Record the game, channel ID, date, source link and evidence of play. Separate
    roundups from gameplay. Never invent a channel or an address.
    On the [Manalens Creators page](https://docs.manalens.dev/features/creators), pick Steam
-   suggestions or type names. Use Add game for each, then Scan. Try Minimum matching games
-   of 2, inspect the hits, verify contact in Creator profiler and add good fits to a campaign.
+   suggestions or type names. Use Suggest similar games for the project or a selected Steam
+   game. Review the titles and click Find creators. Start with Any selected game and try a
+   minimum of 2 matches. Inspect titles and dates, verify contact in Creator profiler and
+   add selected creators to a campaign. The database needs no key. Direct YouTube searches
+   use the studio’s quota and require a deliberate choice. Never turn them on automatically.
    The studio does this in the app. The Agent cannot read scan rows or email addresses.
    Compare watch hours only from permitted exports or independent observations. Keep
    estimated video hours separate from reported stream hours.
