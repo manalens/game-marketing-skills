@@ -102,3 +102,9 @@ vendor's own. Read dates are given per group.
   Press Preview starts 11 days before, the demo is submitted 5 weeks before.
 - Google, Email sender guidelines, https://support.google.com/a/answer/81126 : SPF or DKIM, spam
   rate under 0.3%.
+
+## Multi-game discovery (read 2026-12-16)
+
+- [Oriol Cosp, finding relevant creators](https://oriolcosp.com/how-to-find-relevant-streamers-and-youtubers-for-your-game/). Coverage, estimates and business contact routes.
+- [Workflow and CSV inputs](https://oriolcosp.com/a-tool-to-find-content-creators-who-played-games-from-a-list/) and [Streamer finder](https://github.com/oriolcosp/Streamer-finder). Use verified IDs and manual exports. The example filters are optional.
+- [YouTube developer policies](https://developers.google.com/youtube/terms/developer-policies-guide). Quota and derived metrics.
