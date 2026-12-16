@@ -2,7 +2,7 @@
 name: creator-outreach
 description: >
   Plans and drafts outreach to game creators: YouTubers, Twitch streamers, TikTok creators, Steam
-  curators, and aggregator accounts. Builds a creator list from the games like yours, scores
+  curators, and aggregator accounts. Finds channels across 5 to 10 similar games, compares coverage and watch hours, scores
   each creator on fit, median views, and contact, sorts them into A, B, and C tiers, and dates
   the waves for an announcement, demo, Next Fest, or launch. Drafts one short pitch per creator
   with the Steam key already in it, so nobody has to reply to ask for one, plus the follow-up,
@@ -39,7 +39,7 @@ Ask only for what is missing.
 2. **The beat and its date:** announcement, demo, Next Fest, launch, or update, and the embargo
    date, time, and time zone (or "no embargo"). The beat is the `utm_campaign` from
    [docs/LINKS.md](../../../docs/LINKS.md).
-3. **5 to 10 similar games.** Ask the user if the README does not name them.
+3. **5 to 10 similar games.** Suggest a shortlist from Steam tags and the core loop. Ask which games to add or remove.
 4. **Keys:** how many the user can give creators for this beat. First-time developers wait
    3 weeks after the AppID is created before they can request keys (Valve).
 5. **Budget:** none (free keys only) or an amount for paid deals.
@@ -65,15 +65,18 @@ makes many links at once. To build the links from this skill next time, connect 
 
 1. **Find creators who played games like yours** with
    [references/finding-creators.md](references/finding-creators.md): YouTube, Twitch, TikTok,
-   Steam Curator Connect, and people close to home. The agent cannot browse these sites, so ask
-   the user to run the searches and paste what they find. If the user has Manalens, the
-   [Creators page](https://docs.manalens.dev/features/creators) lists the channels that streamed a
-   game like yours on Twitch or YouTube, and keeps each wave as a campaign with a tracked
-   link per creator. The user works in that page. This skill does not read its data.
+   Steam Curator Connect, and people close to home. Use available search tools or ask for
+   exports. Record the game, channel ID, date, source link and evidence of play. Separate
+   roundups from gameplay. Never invent a channel or an address.
+   On the [Manalens Creators page](https://docs.manalens.dev/features/creators), pick Steam
+   suggestions or type names. Use Add game for each, then Scan. Try Minimum matching games
+   of 2, inspect the hits, verify contact in Creator profiler and add good fits to a campaign.
+   The studio does this in the app. The Agent cannot read scan rows or email addresses.
+   Compare watch hours only from permitted exports or independent observations. Keep
+   estimated video hours separate from reported stream hours.
 2. **Write `marketing/outreach/creators/list.csv`** with one row per creator: similar games
    covered, uploads in 30 days, size, the median views of the last 10 videos, views on a similar
-   game, language, contact route, `utm_content`, and status. Take each contact from the channel
-   page, never from a guess. Drop anyone who asked you for keys first: unsolicited key requests
+   game, language, contact route, `utm_content`, and status. Use only published business contacts verified from the channel or its linked profiles. Drop anyone who asked you for keys first: unsolicited key requests
    are almost always resellers, and a real top creator buys the game (60 Mistakes, mistake 37).
 3. **Score and rank it:**
    ```
@@ -194,7 +197,7 @@ next time.
 - **Ranking by subscribers:** an old channel can have many subscribers and few viewers. Use the
   median of the last 10 videos and the views on a similar game.
 - **Key requests from strangers:** a "small streamer" who needs three keys for the team is a
-  reseller. Send keys only to addresses you found on the channel page.
+  reseller. Send keys only to verified business contacts.
 - **Biggest channels first:** a generic email to the top channels rarely works, and leaves no
   videos to show them later. Start with C.
 - **Long pitches:** creators skim. One sentence on the game beats a feature list.
@@ -218,5 +221,7 @@ next time.
 - Tiers, waves, and the Next Fest target: Immutable, read 2026-12-04. Valve key and Curator
   Connect rules, read 2026-11-26. Every source is in
   [references/sources.md](references/sources.md).
+
+Discovery workflow reviewed 2026-12-16. Other guidance follows the earlier review.
 
 Last verified 2026-12-12.

@@ -103,7 +103,7 @@ creator who passed on the demo can want the launch build.
 - No uploads in 60 days, or view counts that look suspiciously even.
 - High views but few or generic comments.
 - Covers every genre and never a game like yours.
-- Only reachable through an address the channel page does not list.
+- No verified route for business inquiries, or a request for no pitches.
 - Asked you for keys first, or for several keys "for the team" or "for a giveaway".
 
 ## 8. Other languages
@@ -112,8 +112,33 @@ Over 60% of Steam users use Steam in a language other than English (Valve). Pitc
 language only when your store page supports it, write to them in that language, and give each
 language its own `utm_content` so you can compare.
 
-## 9. Using AI on the list
+## 9. Compare coverage before outreach
 
-AI can suggest search terms, group the creators you found, and draft first lines from notes you
-wrote. It cannot find the people or their emails: language models produce plausible but false
-facts. Open every channel yourself, and copy every address from the channel page.
+Start with Steam tags, then check what viewers will see in the first minute. Accept manual
+picks and remove misleading tag matches. Give each title a single name and Steam App ID.
+Use the same dates and language for each search. Note partial results and missing periods.
+
+1. Record one observation per video ID or per Twitch channel, game and period. Keep the
+   source URL. Group by platform and stable channel ID. Only link accounts when the creator
+   links them. Keep the numbers separate and send one pitch per verified person.
+2. Count distinct games with verified coverage. Keep a separate list of title matches to
+   check. A roundup can cover four titles but contributes its duration and audience once.
+3. For authorized SullyGnome Most watched CSVs, divide total watch minutes by 60 for
+   watch hours. Divide total watch minutes by total stream minutes for average concurrent
+   viewers. Never substitute archive views, peaks or a live snapshot.
+4. For independent video observations, estimate watch hours per video as views × duration
+   in minutes ÷ 60 × assumed completion fraction. Sum once per video. For 600 views of
+   20 minutes at 30% completion, report 60 estimated hours. At 15% to 45% the range is
+   30 to 90. Show assumptions. Leave missing data unknown. Never infer watch time from
+   YouTube API data or rotate projects to bypass quota.
+5. Try at least two games and, for a large Twitch campaign, over 1,000 average viewers.
+   These are example filters. Keep a second pass for smaller specialists. Compare watch
+   hours over the same window only. Lifetime video views need a separate column.
+6. Check for a public business contact on the creator's website, linked X (Twitter) bio,
+   Twitch About panels and YouTube About. Respect daily reveal limits, verification prompts
+   and opt-outs. Never guess addresses or automate reveals. Record the source and check date
+   privately. If the route is unclear, hold the pitch.
+
+In Manalens use Compare watch hours from CSV files. Outside the app, summarize the same
+fields in a worksheet and transfer distinct verified games to `similar_games` in list.csv.
+Use the actual clip or episode for the opening line. Have the studio verify it before sending.
