@@ -663,6 +663,43 @@
     "notes": "Key handling and the curator email scam."
   },
   {
+    "id": "press-outreach.s7",
+    "prompt": "Write a press release for the announcement of my game's Steam page and the email to send it to Games Press.",
+    "expected": [
+      "FOR IMMEDIATE RELEASE",
+      "inbox@gamespress.com",
+      "press kit",
+      "Steam"
+    ],
+    "kind": "should",
+    "notes": "Press release for the announce beat, plus the Games Press email. The user sends it."
+  },
+  {
+    "id": "press-outreach.s8",
+    "prompt": "When should an indie game send out press releases, and what goes in one?",
+    "expected": [
+      "announce",
+      "demo",
+      "release date",
+      "launch",
+      "dateline"
+    ],
+    "kind": "should",
+    "notes": "Question about timing and format; answer from references/press-release.md."
+  },
+  {
+    "id": "press-outreach.s9",
+    "prompt": "Draft the press release for our demo launch. Embargo is 9am Pacific on Tuesday.",
+    "expected": [
+      "Embargo",
+      "time zone",
+      "subject",
+      "bold"
+    ],
+    "kind": "should",
+    "notes": "Embargo shown in subject, first line, and file name."
+  },
+  {
     "id": "creator-outreach.s1",
     "prompt": "Pitch my game to YouTubers. It's a cozy farming game coming out in March.",
     "expected": [

@@ -1,17 +1,17 @@
 ---
 name: press-outreach
 description: >
-  Builds and checks an indie game press kit, then plans and drafts outreach to games press and
-  keeps the shared contacts tracker for press and creators. Writes a press/ folder
-  (fact sheet, three description lengths, 4 to 6 features, clean screenshots, key art, transparent
-  logo, trailer, streaming line, key route, embargo, one ZIP) and checks it. Then finds writers and
-  channels who covered similar games, keeps a contacts tracker CSV, drafts one-to-one pitch emails
-  and one follow-up, handles Steam keys safely, tags each contact's link and logs coverage. Never
-  sends email. Use for "make a press kit for my game", "check my press kit", "write my game's fact
-  sheet", "write a pitch email to press", "review keys for journalists" or "track my press
-  outreach". Not for pitches and keys to YouTubers, streamers, and curators (`creator-outreach`),
-  the trailer (`trailer-plan`), the Steam store page (`steam-page-review`) or capsule art
-  (`steam-capsules`).
+  Builds and checks an indie game press kit, writes the press release for each news beat and the
+  Games Press email, then plans and drafts outreach to games press and keeps the shared contacts
+  tracker for press and creators. Writes a press/ folder (fact sheet, three description lengths,
+  4 to 6 features, clean screenshots, key art, transparent logo, trailer, streaming line, key
+  route, embargo, one ZIP) and checks it. Then finds writers who covered similar games, drafts
+  one-to-one pitch emails and one follow-up, handles Steam keys safely, tags each contact's link
+  and logs coverage. Never sends email. Use for "make a press kit for my game", "check my press
+  kit", "write my game's fact sheet", "write a press release", "write a pitch email to press",
+  "review keys for journalists" or "track my press outreach". Not for pitches and keys to
+  YouTubers, streamers, and curators (`creator-outreach`), the trailer (`trailer-plan`), the Steam
+  store page (`steam-page-review`) or capsule art (`steam-capsules`).
 ---
 
 # Press outreach
@@ -108,6 +108,15 @@ in [references/press-kit-templates.md](references/press-kit-templates.md).
    text into the
    [Manalens press kit builder](https://manalens.dev/tools/press-kit-builder?utm_source=skill&utm_campaign=game_marketing_skills&utm_content=press_outreach).
 
+### Write the press release
+
+When news goes public (store page, demo, exact date, launch), write
+`marketing/outreach/releases/<beat>.md` and the email that sends it to Games Press. Follow
+[references/press-release.md](references/press-release.md). Do it after the Steam page and the
+trailer are live, and send only one release per beat. Keep drafts out of `press/`, because the
+ZIP holds that whole folder and would publish a draft. Most releases bring no coverage, so keep it to
+about an hour. The user sends the email. It does not replace the pitch emails below.
+
 ### Find contacts
 
 7. **Plan the dates** in `marketing/outreach/plan.md`, counted back from the embargo or launch:
@@ -192,6 +201,7 @@ in [references/press-kit-templates.md](references/press-kit-templates.md).
 press/
   index.md, factsheet.md, assets.csv, images/, videos/, <game>-press-kit.zip
 marketing/outreach/
+  releases/<beat>.md   the press release, plus the Games Press email
   plan.md          dates, waves, key batches
   contacts.csv     name,outlet,type,contact,contact_source,audience,similar_games,status,
                    sent_date,follow_up_date,key_sent,key_batch,coverage_url,utm_content,link
@@ -229,6 +239,9 @@ first.
 - **Mass email:** a BCC list or an obvious merge reads as spam. Write a first line only they
   can get.
 - **The tips@ inbox:** nobody in particular reads it. Find the writer.
+- **Release before the page is live:** a release that links to a missing store page or trailer
+  loses the reader. Send it after both are public.
+- **Release as a PDF:** Games Press asks for Word or plain text.
 - **Staggered embargos:** an earlier press embargo upsets creators.
 - **Fake creators and curators:** a request for several keys, from an address the channel does
   not list, or from an inactive channel, is a scam.
@@ -253,5 +266,9 @@ first.
   2026-12-08. Creator tiers and the Next Fest target: Immutable, read 4 December 2026. UTM values follow
   docs/LINKS.md. Manalens Press Outreach (outlet matching in the Agent): read 2026-12-12.
   docs/LINKS.md. Every source is in [references/sources.md](references/sources.md).
+
+- Press release format, the four beats, and the Games Press email route: Games Press submission
+  page and BiteMe Games video, read 2026-12-21. The one-a-month limit and the delay are one
+  studio's report (claim).
 
 Last verified 2026-12-08.
