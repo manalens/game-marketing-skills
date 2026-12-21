@@ -144,7 +144,7 @@ not likes, and drop the platform that brings the fewest. More:
 
 ## Gotchas
 
-- **Untested link placement on X:** do not assume either way. Run a few weeks with the link in
+- **Where to put the link on X:** do not assume either way. Run a few weeks with the link in
   the reply and a few with it in the post, then compare wishlists, not likes.
 - **GIF on Bluesky:** some reports say an uploaded .gif shows only its first frame. Upload an MP4
   loop instead (`short-video`, `clip_cut.py --shape 16x9` or `4x5`). MP4 also looks better on X.
