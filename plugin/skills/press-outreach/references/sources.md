@@ -127,3 +127,20 @@ Read 2026-11-26. Written in our own words. A number marked "claim" is one source
 - Valve, Steamworks documentation, UTM Analytics,
   https://partner.steamgames.com/doc/marketing/utm_analytics : tagged visits to the app page;
   72-hour attribution window; do not pay creators by UTM purchases.
+
+## Press release
+
+Read 2026-12-21.
+
+- Games Press, "How to submit news", https://www.gamespress.com/How-to-Submit-News : email
+  `inbox@gamespress.com`; Word or plain text is best, no PDF; send images as attachments or give
+  download links; show an embargo date and time in the subject and in bold red at the top; it posts
+  only some releases and does not guarantee publication. "About Games Press"
+  (https://www.gamespress.com/About-Games-Press): UK site founded in 2000; the free service is
+  enough for most studios; Games Press Elite is the paid tier for self-upload and scheduling.
+- BiteMe Games (YouTube), "Don't spend money on a PR agency | Making press releases for your
+  game", https://www.youtube.com/watch?v=bVPjDbZpS8Y : the release layout (immediate release line,
+  title, dateline, summary, features, availability and assets, studio, contact), the four release
+  beats, holding the exact date back for a third beat, a free press kit page as the asset link,
+  and one studio's account of one email release a month on the free route, a delay of about half
+  a day, and no coverage in most cases (claim, one studio).
