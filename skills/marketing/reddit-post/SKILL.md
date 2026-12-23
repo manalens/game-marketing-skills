@@ -21,8 +21,8 @@ Writes `marketing/reddit/calendar.md` and `marketing/reddit/tracker.csv`, append
 post to `marketing/posts.csv`, and each week writes `marketing/reddit/scoreboard.md` from the
 results.
 
-The subreddit list with each sub's rules (allowed weekdays, gap between posts, flair, link
-policy, weekly threads, source and confidence) is
+The subreddit list with each sub's rules (allowed weekdays, day limits for one type of
+post, gap between posts, flair, link policy, weekly threads, source and confidence) is
 [references/subreddits.csv](references/subreddits.csv). The scripts read it.
 
 ## Inputs
@@ -119,12 +119,17 @@ https://docs.manalens.dev/mcp/overview
      maximum for most small subs.
    - Each sub's `allowed_days`: r/CozyGamers developer posts only on Wednesdays (UTC), r/Games
      only on Indie Sunday, r/playmygame paid games only on Tuesdays, and so on.
+   - Each sub's `post_type`: a day limit on one kind of post, written `kind=weekday`. On r/IndieDev,
+     `capsule-comparison=wednesday` means capsule comparisons only on Wednesdays (r/gamecapsule on
+     other days); a playtest question can go up any day. Never put such a limit in `allowed_days`,
+     which covers every post in the sub.
    - Never the same clip in two subreddits on the same day.
    - A different clip and title from the day before.
    - Save one post in the strictest subs (often "once a month") for a big moment: store page
      live, demo out, launch day.
 5. **Write the tracker** (`marketing/reddit/tracker.csv`), one row per planned post:
-   `date,slot,subreddit,post_id,clip,title,flair,status,url,upvotes,comments,views,visits,wishlists,notes`.
+   `date,slot,subreddit,post_type,post_id,clip,title,flair,status,url,upvotes,comments,views,visits,wishlists,notes`.
+   `post_type` is the kind from the sub's `post_type` rule when the post is of that kind, else blank.
    `status` is `planned`; the user changes it to `posted`, `removed` or `skipped` and pastes the
    `url`. A day or two after each post, fill in upvotes, comments and views from Reddit, and
    visits and wishlists from the Steam UTM report or `marketing-retro`.
@@ -134,7 +139,8 @@ https://docs.manalens.dev/mcp/overview
    python3 <skill>/scripts/check_calendar.py marketing/reddit/tracker.csv
    ```
 
-   It fails on a post inside a sub's gap, on a weekday the sub does not allow, in a sub that bans
+   It fails on a post inside a sub's gap, on a weekday the sub does not allow
+   (for all posts or for that `post_type`), in a sub that bans
    promotion, a clip used twice on one day, more than two posts a day, or a missing post ID.
    Fix and re-run.
 7. **Follow the results** each week, or before planning the next calendar:

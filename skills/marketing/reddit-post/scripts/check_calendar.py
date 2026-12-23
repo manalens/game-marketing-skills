@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Check a Reddit posting calendar (marketing/reddit/tracker.csv).
 
-Columns: date,slot,subreddit,post_id,clip,title,flair,status,url,notes
-(date is YYYY-MM-DD; slot is A, B or C; C rows are comments only and are not counted as posts).
+Columns: date,slot,subreddit,post_type,post_id,clip,title,flair,status,url,notes
+(date is YYYY-MM-DD; slot is A, B or C; C rows are comments only and are not counted as posts;
+post_type is optional, and is only needed when the subreddit limits that kind of post to set days).
 
 Fails (exit 1) when:
   - a subreddit gets two posts closer than its gap (from --subs, else 14 days; --gap r/sub=14 overrides)
   - a post falls on a weekday the subreddit does not allow (allowed_days in --subs)
+  - a post of a limited kind falls on another weekday (post_type in --subs, such as
+    capsule-comparison=wednesday; other kinds of post in that subreddit are not affected)
   - a post goes to a subreddit whose promo_allowed is "no" or "threads-only"
   - one clip is used in two subreddits on the same day
   - a day has more than --max-per-day posts (default 2)
@@ -53,6 +56,20 @@ def weekdays(text):
     out = {i for part in t.replace(";", ",").split(",") if part.strip()
            for i, d in enumerate(DAYS) if d.startswith(part.strip()[:3])}
     return out or None
+
+
+def type_days(text):
+    """Parse "kind=day,day;kind=day" into {kind: weekday numbers}."""
+    out = {}
+    for part in (text or "").split(";"):
+        if not part.strip():
+            continue
+        kind, _, days = part.partition("=")
+        allowed = weekdays(days)
+        if not kind.strip() or allowed is None:
+            sys.exit(f"bad post_type '{part.strip()}' in the subreddit list: use kind=weekday")
+        out[kind.strip().lower()] = allowed
+    return out
 
 
 def main():
@@ -105,6 +122,11 @@ def main():
             allowed = weekdays(info.get("allowed_days"))
             if allowed is not None and d.weekday() not in allowed:
                 errors.append(f"line {n}: {sub} allows posts on {info['allowed_days']} only, not {DAYS[d.weekday()].title()}")
+            kind = (row.get("post_type") or "").strip().lower()
+            kind_days = type_days(info.get("post_type")).get(kind)
+            if kind_days is not None and d.weekday() not in kind_days:
+                names = ", ".join(DAYS[i].title() for i in sorted(kind_days))
+                errors.append(f"line {n}: {sub} allows {kind} posts on {names} only, not {DAYS[d.weekday()].title()}")
             posts.append((d, sub, row["clip"].strip(), n, done))
 
     by_sub = defaultdict(list)
