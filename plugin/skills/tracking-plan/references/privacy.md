@@ -44,8 +44,8 @@ If the game is made for children or likely to attract them:
 - Use consent mode. Do not call `identify()`. Do not link the game to the website (`get_cross_domain_url()`).
   Keep only aggregate gameplay events: tutorial, level, session, errors.
 - No ads or marketing events tied to a child.
-- Apple's Kids Category and Google Play's Families policy restrict third-party analytics in apps
-  for children. Read the current text before a mobile release.
+- Apple's Kids Category restricts third-party analytics in apps for children. Read the current
+  text before a Mac App Store release.
 
 ## Platform rules
 
@@ -54,8 +54,7 @@ If the game is made for children or likely to attract them:
 | Steam | No Steamworks rule we know of blocks analytics in a game. | Say what you collect in a privacy policy and link it from the store page and the game. |
 | itch.io | No rule we know of blocks analytics. | Same: a privacy policy link on the page. |
 | Web (your site, portals) | EU and UK cookie rules apply to storage on the device. | Consent banner, or consent mode. Portals (CrazyGames, Poki) can have their own SDK rules: read them. |
-| App Store | App privacy details ("nutrition label") must list analytics data; tracking across apps needs App Tracking Transparency. | Fill the privacy details to match the plan. Do not track across other companies' apps. |
-| Google Play | The Data safety form must list analytics data. | Fill it to match the plan. |
+| Mac App Store | App privacy details ("nutrition label") must list analytics data. | Fill the privacy details to match the plan. |
 | Consoles | Each platform holder has its own rules under NDA. | Ask the user to check their platform docs. |
 
 ## What to write in the privacy policy

@@ -16,7 +16,6 @@ Written in our own words. Checked 2026-11-26.
   links count).
 - Apple App Review Guidelines, sections 1.3 (Kids Category) and 5.1.2 (data use):
   https://developer.apple.com/app-store/review/guidelines/
-- Google Play Families policy: https://support.google.com/googleplay/android-developer/answer/9893335
 - US FTC, COPPA rule: https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa
 - This repo's link convention: `docs/LINKS.md`.
 - Twilio Segment documentation, Data Collection Best Practices (read 26 November 2026):
