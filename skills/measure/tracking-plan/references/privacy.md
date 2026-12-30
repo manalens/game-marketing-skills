@@ -15,7 +15,8 @@ their game needs. Say that once, then help with the controls.
 - **No raw IPs.** Manalens takes the country from the request IP and does not store the IP. With
   another tool, turn on its IP masking or anonymizing option, and never add an IP as a property.
 - **No device fingerprints.** No hardware IDs, MAC addresses or GPU serials. The Manalens game SDKs
-  send no device ID and no hardware details; an anonymous UUID is stored on the device.
+  send no hardware ID. They send the CPU, memory and graphics card, and they store an anonymous
+  UUID on the device.
 - **Error messages.** Engine errors can contain file paths with the user's account name, such as
   `C:/Users/<name>/...`. Use `set_before_send` (Godot) or `BeforeSend` (Unity) to strip them, or
   drop the error.

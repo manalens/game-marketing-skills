@@ -38,7 +38,7 @@ Written in our own words. Checked 2026-11-26. "Claim" marks one source's number.
   (wishlist-only week-one rate 2.2%, cohorts 1.0% to 7.4%; one game).
 - Manalens docs, Steam integration: https://docs.manalens.dev/integrations/steam (Steam UTM import
   and Steamworks Financial API wishlist sync with adds, deletes, purchases and gifts per day in
-  GMT; the sync is in early access; re-read 26 November 2026: the UTM CSV import is live).
+  GMT; re-read 30 December 2026: both imports are live and refresh every hour).
 - Manalens docs, MCP server: https://docs.manalens.dev/mcp/overview (`get_steam_stats` `report` `wishlists`: daily
   adds, deletes, purchases, gifts, net and outstanding change; `report` `utm`; `get_analytics`
   reports; `get_attribution` groups; checked 2026-11-26).
