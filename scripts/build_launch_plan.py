@@ -27,10 +27,16 @@ DATE_NAMES = {
 }
 
 
+def fact(name, facts):
+    if name not in facts:
+        sys.exit(f"error: launch-plan.json uses the fact '{name}', which is not in facts.json")
+    return facts[name]
+
+
 def fill(text, facts):
     """The text with each {fact_id} or {fact_id:weeks} replaced by the facts.json value."""
     def value(match):
-        row = facts[match.group(1)]
+        row = fact(match.group(1), facts)
         n = row["value"] // 7 if match.group(2) else row["value"]
         return f"{n:,}"
     return PLACEHOLDER.sub(value, text)
@@ -96,7 +102,7 @@ def render(plan, facts):
                 lines.append("")
             refs = {plan["sources"][k]["url"]: plan["sources"][k]["name"] for k in step.get("sources", [])}
             for f in step.get("facts", []):
-                refs.setdefault(facts[f]["source_url"], facts[f]["source"])
+                refs.setdefault(fact(f, facts)["source_url"], fact(f, facts)["source"])
             if refs:
                 lines += ["Sources: " + "; ".join(f"[{name}]({url})" for url, name in refs.items()) + ".", ""]
     return "\n".join(lines).rstrip() + "\n"

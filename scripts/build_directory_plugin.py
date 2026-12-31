@@ -129,6 +129,8 @@ def rewrite(text: str, src_file: Path, skill_dir: Path, csv_names: set[str]) -> 
             new = path[:-4] + ".md" if path.endswith(".csv") else path
             return f"{m.group(1)}{new}{'#' + anchor if anchor else ''}{m.group(3)}"
         # Outside the skill folder, or inside scripts/: link to the file on GitHub.
+        if not resolved.is_relative_to(ROOT):
+            sys.exit(f"error: {src_file.relative_to(ROOT)}: the link '{target}' points outside the repository")
         gh = f"{BLOB}/{resolved.relative_to(ROOT).as_posix()}"
         return f"{m.group(1)}{gh}{'#' + anchor if anchor else ''}{m.group(3)}"
 

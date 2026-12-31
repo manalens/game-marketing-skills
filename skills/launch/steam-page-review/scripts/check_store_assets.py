@@ -101,7 +101,7 @@ def has_word(lower, word):
 
 def probe_size(path):
     cmd = ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-           "-of", "csv=p=0:s=x", str(path)]
+           "-of", "csv=p=0:s=x", str(path.absolute())]  # Absolute: ffprobe reads a name such as -a.png as an option.
     r = subprocess.run(cmd, capture_output=True, text=True)
     line = r.stdout.strip().splitlines()[0] if r.stdout.strip() else ""
     m = re.match(r"^(\d+)x(\d+)", line)

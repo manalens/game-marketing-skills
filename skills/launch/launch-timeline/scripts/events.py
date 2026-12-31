@@ -50,9 +50,32 @@ def iso(text):
         sys.exit(f"error: '{text}' is not a date in YYYY-MM-DD form")
 
 
+def date_problems(r):
+    """What is wrong with the dates of a table row. The matching needs each of these to be right."""
+    out = []
+    for k in ("start", "end", "deadline", "checked"):
+        if r[k]:
+            try:
+                dt.date.fromisoformat(r[k])
+            except ValueError:
+                out.append(f"{k} '{r[k]}' is not YYYY-MM-DD")
+    if bool(r["start"]) != bool(r["end"]):
+        out.append("start and end must both have a date, or both be empty")
+    if r["usual_month"] and not (re.fullmatch(r"[0-9]{1,2}", r["usual_month"]) and 1 <= int(r["usual_month"]) <= 12):
+        out.append("usual_month must be 1 to 12")
+    return out
+
+
 def load(path):
     with open(path, newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
+        reader = csv.DictReader(fh, restval="")
+        missing = [c for c in COLS if c not in (reader.fieldnames or [])]
+        if missing:
+            sys.exit(f"error: {path} has no column {', '.join(missing)}")
+        rows = list(reader)
+    errs = [f"line {n} ({r['id']}): {e}" for n, r in enumerate(rows, 2) for e in date_problems(r)]
+    if errs:
+        sys.exit("\n".join([f"error: {path} has bad dates:", *errs]))
     for r in rows:
         for k in ("start", "end", "deadline"):
             r[k + "_d"] = dt.date.fromisoformat(r[k]) if r.get(k) else None
@@ -243,7 +266,7 @@ def write_outputs(kept, left, a, today):
 def validate_table(path):
     errs = []
     with open(path, newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
+        reader = csv.DictReader(fh, restval="")
         if reader.fieldnames != COLS:
             errs.append(f"columns must be {','.join(COLS)}")
             return errs
@@ -255,20 +278,13 @@ def validate_table(path):
             ids.add(r["id"])
             if not r["source"].startswith("http"):
                 errs.append(f"{tag}: no source URL")
-            for k in ("start", "end", "deadline", "checked"):
-                if r[k]:
-                    try:
-                        dt.date.fromisoformat(r[k])
-                    except ValueError:
-                        errs.append(f"{tag}: {k} '{r[k]}' is not YYYY-MM-DD")
+            errs += [f"{tag}: {e}" for e in date_problems(r)]
             if not r["checked"]:
                 errs.append(f"{tag}: no checked date")
             if r["start"] and r["end"] and r["end"] < r["start"]:
                 errs.append(f"{tag}: ends before it starts")
             if r["deadline"] and not r["deadline_basis"]:
                 errs.append(f"{tag}: deadline without a basis")
-            if r["usual_month"] and not (r["usual_month"].isdigit() and 1 <= int(r["usual_month"]) <= 12):
-                errs.append(f"{tag}: usual_month must be 1 to 12")
     return errs
 
 
