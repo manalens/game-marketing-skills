@@ -177,7 +177,7 @@ def link_problems(q):
 def probe(path):
     r = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-         "stream=width,height,pix_fmt,codec_name", "-of", "json", str(path)],
+         "stream=width,height,pix_fmt,codec_name", "-of", "json", str(path.absolute())],  # Absolute: ffprobe reads a name such as -a.png as an option.
         capture_output=True, text=True)
     if r.returncode != 0:
         return None

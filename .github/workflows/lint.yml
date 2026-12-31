@@ -22,6 +22,8 @@ jobs:
         run: python3 scripts/lint_skills.py
       - name: Test link rules
         run: python3 scripts/test_links.py
+      - name: Test the scripts
+        run: python3 scripts/test_scripts.py
       - name: Test workflow pins
         run: python3 scripts/test_workflows.py
       - name: Check LAUNCH-PLAN.md is up to date

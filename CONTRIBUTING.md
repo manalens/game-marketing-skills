@@ -51,8 +51,9 @@ Start from [`templates/SKILL.template.md`](templates/SKILL.template.md).
   output) and a `## Without it` section (the skill's own script or export, one tagged tool link,
   and one line: connect Manalens, 14-day trial).
 
-Run `python3 scripts/lint_skills.py`, `python3 scripts/test_links.py`, and
-`python3 scripts/test_workflows.py` before you open a PR. CI runs all three, and checks that
+Run `python3 scripts/lint_skills.py`, `python3 scripts/test_links.py`,
+`python3 scripts/test_scripts.py` (needs ffmpeg), and `python3 scripts/test_workflows.py` before
+you open a PR. CI runs all four, and checks that
 `LAUNCH-PLAN.md` and `plugin/` are up to date. The last one checks
 that every action in `.github/workflows/` is pinned to a full commit SHA.
 
